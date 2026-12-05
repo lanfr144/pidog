@@ -48,7 +48,7 @@ Layout asked by the Student Guide (first prompt of the AI assistant), adapted: `
 |---|---|---|---|
 | 1 Set up and collect | 2026-12-03 to 2026-12-09 | 11 / 39 | spec approved; environment checked; photo protocol ready |
 | 2 Train and test | 2026-12-10 to 2026-12-16 | 8 / 35 | model trained; chain runs on the PC with the on-screen head turn |
-| 3 Put it on the dog | 2026-12-17 to 2026-12-30 | 11 / 54 | runs on the dog (holidays 12-19 to 01-03: dog access to confirm) |
+| 3 Put it on the dog | 2026-12-17 to 2026-12-30 | 11 / 54 | runs on the dog (daily slot in the classroom; school closed 12-19 to 01-03, no dog) |
 | 4 Finish and show | 2026-12-31 to 2027-01-06 | 5 / 13 | ready for the 5-minute demo (only 2027-01-04 to 01-06 are working days) |
 | Demo | Thursday 2027-01-07 (week 4 of the guide; owner, 2026-12-05) | | |
 
@@ -94,7 +94,7 @@ The guide asks for: items the dog has never seen, 1 minute on how the classifier
 
 | Risk | Answer |
 |---|---|
-| Dog unavailable, holidays | first dog tests before 2026-12-19; calibration 2027-01-04 to 2027-01-06 |
+| School closed 2026-12-19 to 2027-01-03 (no dog) | daily dog slots until 2026-12-18, first dog tests the day after the specs are approved; during the closure only PC work (retraining, evaluation); calibration 2027-01-04 to 2027-01-06 |
 | Webcam not visible in WSL | `check_prereqs.py`; `CAMERA=folder` |
 | Finger snaps cannot be detected | `Esc` and web button |
 | Too few clean photos, especially Residual | collection starts now; sorting company photos as extra |

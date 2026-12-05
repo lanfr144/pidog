@@ -248,6 +248,6 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 3. Number and colours of the 3D-printed bins; delivery date.
 4. Can finger snaps be detected (sensor `sound_direction` or microphone)? Results of the audio checks expected on Monday 2026-12-07. Fallback: `Esc` and web button.
 5. Real yaw angles: measure on the dog.
-6. Dog available during the school holidays (2026-12-19 to 2027-01-03)?
+6. Dog access: the dog is in the classroom and the owner can have a time slot every school day (owner, 2026-12-05); the school is closed from 2026-12-19 to 2027-01-03, so no dog work then. Answered; the teacher's agreement is still to be noted.
 7. Demo date: Thursday 2027-01-07 (week 4 of the guide), decided by the owner on 2026-12-05; the teacher's agreement is still to be noted.
 8. Port: the guide gives 8101 to the first student and 8102 to the second; `PORT` in `.env` holds the one the teacher assigns.
