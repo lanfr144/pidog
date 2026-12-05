@@ -1,8 +1,3 @@
-# Extra pip packages on the Pi (venv created with --system-site-packages, so robot_hat, vilib, pidog,
-# picamera2, lgpio and smbus from the system stay visible). No Docker and no GPU on the Pi.
-flask
-onnxruntime
-requests
-pillow
-numpy
-# cv2: use the system one (apt python3-opencv or vilib's); install opencv-python-headless only if "import cv2" fails.
+# On the Pi: the same as requirements.txt. Venv created with --system-site-packages so robot_hat, vilib, pidog,
+# picamera2, lgpio, smbus, OpenCV and onnxruntime from the system stay visible. No Docker and no GPU on the Pi.
+-r requirements.txt

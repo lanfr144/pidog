@@ -20,17 +20,21 @@ wrong, change this file first (with a commit `TG-<ref> ...`), then the spec, the
 11. **Never test on training data.** The test photos are never used for training, and one physical object is never on both sides.
 12. **Traceable.** Every commit is `TG-<ref> text`; Taiga holds the stories and tasks and is exported to Git; versions are tags `X.Y.Z`.
 13. **Reproducible.** The PC version runs in Docker; prerequisites are checked by one script (`check_prereqs.py`); text files are LF so they behave the same everywhere.
+14. **Understand what runs.** I must be able to explain every line that moves a motor. Never above speed 60. Read before running.
+15. **Own folder, own repository, one task at a time.** Work in `~/projects/lanfr144`; never edit the other student's files or `pidog-open-day`. The AI assistant gets `specs/` and the "How to move the dog" code as context, one task at a time, and its check is run after each task. No key in a prompt, a chat or Git.
 
 ## Check against the grading sheet (task 35)
 
-| Points | Criterion | Principles that serve it | Where it is specified |
-|---|---|---|---|
-| 4 | Spec-driven process | 1, 12 | this file, `spec.md`, `plan.md`, `tasks.md`, weekly reviews |
-| 4 | Data and classifier | 6, 7, 11 | `docs/photo-protocol.md`, spec 7 and 12 |
-| 4 | The application works | 3, 8, 13 | spec 5 (scenarios), 8 (log), 9 (web page) |
-| 3 | Layers and readiness for a robot arm | 9, 10 | spec 10 (actuator interface, web call) |
-| 2 | Safety and rules | 4, 5, 6 | spec 11 (dog appendix), principles 4 to 6 |
-| 3 | Demo and understanding | 2, 3 | `plan.md` (demo script), report |
+Source: the Student Guide of the teacher, grading sheet (20 points), saved in `docs/teacher/student_guide.md`.
 
-Review result: every criterion has at least one principle and one place in the spec. Open: the exact wording of the
-Student Guide criteria must be compared with this table by the owner (the guide itself is not in this repository).
+| Points | Criterion (full marks when) | Principles that serve it | Where it is specified |
+|---|---|---|---|
+| 4 | **Spec-driven process**: principles, spec, plan and tasks exist and agree with each other and with the code; the spec changed before the code; every task has a check and a commit; the weekly pass/fail review is written | 1, 12 | this file, `spec.md`, `plan.md`, `tasks.md` (a check per task), `weekly_review_template.md`, `git-workflow.md` |
+| 4 | **Data and classifier**: 3 to 6 sensible categories, enough varied own photos, a separate test set, accuracy per category and main confusions reported and explained | 6, 7, 11 | `docs/photo-protocol.md`, spec 4, 7 and 12 |
+| 7 | **The application works**: in simulation on the laptop and live on the dog, a recognised item gives head turn, voice and tail; below the limit the dog shows it is not sure; the web page shows decision and log; a wrong answer can be corrected | 3, 4, 5, 8, 9, 10 | spec 5 (scenarios), 8 (log), 9 (web page), 10 and 11 (actuators, dog) |
+| 5 | **Demo and understanding**: clear 5-minute demo on items never seen; any part of the code explained; a README that lets someone else run the project and lists honestly what does not work | 2, 13, 14, 15 | `plan.md` (demo script), README, report |
+
+Safety (speed, limits, clean stop) and the layers / robot-arm readiness are not graded separately: they are part of
+"The application works" and of the live demo, and they stay in the principles because a crash of the dog costs more than a point.
+Review result: every criterion has at least one principle and one place in the spec. The deadline is in the guide:
+the `specs/` files are sent to the teacher after week 1, before the second session (Thursday 2026-12-10).

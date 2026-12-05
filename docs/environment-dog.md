@@ -4,7 +4,7 @@ Status: TEMPLATE - nothing here has been run on the dog by the authoring assista
 fills the "Result" column when the dog is `available`. All steps are read-only except where marked MOVES.
 
 Rule: before any command to the dog, check `PIDOG_STATUS`; no movement without the owner's explicit "go".
-The Pi has no Docker and no GPU: system Python + a venv with `--system-site-packages`, `onnxruntime` on the CPU.
+The Pi is a Raspberry Pi 5 (hostname AIHound) with no Docker and no GPU: system Python + a venv with `--system-site-packages`, `onnxruntime` on the CPU.
 
 | Task | Step | Command (on the Pi) | Result |
 |---|---|---|---|

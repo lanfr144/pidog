@@ -36,6 +36,13 @@ class ExportTests(unittest.TestCase):
         self.assertIn("- [ ] TG-11", md)
         self.assertNotIn("Not planned", md)  # only stories placed in a sprint
 
+    def test_checks_in_tasks_md(self):
+        md = et.render_tasks_md(DATA, {"10": "ls shows the file"})
+        self.assertIn("TG-10 [PC] First\n  Check: ls shows the file", md)
+        self.assertIn("Check: (check to write at the start of its sprint)", md)  # TG-11 has none
+        self.assertEqual(et.missing_checks(DATA, {"10": "x"}), [11])
+        self.assertEqual(et.missing_checks(DATA, {"10": "x", "11": "y"}), [])
+
     def test_backlog_md(self):
         md = et.render_backlog(DATA)
         self.assertIn("## Sprint 1 (2026-12-03 to 2026-12-09) - 1 stories, 2 points", md)

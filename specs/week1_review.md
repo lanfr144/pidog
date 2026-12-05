@@ -40,7 +40,7 @@ Points planned: 39 (stories of sprint 1). Points done: <owner, 2026-12-09>.
 ## 4. Problems and risks
 
 - Dog unavailable: all [DOG] tasks of sprint 1 are blocked until the owner says it is available.
-- The Student Guide wording is not in the repository: the check in `principles.md` needs the owner's reading.
+- The grading sheet now comes from the guide (`docs/teacher/`): 4 + 4 + 7 + 5 points. Deadline: specs sent to the teacher before Thursday 2026-12-10.
 - Photos: waiting for the sorting company (example photos and the object list).
 
 ## 5. Next week (sprint 2)

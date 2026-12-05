@@ -5,7 +5,7 @@ Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 4 bins
 
 ## 1. Purpose
 
-A camera looks at one object placed in front of the dog. A classifier gives the bin and a probability. If the
+A camera looks at one object placed in front of the dog (Student Guide: 3 to 6 categories; this project has 4). A classifier gives the bin and a probability. If the
 probability reaches the limit of that bin, the dog turns its head to the bin, says the bin name and wags its tail.
 If not, it tilts its head and says it is not sure. A web page shows the video, the decision and the log, and lets a
 human give the right answer. Objects only, never people.
@@ -29,7 +29,7 @@ human give the right answer. Objects only, never people.
 |---|---|---|---|
 | PC simulation (default) | webcam (WSL or Docker) or a folder of photos | screen: the head turn is drawn on the page | `PIDOG_STATUS` is `unavailable`, or the code runs on a PC |
 | Dog | the dog camera | the dog | the code runs ON the Pi and `PIDOG_STATUS` is `available` |
-| Arm | any | web call to a robot arm | `GESTURE=arm` and `ARM_URL` set |
+| Arm (extension) | any | web call to a robot arm | `GESTURE=arm` and `ARM_URL` set (the guide names `dog` and `sim`; the arm is the "later" case) |
 
 Environment variables `CAMERA` and `GESTURE` override the defaults. `GESTURE=dog` is refused unless the code runs on
 the Pi and the flag is `available` (implemented in `src/pidog_recycling/config.py`, tested).
@@ -56,12 +56,12 @@ the Pi and the flag is `available` (implemented in `src/pidog_recycling/config.p
 ### 5.1 Sure decision
 Given the dog is at the start position and an object is on the plain background,
 When the object is centred and the classifier gives label L with probability p and p >= limit(L),
-Then the dog turns its head to the yaw of L, says the bin name (e.g. "Bac jaune, PMC"), wags its tail, and returns the head to the start position; the page shows L and p as a percentage.
+Then the dog turns its head to the yaw of L, says the bin name (e.g. "Bac jaune, PMC"), wags its tail, and returns the head to the start position; the page shows L and p as a percentage. In simulation the console prints one line such as `[SIM] head yaw=-27, wag_tail, say "Bac bleu, Papier"` and the page draws the head.
 
 ### 5.2 Not sure
 Given an object is centred and the best label L has p < limit(L),
 When the decision is taken,
-Then the dog tilts its head and says it is not sure, nothing is pointed at, the page shows the best label and p, and the log entry has decision `inconnu`.
+Then the dog tilts its head (`tilting_head_left`, as Buddy does) and says it is not sure, nothing is pointed at, the page shows the best label and p, and the log entry has decision `inconnu`.
 (With `UNSURE_POLICY=residual` the doubt goes to the black bin instead; default `ask`.)
 
 ### 5.3 No object
@@ -179,10 +179,10 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 |---|---|
 | Speed | never above 60 (`clamp_speed`) |
 | Head yaw / pitch | -35..35 / -20..20 |
-| Head roll (tilt for "not sure") | -20..20 (proposal, confirm on the dog) |
+| Tilt for "not sure" | library action `tilting_head_left` (as Buddy); no free roll angle |
 | Start / end | lying down; the dog MAY sit during an exercise; ends lying down (`close()` of the library) |
 | Gestures | head turn, tilt, tail wag only; no walking |
-| Voice | pre-made MP3 played with `mpg123 -q` (no `sudo`); the library `speak()` needs `sudo` and is not used |
+| Voice | MP3 files made once on the laptop with the school model `school-tts` (voice such as `male-french`; check the real file format), played with `mpg123 -q` (MP3 only; no key and no `sudo` on the Pi); the library `speak()` needs `sudo` and is not used |
 | Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly |
 | Collision | the code refuses to start if Buddy (`main.py`) or another app is running |
 | Use | only with `PIDOG_STATUS=available`; any movement needs the owner's explicit "go" |
@@ -190,7 +190,7 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 ## 12. Classifier and evaluation
 
 - Model trained on the PC (PyTorch), exported to ONNX, run with ONNX Runtime on the CPU (the dog has no GPU).
-- Data: own photos (4 labels, about 50 per label, more for Residual), split by object into train and test (`scripts/split_dataset.py`); photos from the sorting company are extra training data only.
+- Data: own photos (4 labels, about 50 per label, more for Residual), split by object into train (`data/train/`) and the test set the model never saw (`test_photos/`, about a fifth of the photos; `CAMERA=folder` walks it, sub-folders included) with `scripts/split_dataset.py`; photos from the sorting company are extra training data only.
 - Metrics per label (one against the others) on the test set, plus overall: precision, recall, specificity, F1, accuracy, the confusion matrix, and the share of "not sure" answers (coverage).
 
 | Metric | Role | Avoids |
@@ -202,7 +202,8 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 | Accuracy | fewest errors overall | the sum of both errors |
 
 - Targets are set in the plan once the first model exists (sprint 2) and written in the report; they are not guessed here.
-- Comparison (optional): the school AI server (`school-fast`) with a photo, to compare with the local model.
+- Experiment for the report (suggested by the guide): ask `school-general` or `school-fast` to classify the test photos and compare its accuracy with the local model. At the end of the project the two students compare their accuracies and explain the difference.
+- Pi: Raspberry Pi 5 (hostname AIHound), with `onnxruntime`, OpenCV, `picamera2` and `pidog` from the system; no PyTorch, no scikit-learn.
 
 ## 13. Not in scope
 
@@ -214,5 +215,7 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 2. List of demo objects and example photos: waiting for the sorting company.
 3. Number and colours of the 3D-printed bins; delivery date.
 4. Can finger snaps be detected (sensor `sound_direction` or microphone)? Results of the audio checks expected on Monday 2026-12-07. Fallback: `Esc` and web button.
-5. Head roll limit and real yaw angles: measure on the dog.
+5. Real yaw angles: measure on the dog.
 6. Dog available during the school holidays (2026-12-19 to 2027-01-03)?
+7. Demo date: the owner said Thursday 2027-01-14; the guide's table puts week 4 on Thursday 2027-01-07. To confirm with the teacher.
+8. Port: the guide gives 8101 to the first student and 8102 to the second; `PORT` in `.env` holds the one the teacher assigns.

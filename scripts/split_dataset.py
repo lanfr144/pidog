@@ -2,7 +2,8 @@
 """Split the photos into train / test (about 80 / 20) WITHOUT leakage and count per category.
 
 Input : data/raw/<label>/<label>_<object>_<nnn>.jpg   (label = bleu | vert | jaune | noir, see labels.json)
-Output: data/train/<label>/..., data/test/<label>/... (copies) and data/split.json (kept in Git).
+Output: data/train/<label>/... and test_photos/<label>/... (copies; test_photos is the test set the model never saw,
+        and the folder that CAMERA=folder walks), plus data/split.json (kept in Git).
 
 The split is made per OBJECT, not per photo: all photos of the same physical object go to the same side,
 otherwise the test set contains near-copies of the training photos and the score is too good.
@@ -60,13 +61,15 @@ def split_label(files: list[Path], label: str, test_ratio: float, seed: int):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raw", default=str(ROOT / "data" / "raw"))
-    ap.add_argument("--out", default=str(ROOT / "data"))
+    ap.add_argument("--train-out", default=str(ROOT / "data" / "train"))
+    ap.add_argument("--test-out", default=str(ROOT / "test_photos"))
+    ap.add_argument("--split-json", default=str(ROOT / "data" / "split.json"))
     ap.add_argument("--test-ratio", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--dry-run", action="store_true", help="count only, copy nothing")
     a = ap.parse_args(argv)
 
-    raw, out = Path(a.raw), Path(a.out)
+    raw = Path(a.raw)
     labels = [x["id"] for x in json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))["labels"]]
     report, problems = {}, 0
     for label in labels:
@@ -85,8 +88,8 @@ def main(argv=None) -> int:
         report[label] = {"train": len(train), "test": len(test), "objects": n_obj,
                          "test_objects": sorted({object_key(f, label)[0] for f in test})}
         if not a.dry_run:
-            for side, items in (("train", train), ("test", test)):
-                dest = out / side / label
+            for dest_root, items in ((Path(a.train_out), train), (Path(a.test_out), test)):
+                dest = dest_root / label
                 if dest.exists():
                     shutil.rmtree(dest)
                 dest.mkdir(parents=True)
@@ -97,8 +100,8 @@ def main(argv=None) -> int:
     for label, r in report.items():
         print(f"{label:<{width}}  {r['train']:5}  {r['test']:4}  {r['objects']:7}")
     if not a.dry_run:
-        (out).mkdir(exist_ok=True)
-        (out / "split.json").write_text(json.dumps({"seed": a.seed, "test_ratio": a.test_ratio, "labels": report},
+        Path(a.split_json).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.split_json).write_text(json.dumps({"seed": a.seed, "test_ratio": a.test_ratio, "labels": report},
                                                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 1 if problems else 0
 

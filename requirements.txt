@@ -1,7 +1,4 @@
-# PC dependencies only. On the Pi, robot_hat / vilib / pidog come from the SunFounder installers.
+# What the Raspberry Pi does NOT already have (it brings OpenCV, onnxruntime, picamera2 and pidog from the system).
+# `pip install -r requirements.txt` in the Pi venv (--system-site-packages) must not replace those.
 flask
-numpy
-opencv-python-headless>=4.9,<5
-onnxruntime
-pillow
 requests

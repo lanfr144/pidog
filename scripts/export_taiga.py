@@ -105,8 +105,16 @@ def render_backlog(data: dict) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def render_tasks_md(data: dict) -> str:
-    """specs/tasks.md: the work list, one check box per task, ordered by sprint (generated, do not edit)."""
+def load_checks(root: Path = ROOT) -> dict:
+    path = root / "specs" / "checks.json"
+    if not path.is_file():
+        return {}
+    return {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def render_tasks_md(data: dict, checks: dict | None = None) -> str:
+    """specs/tasks.md: the work list, one check box per task with its check, ordered by sprint (generated, do not edit)."""
+    checks = checks or {}
     tasks_by_story: dict = {}
     for t in data["tasks"]:
         tasks_by_story.setdefault(t.get("user_story"), []).append(t)
@@ -122,21 +130,41 @@ def render_tasks_md(data: dict) -> str:
             out.append(f"\n**TG-{u['ref']}** {u['subject']} ({u.get('total_points') or 0:g} pts)\n")
             for t in sorted(tasks_by_story.get(u["id"], []), key=lambda t: t["ref"]):
                 closed = (t.get("status_extra_info") or {}).get("is_closed")
-                out.append(f"- [{'x' if closed else ' '}] TG-{t['ref']} {t['subject']}")
+                check = checks.get(str(t["ref"]), "(check to write at the start of its sprint)")
+                out.append(f"- [{'x' if closed else ' '}] TG-{t['ref']} {t['subject']}\n  Check: {check}")
     return "\n".join(out).rstrip() + "\n"
+
+
+def missing_checks(data: dict, checks: dict, up_to_sprint: str | None = None) -> list:
+    """Tasks of the stories of the given sprints (all if None) that have no check."""
+    ms = {m["id"]: m for m in data["milestones"]}
+    story_ms = {u["id"]: u.get("milestone") for u in data["userstories"]}
+    out = []
+    for t in data["tasks"]:
+        m = ms.get(story_ms.get(t.get("user_story")))
+        if up_to_sprint and (not m or m["name"] > up_to_sprint):
+            continue
+        if str(t["ref"]) not in checks:
+            out.append(t["ref"])
+    return sorted(out)
 
 
 def write_markdown(data: dict, root: Path = ROOT) -> None:
     (root / "docs" / "taiga").mkdir(parents=True, exist_ok=True)
     (root / "specs").mkdir(exist_ok=True)
     (root / "docs" / "taiga" / "backlog.md").write_text(render_backlog(data), encoding="utf-8")
-    (root / "specs" / "tasks.md").write_text(render_tasks_md(data), encoding="utf-8")
+    (root / "specs" / "tasks.md").write_text(render_tasks_md(data, load_checks(root)), encoding="utf-8")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from-json", metavar="FOLDER", help="rebuild the .md files from saved JSON, no network")
+    ap.add_argument("--missing-checks", metavar="SPRINT", help="list tasks without a check up to this sprint name, e.g. 'Sprint 1', no network")
     args = ap.parse_args()
+    if args.missing_checks:
+        data = load_json(ROOT / "docs" / "taiga")
+        print(missing_checks(data, load_checks(), args.missing_checks + "\uffff") or "every task has a check")
+        return
     if args.from_json:
         data = load_json(Path(args.from_json))
     else:

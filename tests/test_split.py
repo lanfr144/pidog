@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,13 +20,23 @@ def make_raw(folder: Path, per_object=5, objects=10):
                 (d / f"{label}_obj{o:02d}_{n:03d}.jpg").write_bytes(b"x")
 
 
+def run(argv):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return sd.main(argv)
+
+
+def paths(tmp):
+    return ["--raw", str(Path(tmp) / "raw"), "--train-out", str(Path(tmp) / "train"),
+            "--test-out", str(Path(tmp) / "test"), "--split-json", str(Path(tmp) / "split.json")]
+
+
 class SplitTests(unittest.TestCase):
     def test_no_leakage_ratio_and_repeatable(self):
         with tempfile.TemporaryDirectory() as tmp:
-            raw, out = Path(tmp) / "raw", Path(tmp) / "out"
-            make_raw(raw)
-            self.assertEqual(sd.main(["--raw", str(raw), "--out", str(out)]), 0)
-            first = {p.relative_to(out) for p in out.rglob("*.jpg")}
+            make_raw(Path(tmp) / "raw")
+            out = Path(tmp)
+            self.assertEqual(run(paths(tmp)), 0)
+            first = {p.relative_to(out) for p in out.rglob("*.jpg") if "raw" not in p.parts}
             for label in ("bleu", "vert", "jaune", "noir"):
                 train = {sd.object_key(p, label)[0] for p in (out / "train" / label).glob("*.jpg")}
                 test = {sd.object_key(p, label)[0] for p in (out / "test" / label).glob("*.jpg")}
@@ -32,8 +44,8 @@ class SplitTests(unittest.TestCase):
                 n_test = len(list((out / "test" / label).glob("*.jpg")))
                 self.assertEqual(len(list((out / "train" / label).glob("*.jpg"))) + n_test, 50)
                 self.assertTrue(8 <= n_test <= 15, n_test)
-            self.assertEqual(sd.main(["--raw", str(raw), "--out", str(out)]), 0)  # again: same split
-            self.assertEqual(first, {p.relative_to(out) for p in out.rglob("*.jpg")})
+            self.assertEqual(run(paths(tmp)), 0)  # again: same split
+            self.assertEqual(first, {p.relative_to(out) for p in out.rglob("*.jpg") if "raw" not in p.parts})
             self.assertTrue((out / "split.json").is_file())
 
     def test_missing_class_is_reported(self):
@@ -42,7 +54,7 @@ class SplitTests(unittest.TestCase):
             make_raw(raw)
             for p in (raw / "noir").iterdir():
                 p.unlink()
-            self.assertEqual(sd.main(["--raw", str(raw), "--out", str(Path(tmp) / "out"), "--dry-run"]), 1)
+            self.assertEqual(run(paths(tmp) + ["--dry-run"]), 1)
 
     def test_single_object_keeps_training_side(self):
         files = [Path(f"vert_bottle_{i:03d}.jpg") for i in range(4)]

@@ -45,3 +45,4 @@ test_photos/*
 dataset_export/
 # Editor / OS
 # The trained model IS tracked (models/*.onnx, small) so the demo is reproducible.
+wsl_doctor_report.txt

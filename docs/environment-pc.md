@@ -17,7 +17,7 @@ The PC never moves the dog. It builds, trains and simulates; `robot_hat` and `pi
 
 1. System packages with apt (Python headers, build tools, `python3-lgpio`, `python3-smbus`, `v4l-utils`, `mpg123`): the exact list that worked is the output of `bash scripts/check_pidog.sh` (save it: `bash scripts/check_pidog.sh | tee docs/check_pidog_report.txt`, TG-13).
 2. SunFounder: clone `robot-hat`, `vilib`, `pidog`; run each `install.py` with `/usr/bin/python3` after the patch below.
-3. Project: `pip install -r requirements.txt` (PC packages); training later with `requirements-train.txt` (PC only).
+3. Project: the system Python already has OpenCV 4.6, numpy, onnxruntime, flask and lgpio (checked with `wsl_doctor.sh`); `pip install -r requirements-pc.txt` only if something is missing (in a venv, `Ubuntu 24.04` refuses system-wide pip). Training later with `requirements-train.txt` (PC only).
 4. `cp .env.example .env`, fill in, `set -a; . ./.env; set +a`.
 
 ## The `install.py` patch (TG-11)
@@ -46,6 +46,6 @@ with `trixie/sid` before running it.
 |---|---|
 | TG-10 | this file |
 | TG-11 | the "patch" section above |
-| TG-12 | `requirements.txt` (PC), `requirements-dog.txt` (extra packages on the Pi), `requirements-train.txt` (PC training) |
+| TG-12 | `requirements.txt` (what the Pi lacks), `requirements-pc.txt` (PC and Docker), `requirements-dog.txt` (Pi), `requirements-train.txt` (PC training) |
 | TG-13 | `scripts/check_pidog.sh` (read-only) and `docs/check_pidog_report.txt` (the owner saves the last report) |
 | TG-14 | `.env.example` (names and harmless defaults, no secret) |

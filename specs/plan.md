@@ -23,6 +23,12 @@ camera -> locator -> classifier -> decision -> actuator -> log/web
 Rules: a layer only knows the interface of the next one; only `actuators/dog.py` imports `pidog` / `robot_hat`; the
 PC never imports them (they read `/proc/device-tree`, Pi only).
 
+Layout asked by the Student Guide (first prompt of the AI assistant), adapted: `app.py` (glue code and web page, setting `PORT`),
+`camera.py` (`CAMERA=dog|webcam|folder`), `classifier.py` (photo in, label and probability out), `gesture.py`
+(`GESTURE=dog|sim`, later the arm), `specs/`, `data/` (training photos, one folder per category), `test_photos/`,
+`models/recycling.onnx`, `requirements.txt`, `.env.example`. Here the modules live in `src/pidog_recycling/` and
+`app.py` is at the repository root; `actuators/` in the table is what the guide calls `gesture.py` (one file or a small package).
+
 ## 2. Technical choices
 
 | Topic | Choice | Why / alternative |
@@ -32,6 +38,7 @@ PC never imports them (they read `/proc/device-tree`, Pi only).
 | Images | OpenCV (headless 4.x) | camera, crop, plain-background locator |
 | Classifier | small pre-trained CNN fine-tuned on the PC, exported to ONNX | CPU only on the Pi; alternative: classic features + SVM if data is too small |
 | Docker | PC only (`python:3.12-slim`) | the Pi has no Docker; one command checks prerequisites |
+| Packages | `requirements.txt` = what the Pi lacks (flask, requests); `requirements-pc.txt` adds numpy, OpenCV, onnxruntime, Pillow, openai (PC and Docker) | the Pi already has OpenCV, onnxruntime, picamera2, pidog from the system; `pip install -r requirements.txt` in the Pi venv must not replace them |
 | Voice | MP3 files + `mpg123 -q` | `speak()` needs `sudo` |
 | Taiga | exported to `docs/taiga/` + `specs/tasks.md` by `scripts/export_taiga.py` | specs and tasks stay in Git |
 
@@ -43,7 +50,10 @@ PC never imports them (they read `/proc/device-tree`, Pi only).
 | 2 Train and test | 2026-12-10 to 2026-12-16 | 8 / 35 | model trained; chain runs on the PC with the on-screen head turn |
 | 3 Put it on the dog | 2026-12-17 to 2026-12-30 | 11 / 54 | runs on the dog (holidays 12-19 to 01-03: dog access to confirm) |
 | 4 Finish and show | 2026-12-31 to 2027-01-10 | 5 / 13 | ready for the 5-minute demo |
-| Demo | Thursday 2027-01-14 | | |
+| Demo | Thursday 2027-01-14 (owner); the guide lists week 4 on Thursday 2027-01-07: to confirm | | |
+
+Guide checkpoints (one per week): week 1 Thu 2026-12-03, week 2 Thu 2026-12-10, week 3 Thu 2026-12-17, no session on 2026-12-24 and 2026-12-31, week 4 Thu 2027-01-07.
+**Deadline from the guide:** `specs/` (principles, spec, plan, tasks) sent to the teacher after week 1, before the start of the second session (Thursday 2026-12-10), and approved before any application code is generated.
 
 Versions (tags): 1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2.0.0 demo.
 
@@ -63,12 +73,16 @@ A task is done when its PC test passes; a story is done when its dog test passes
 
 ## 5. Demo script (5 minutes)
 
+The guide asks for: items the dog has never seen, 1 minute on how the classifier was trained and what to improve, and the comparison of the two students' accuracies.
+
 1. Start: dog lying down, page open on the PC (30 s).
-2. Show 3 objects, one per bin; the dog turns, says the bin, wags (2 min).
-3. Show an unclear object: the dog tilts its head and says it is not sure; correct it in the page (1 min).
-4. Press reset (snaps or `Esc`); the dog lies down (20 s).
-5. Show the log, the numbers (precision, recall) and how the limit per bin works (1 min).
-6. Fallback if the dog or the network fails: the PC simulation with the same objects, and a recorded video.
+2. Items never seen, chosen by the teacher: the dog turns, says the bin, wags (1 min 30).
+3. An unclear item: the dog tilts its head and says it is not sure; correct it in the page (45 s).
+4. Press reset (snaps or `Esc`); the dog lies down (15 s).
+5. How it was trained (1 min): data, split by object, precision/recall per bin, limit per bin, what I would improve.
+6. Comparison with the other student's accuracy and with the school model (45 s).
+7. Questions: the teacher picks any part of the code; every line that moves a motor can be explained.
+8. Fallback if the dog or the network fails: the PC simulation with the same objects, and a recorded video.
 
 ## 6. Risks
 

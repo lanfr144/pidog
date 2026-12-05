@@ -1,5 +1,5 @@
-# PC only, for training (sprint 2). NOT installed on the Pi and not in the Docker "app" image.
--r requirements.txt
+# PC only, for training (sprint 2). NOT installed on the Pi (no PyTorch, no scikit-learn there) and not in the Docker "app" image.
+-r requirements-pc.txt
 torch
 torchvision
 onnx

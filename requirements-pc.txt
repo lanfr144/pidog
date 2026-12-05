@@ -1,0 +1,7 @@
+# PC and Docker: everything the application needs. Never installed on the Pi.
+-r requirements.txt
+numpy
+opencv-python-headless>=4.6,<5
+onnxruntime
+pillow
+openai
