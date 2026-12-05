@@ -1,0 +1,13 @@
+# Override file: gives the containers the webcam. Needs /dev/video0 to exist first.
+# In WSL2 the USB camera must be attached with usbipd-win (PowerShell, as administrator):
+#   usbipd list
+#   usbipd bind --busid <BUSID>
+#   usbipd attach --wsl --busid <BUSID>
+# and the WSL kernel needs the UVC/V4L2 drivers. Check in WSL: ls -l /dev/video0 ; v4l2-ctl --list-devices
+services:
+  app:
+    devices:
+      - "/dev/video0:/dev/video0"
+  check:
+    devices:
+      - "/dev/video0:/dev/video0"

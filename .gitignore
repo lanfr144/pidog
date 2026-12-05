@@ -1,0 +1,47 @@
+# Secrets & local environment (NEVER commit .env)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Virtual environments
+.venv/
+venv/
+env/
+# PiDog / lgpio / Raspberry Pi runtime artifacts
+.lgd-nfy*
+*.log
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Variable password.
+PIDOG_STATUS
+# Secrets and local settings (never in Git)
+*.pyc
+# lgpio creates named pipes (.lgd-nfy*) in the current directory
+# Local flag: is the PiDog available? (scripts/pidog_status.sh); missing file = unavailable
+# Runtime data: logs with photos, datasets (size, rights; the dataset description is data/split.json)
+logs/*
+!logs/.gitkeep
+data/*
+!data/.gitkeep
+!data/README.md
+!data/split.json
+test_photos/*
+!test_photos/.gitkeep
+dataset_export/
+# Editor / OS
+# The trained model IS tracked (models/*.onnx, small) so the demo is reproducible.

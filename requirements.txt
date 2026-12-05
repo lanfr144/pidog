@@ -1,0 +1,7 @@
+# PC dependencies only. On the Pi, robot_hat / vilib / pidog come from the SunFounder installers.
+flask
+numpy
+opencv-python-headless>=4.9,<5
+onnxruntime
+pillow
+requests

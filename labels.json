@@ -1,0 +1,51 @@
+{
+  "_comment": "Bin table. 'yaw' is a FIRST ESTIMATE in degrees (limit -35..35) for bins about 35 cm in front of the dog, spaced about 12 cm apart; to be calibrated on the real set-up (task 110). Left to right order: blue, green, yellow, black.",
+  "unsure_label": "inconnu",
+  "no_object_label": "aucun",
+  "labels": [
+    {
+      "id": "bleu",
+      "category": "Papier",
+      "colour": "blue",
+      "yaw": -27,
+      "threshold_env": "CONF_THRESHOLD_BLEU",
+      "speech": {
+        "fr": "Bac bleu, Papier",
+        "en": "Blue bin, Papier"
+      }
+    },
+    {
+      "id": "vert",
+      "category": "Verre",
+      "colour": "green",
+      "yaw": -9,
+      "threshold_env": "CONF_THRESHOLD_VERT",
+      "speech": {
+        "fr": "Bac vert, Verre",
+        "en": "Green bin, Verre"
+      }
+    },
+    {
+      "id": "jaune",
+      "category": "PMC",
+      "colour": "yellow",
+      "yaw": 9,
+      "threshold_env": "CONF_THRESHOLD_JAUNE",
+      "speech": {
+        "fr": "Bac jaune, PMC",
+        "en": "Yellow bin, PMC"
+      }
+    },
+    {
+      "id": "noir",
+      "category": "Résiduel",
+      "colour": "black",
+      "yaw": 27,
+      "threshold_env": "CONF_THRESHOLD_NOIR",
+      "speech": {
+        "fr": "Bac noir, Résiduel",
+        "en": "Black bin, Résiduel"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# PC only. Usage:
+#   docker compose run --rm check          # verify all prerequisites
+#   docker compose up app                  # run the app (CAMERA=folder works without a camera)
+#   docker compose -f docker-compose.yml -f docker-compose.webcam.yml up app   # with the webcam
+services:
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "${PORT:-8101}:${PORT:-8101}"
+    volumes:
+      - ./test_photos:/app/test_photos
+      - ./logs:/app/logs
+      - ./data:/app/data
+
+  check:
+    build: .
+    env_file: .env
+    command: ["python", "scripts/check_prereqs.py"]
+    volumes:
+      - ./test_photos:/app/test_photos
+      - ./logs:/app/logs
+      - ./data:/app/data

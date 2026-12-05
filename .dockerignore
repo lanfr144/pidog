@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+__pycache__
+logs
+data
+dataset_export
+test_photos
+docs
+*.docx
+*.pdf
