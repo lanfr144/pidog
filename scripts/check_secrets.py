@@ -44,7 +44,7 @@ def git_files() -> list[str]:
 def scan_files(files: list[str]) -> list[str]:
     report = []
     for f in files:
-        if f in SKIP_FILES or f.startswith(SKIP_PREFIX) or Path(f).suffix.lower() in BINARY:
+        if skipped(f):
             continue
         path = ROOT / f
         if not path.is_file():
@@ -57,11 +57,27 @@ def scan_files(files: list[str]) -> list[str]:
     return report
 
 
+def skipped(path: str) -> bool:
+    return path in SKIP_FILES or path.startswith(SKIP_PREFIX) or Path(path).suffix.lower() in BINARY
+
+
+def scan_log(log: str) -> list[str]:
+    """Findings in the added lines of `git log -p --format=@@%h` output: commit, file, name (never the value)."""
+    report, commit, path = [], "?", ""
+    for line in log.splitlines():
+        if line.startswith("@@"):
+            commit = line[2:]
+        elif line.startswith("+++ "):
+            path = line[4:].removeprefix("b/")
+        elif line.startswith("+") and not skipped(path):
+            report += [f"history {commit} {path}: {what}" for _, what in scan_text(line[1:])]
+    return report
+
+
 def scan_history() -> list[str]:
-    log = subprocess.run(["git", "log", "--all", "-p", "--no-color", "--", ".", ":(exclude)docs/teacher"], cwd=ROOT,
+    log = subprocess.run(["git", "log", "--all", "-p", "--no-color", "--format=@@%h"], cwd=ROOT,
                          capture_output=True, text=True).stdout
-    return [f"history: {what}" for line in log.splitlines() if line.startswith("+") and not line.startswith("+++")
-            for _, what in scan_text(line[1:])]
+    return scan_log(log)
 
 
 def main(argv: list[str]) -> int:

@@ -121,21 +121,17 @@ Renseigner ensuite les valeurs dans `.env` (**fichier ignoré par Git — ne jam
 | --- | --- | --- |
 | `PIDOG_HOST` | Adresse IP du PiDog | `${PIDOG_HOST}` *(donnée par le prof ou via `ip a`)* |
 | `PIDOG_SSH_USER` | Identifiant SSH sur le Raspberry Pi | `${PIDOG_SSH_USER}` *(ou login fourni)* |
-| `PIDOG_SSH_PASSWORD` | Mot de passe SSH *(préférer une clé SSH)* | `<mot_de_passe>` |
 | `PIDOG_BASE_URL` | URL de l'interface web Buddy (port 8000) | `http://${PIDOG_HOST}:8000/` |
 | `PIDOG_REMOTE_DIR` | Votre dossier personnel sur le Pi | `~/projects/<votre-nom>` |
-| `CAMERA_MODE` | Source caméra (`dog`, `webcam`, `folder`) | `folder` en WSL, `dog` sur le Pi |
-| `GESTURE_MODE` | Exécution gestes (`dog`, `sim`) | `sim` en WSL, `dog` sur le Pi |
-| `APP_PORT` | Port de votre app web | `8101` *(étudiant 1)* ou `8102` *(étudiant 2)* |
-| `CAMERA_USERNAME` / `CAMERA_PASSWORD` | Identifiants du flux/serveur caméra | `<login>` / `<mot_de_passe>` |
-| `CAMERA_BASE_URL` | URL du flux / app caméra | `http://${PIDOG_HOST}:8101/` |
+| `CAMERA` | Source caméra (`dog`, `webcam`, `folder`) | `folder` en WSL, `dog` sur le Pi |
+| `GESTURE` | Exécution gestes (`dog`, `sim`) | `sim` en WSL, `dog` sur le Pi |
+| `PORT` | Port de votre app web | `8101` *(étudiant 1)* ou `8102` *(étudiant 2)* |
 | `PIDOG_MAX_SPEED` | Vitesse max moteurs autorisée | `60` *(ne jamais dépasser 60)* |
 | `PIDOG_HEAD_YAW_LIMIT` | Limite gauche/droite tête (°) | `35` *(plage `-35..35`)* |
 | `PIDOG_HEAD_PITCH_LIMIT` | Limite haut/bas tête (°) | `20` *(plage `-20..20`)* |
 | `VOICE_AUDIO_FORMAT` | Format des fichiers vocaux | `mp3` *(joué par `mpg123 -q`)* |
 | `SCHOOL_API_KEY` | Clé API personnelle du serveur IA de l'école | `<clé fournie par l'enseignant>` |
-| `SCHOOL_AI_BASE_URL` | Adresse du serveur IA de l'école | `${SCHOOL_BASE_URL}` |
-| `OPENAI_API_KEY` / `OPENAI_BASE_URL` | Alias auto-liés aux variables `SCHOOL_*` | `${SCHOOL_API_KEY}` / `${SCHOOL_AI_BASE_URL}` |
+| `SCHOOL_BASE_URL` | Adresse du serveur IA de l'école | `${SCHOOL_BASE_URL}` |
 | `AI_MODEL_FAST` | Modèle rapide (texte + vision) | `school-fast` |
 | `AI_MODEL_GENERAL` | Modèle complet (prévoir `max_tokens >= 2000`) | `school-general` |
 | `AI_MODEL_TTS` | Synthèse vocale (générer les MP3 sur PC) | `school-tts` |
@@ -145,7 +141,7 @@ Renseigner ensuite les valeurs dans `.env` (**fichier ignoré par Git — ne jam
 ### 3.3 Tester l'accès au serveur IA de l'école (depuis WSL, puis depuis le Pi)
 ```bash
 set -a && source .env && set +a
-curl -H "Authorization: Bearer $SCHOOL_API_KEY" "$SCHOOL_AI_BASE_URL/models"
+curl -H "Authorization: Bearer $SCHOOL_API_KEY" "$SCHOOL_BASE_URL/models"
 ```
 > **Règle du cours** : appeler **uniquement** le serveur IA de l'école (`${SCHOOL_BASE_URL}`), jamais l'API publique OpenAI ni un service externe.
 
