@@ -362,7 +362,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 - [ ] TG-188 [DOG] Validate on the dog: entries filled with real dog information
   Check: (check to write at the start of its sprint)
 
-## Sprint 4 - Polish and show (2026-12-31 to 2027-01-10)
+## Sprint 4 - Polish and show (2026-12-31 to 2027-01-06)
 
 
 **TG-135** As a user, when the classifier is not sure enough, the dog tilts its head and says so (2 pts)

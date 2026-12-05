@@ -29,7 +29,7 @@ Points planned: 39 (stories of sprint 1). Points done: <owner, 2026-12-09>.
 | config.py, pidog_status.sh, split, export (unit tests) | pass in the authoring environment (`python3 -m unittest discover -s tests -t .`); owner re-runs in WSL | not applicable | |
 | check_prereqs.py | ran once, 0 missing | not yet | owner runs it in WSL and in Docker |
 | check_no_people.py | negative case only (positive detection needs OpenCV 4.x) | not applicable | |
-| Taiga export script | tested on a small data set; first real export still to run | not applicable | needs TAIGA_TOKEN or user and password in `.env` |
+| Taiga export script | tested on a small data set; first real export still to run | not applicable | needs `TAIGA_TOKEN` in `.env` (or the token typed at the terminal) |
 
 ## 3. What changed in the spec this week
 

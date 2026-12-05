@@ -125,8 +125,15 @@ Every setting is an environment variable (names in `.env.example`). Order of pri
 | `CONF_THRESHOLD_BLEU/VERT/JAUNE/NOIR` | 0..1 or empty | empty = `CONF_THRESHOLD` |
 | `UNSURE_POLICY` | `ask`, `residual` | `ask` |
 | `ARM_URL` | URL | empty |
-| `SCHOOL_BASE_URL`, `SCHOOL_API_KEY` | URL, key (secret) | server `http://${SCHOOL_BASE_URL}:4000` |
-| `PIDOG_HOST`, `PIDOG_SSH_USER`, `PIDOG_SSH_KEY`, `PIDOG_BASE_URL`, `PIDOG_REMOTE_DIR` | SSH by key | see `.env.example` |
+| `SCHOOL_BASE_URL` | URL (OpenAI-compatible) | `${SCHOOL_BASE_URL}` |
+| `SCHOOL_API_KEY` | the only secret; typed in `.env`, never in Git, never printed, never copied to the dog | empty |
+| `AI_MODEL_FAST`, `AI_MODEL_GENERAL`, `AI_MODEL_TTS` | school model names | `school-fast`, `school-general`, `school-tts` |
+| `AI_TTS_VOICE`, `VOICE_AUDIO_FORMAT` | voice name, `mp3` only | `male-french`, `mp3` |
+| `PIDOG_MAX_SPEED`, `PIDOG_HEAD_YAW_LIMIT`, `PIDOG_HEAD_PITCH_LIMIT` | numbers; can only lower the hard limits 60, 35 and 20 | 60, 35, 20 |
+| `TAIGA_URL`, `TAIGA_PROJECT`, `TAIGA_TOKEN` | export only; token is secret (or typed at the terminal) | `${TAIGA_URL}`, 20, empty |
+| `PIDOG_HOST`, `PIDOG_SSH_USER`, `PIDOG_SSH_KEY`, `PIDOG_BASE_URL`, `PIDOG_REMOTE_DIR` | SSH by key (path of the private key, never a password) | see `.env.example` |
+
+`.env` and `.env.example` always have the same names (`scripts/check_env_sync.py`); there is no password variable at all (`scripts/check_secrets.py`).
 
 A wrong value stops the application at start with a clear message (`ConfigError`); it never silently uses another value.
 
@@ -205,11 +212,36 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 - Experiment for the report (suggested by the guide): ask `school-general` or `school-fast` to classify the test photos and compare its accuracy with the local model. At the end of the project the two students compare their accuracies and explain the difference.
 - Pi: Raspberry Pi 5 (hostname AIHound), with `onnxruntime`, OpenCV, `picamera2` and `pidog` from the system; no PyTorch, no scikit-learn.
 
-## 13. Not in scope
+## 13. Acceptance criteria
+
+A story is accepted when its criteria below are met on the PC and, for the dog column, on the dog (or the dog was unavailable and this is written in the weekly review). Each criterion is checked by a test, a script or a visible result; the Taiga story repeats it under "Acceptance criteria".
+
+| Id | Criterion (measurable) | Scenario | PC check | Dog check |
+|---|---|---|---|---|
+| AC-01 | With `p >= limit(L)` the decision is L; with `p < limit(L)` it is `inconnu`; the page shows the label and p as a percentage | 5.1, 5.2 | unit tests on the decision function | same code, dog tilts head |
+| AC-02 | Each bin has its own limit; an empty limit falls back to `CONF_THRESHOLD`; a value outside 0..1 stops the start with `ConfigError` | 5.10 | unit tests (`test_config`) | `check_prereqs.py` on the Pi |
+| AC-03 | A sure decision turns the head to the yaw of the bin (-27, -9, +9, +27), says the bin name, wags the tail and returns to the start position within 10 s | 5.1 | console line `[SIM]` and head drawn on the page | owner "go", head, voice, tail |
+| AC-04 | Not sure: head tilt (`tilting_head_left`) and "not sure" said; nothing pointed at; log decision `inconnu` | 5.2 | unit test and `[SIM]` line | owner "go" |
+| AC-05 | No object (`aucun`): no gesture, no sound, log entry written | 5.3 | test with an empty-background photo | same |
+| AC-06 | Safety limits: speed <= 60, yaw -35..35, pitch -20..20; `.env` can only lower them (above gives `ConfigError`); a pose beyond a limit is refused, not clipped silently | 11 | unit tests `test_safety_limits_can_only_be_lowered` | read the limits in the start log line |
+| AC-07 | `Esc` or the reset button brings the head back to the start position; the dog ends lying down, also after Ctrl+C | 5.5, 11 | simulation test | owner "go", dog lies down |
+| AC-08 | Each decision adds one line to `logs/log.jsonl` with photo, date, dog decision, label and p; the page shows the log with the photo | 5.6, 8 | unit test on the format, page check | same, photo from the dog camera |
+| AC-09 | A human answer writes `human_label` and `corrected_at` in the log and saves the photo under `data/corrections/<label>/` | 5.7 | unit test and page check | same |
+| AC-10 | `scripts/export_dataset.py` (sprint 4) writes `dataset_export/<label>/<id>.jpg` and `manifest.csv` from entries with a `human_label` only; running it twice gives the same result | 5.8 | unit test on a temporary folder | not applicable |
+| AC-11 | `PIDOG_STATUS` missing or `unavailable` gives PC simulation and zero commands to the dog; `GESTURE=dog` is refused unless on the Pi with `available` | 5.9 | unit tests `test_config` and `test_status_script` | not applicable |
+| AC-12 | With `GESTURE=arm`, one `POST $ARM_URL/sort` per sure decision; on HTTP error or after 10 s it behaves as "not sure"; the same call works with `curl` | 5.11, 10 | test against a small local server | not applicable (no arm yet) |
+| AC-13 | Classifier on the test set (photos the model never saw): precision, recall, specificity, F1 per label, accuracy, confusion matrix and share of "not sure" are written in the report; the numeric targets are fixed in `plan.md` after the first model (sprint 2) and not changed afterwards without a note | 12 | `evaluate.py` (TG-67) | same model file, timing on the Pi |
+| AC-14 | No people: photos with a face or a person are refused by the checker and never enter `data/` | 12 | `scripts/check_no_people.py` | not applicable |
+| AC-15 | No password, key or token in Git; `.env` and `.env.example` have the same names | 6 | `check_secrets.py` and `check_env_sync.py` | not applicable |
+| AC-16 | The demo of Thursday 2027-01-07 runs from a clean checkout in 5 minutes following `plan.md` section 5, on the PC at least, on the dog if available | all | rehearsal on Jan 6 | rehearsal with the dog |
+
+Rules: a criterion that cannot be checked is rewritten until it can; a changed behaviour changes its criterion in the same commit; the weekly review lists which criteria passed, failed or were not checked.
+
+## 14. Not in scope
 
 Walking, recognising people, several objects at once, learning on the dog, sorting by material beyond the 4 bins, any cloud service other than the school server.
 
-## 14. Open points
+## 15. Open points
 
 1. Black bin = Residual: to confirm with the teacher.
 2. List of demo objects and example photos: waiting for the sorting company.
@@ -217,5 +249,5 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 4. Can finger snaps be detected (sensor `sound_direction` or microphone)? Results of the audio checks expected on Monday 2026-12-07. Fallback: `Esc` and web button.
 5. Real yaw angles: measure on the dog.
 6. Dog available during the school holidays (2026-12-19 to 2027-01-03)?
-7. Demo date: the owner said Thursday 2027-01-14; the guide's table puts week 4 on Thursday 2027-01-07. To confirm with the teacher.
+7. Demo date: Thursday 2027-01-07 (week 4 of the guide), decided by the owner on 2026-12-05; the teacher's agreement is still to be noted.
 8. Port: the guide gives 8101 to the first student and 8102 to the second; `PORT` in `.env` holds the one the teacher assigns.

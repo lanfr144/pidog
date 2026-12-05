@@ -49,8 +49,8 @@ Layout asked by the Student Guide (first prompt of the AI assistant), adapted: `
 | 1 Set up and collect | 2026-12-03 to 2026-12-09 | 11 / 39 | spec approved; environment checked; photo protocol ready |
 | 2 Train and test | 2026-12-10 to 2026-12-16 | 8 / 35 | model trained; chain runs on the PC with the on-screen head turn |
 | 3 Put it on the dog | 2026-12-17 to 2026-12-30 | 11 / 54 | runs on the dog (holidays 12-19 to 01-03: dog access to confirm) |
-| 4 Finish and show | 2026-12-31 to 2027-01-10 | 5 / 13 | ready for the 5-minute demo |
-| Demo | Thursday 2027-01-14 (owner); the guide lists week 4 on Thursday 2027-01-07: to confirm | | |
+| 4 Finish and show | 2026-12-31 to 2027-01-06 | 5 / 13 | ready for the 5-minute demo (only 2027-01-04 to 01-06 are working days) |
+| Demo | Thursday 2027-01-07 (week 4 of the guide; owner, 2026-12-05) | | |
 
 Guide checkpoints (one per week): week 1 Thu 2026-12-03, week 2 Thu 2026-12-10, week 3 Thu 2026-12-17, no session on 2026-12-24 and 2026-12-31, week 4 Thu 2027-01-07.
 **Deadline from the guide:** `specs/` (principles, spec, plan, tasks) sent to the teacher after week 1, before the start of the second session (Thursday 2026-12-10), and approved before any application code is generated.
@@ -69,7 +69,13 @@ Versions (tags): 1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2
 | reset | `Esc`, button | snaps (if possible), `Esc`, button; dog ends lying down |
 | log and correction | corrected photo appears under its label | same |
 
+Acceptance criteria AC-01 to AC-16 (spec section 13) are the checklist of these tests; the weekly review ticks them.
+
 A task is done when its PC test passes; a story is done when its dog test passes or the dog was unavailable and this is written in the weekly review.
+
+### Existing simulation tooling (`src/pidog_app/`)
+
+Before the specs existed, a first WSL simulator of the PiDog API was written: `MockPidog`, `MockVilib`, the factory `create_pidog()` / `get_vilib()` / `is_raspberry_pi()`, a capability table, named behaviours and the list of valid actions (including `tilting_head_left`), with `examples/demo_wsl.py` and `scripts/inspect_pidog.py`. It contains no recycling logic. It is kept as environment tooling and reused: `GESTURE=sim` and `actuators/dog.py` obtain their dog object from `create_pidog()`, so the same code runs on the PC (mock) and on the Pi (real library). It was committed before the specification was approved; it is not part of the graded application and every new behaviour is written against the spec, not against this code. Its old `.env` names are replaced by the names of spec section 6.
 
 ## 5. Demo script (5 minutes)
 
@@ -88,7 +94,7 @@ The guide asks for: items the dog has never seen, 1 minute on how the classifier
 
 | Risk | Answer |
 |---|---|
-| Dog unavailable, holidays | first dog tests before 2026-12-19; calibration 2027-01-04 to 2027-01-10 |
+| Dog unavailable, holidays | first dog tests before 2026-12-19; calibration 2027-01-04 to 2027-01-06 |
 | Webcam not visible in WSL | `check_prereqs.py`; `CAMERA=folder` |
 | Finger snaps cannot be detected | `Esc` and web button |
 | Too few clean photos, especially Residual | collection starts now; sorting company photos as extra |

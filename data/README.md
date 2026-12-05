@@ -3,7 +3,7 @@
 ```
 data/raw/<label>/<label>_<object>_<nnn>.jpg   our own photos (labels: bleu, vert, jaune, noir)
 data/raw_external/                            photos from the sorting company (keep their licence text next to them)
-data/train/, data/test/                       made by scripts/split_dataset.py (copies)
+data/train/<label>/                           made by scripts/split_dataset.py (copies); the test set goes to test_photos/<label>/
 data/split.json                               the only file here that is committed: seed, counts, test objects
 ```
 

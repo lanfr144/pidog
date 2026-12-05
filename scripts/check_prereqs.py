@@ -61,7 +61,7 @@ for m, label in PI_PACKAGES.items():
 
 # 3. Settings: names only, never values
 NEEDED = ["CAMERA", "GESTURE", "PORT", "CONF_THRESHOLD"]
-OPTIONAL = ["SCHOOL_API_KEY", "PIDOG_HOST", "PIDOG_SSH_USER", "PIDOG_REMOTE_DIR", "PIDOG_BASE_URL"]
+OPTIONAL = ["SCHOOL_API_KEY", "SCHOOL_BASE_URL", "PIDOG_HOST", "PIDOG_SSH_USER", "PIDOG_SSH_KEY", "PIDOG_REMOTE_DIR", "PIDOG_BASE_URL"]
 for n in NEEDED:
     add("OK" if os.environ.get(n) else "FAIL", f"setting {n}", "set" if os.environ.get(n) else "missing in .env")
 for n in OPTIONAL:

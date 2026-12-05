@@ -17,6 +17,7 @@ STATUS_VALUES = ("available", "unavailable")
 CAMERAS = ("webcam", "folder", "dog")
 GESTURES = ("sim", "dog", "arm")
 UNSURE_POLICIES = ("ask", "residual")
+HARD_MAX_SPEED, HARD_MAX_YAW, HARD_MAX_PITCH = 60, 35.0, 20.0  # Student Guide safety rules: .env can only lower them
 
 
 class ConfigError(ValueError):
@@ -64,9 +65,36 @@ class Settings:
     thresholds: dict = field(default_factory=dict)  # label id -> limit actually used
     unsure_policy: str = "ask"
     arm_url: str = ""
+    max_speed: int = HARD_MAX_SPEED
+    yaw_limit: float = HARD_MAX_YAW
+    pitch_limit: float = HARD_MAX_PITCH
+    school_base_url: str = "${SCHOOL_BASE_URL}"
+    model_fast: str = "school-fast"
+    model_general: str = "school-general"
+    model_tts: str = "school-tts"
+    tts_voice: str = "male-french"
+    voice_format: str = "mp3"
 
     def threshold_for(self, label_id: str) -> float:
         return self.thresholds.get(label_id, self.conf_threshold)
+
+
+def _limit(env, name: str, hard: float) -> float:
+    raw = (env.get(name) or "").strip()
+    if not raw:
+        return hard
+    try:
+        value = float(raw)
+    except ValueError as exc:
+        raise ConfigError(f"{name}={raw!r} is not a number") from exc
+    if not 0 < value <= hard:
+        raise ConfigError(f"{name}={value:g} refused: must be above 0 and at most {hard:g} (safety rule)")
+    return value
+
+
+def school_api_key(env=None) -> str:
+    """The only secret. Read it when a call is made; it is never stored in Settings and never printed."""
+    return (os.environ if env is None else env).get("SCHOOL_API_KEY", "")
 
 
 def default_modes(status: str, pi: bool, has_webcam: bool = True) -> tuple[str, str]:
@@ -112,7 +140,20 @@ def load_settings(env=None, root: Path = ROOT, pi: bool | None = None, has_webca
     arm_url = (env.get("ARM_URL") or "").rstrip("/")
     if gesture == "arm" and not arm_url:
         raise ConfigError("GESTURE=arm needs ARM_URL")
-    return Settings(status, pi, camera, gesture, port, default_limit, thresholds, policy, arm_url)
+    max_speed = int(_limit(env, "PIDOG_MAX_SPEED", HARD_MAX_SPEED))
+    yaw_limit = _limit(env, "PIDOG_HEAD_YAW_LIMIT", HARD_MAX_YAW)
+    pitch_limit = _limit(env, "PIDOG_HEAD_PITCH_LIMIT", HARD_MAX_PITCH)
+    for label in load_labels(root)["labels"]:
+        if abs(label["yaw"]) > yaw_limit:
+            raise ConfigError(f"yaw {label['yaw']} of bin {label['id']} is outside PIDOG_HEAD_YAW_LIMIT={yaw_limit:g}")
+    voice_format = env.get("VOICE_AUDIO_FORMAT") or "mp3"
+    if voice_format != "mp3":
+        raise ConfigError("VOICE_AUDIO_FORMAT must be mp3 (the Pi plays MP3 only)")
+    return Settings(status, pi, camera, gesture, port, default_limit, thresholds, policy, arm_url,
+                    max_speed, yaw_limit, pitch_limit,
+                    env.get("SCHOOL_BASE_URL") or Settings.school_base_url,
+                    env.get("AI_MODEL_FAST") or Settings.model_fast, env.get("AI_MODEL_GENERAL") or Settings.model_general,
+                    env.get("AI_MODEL_TTS") or Settings.model_tts, env.get("AI_TTS_VOICE") or Settings.tts_voice, voice_format)
 
 
 if __name__ == "__main__":  # python -m pidog_recycling.config  (from src/): prints the settings, never a secret

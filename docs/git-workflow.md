@@ -24,7 +24,7 @@ set -a; . ./.env; set +a
 python3 scripts/export_taiga.py
 git add docs/taiga specs/tasks.md && git commit -m "TG-26 Taiga export"
 ```
-Needs `TAIGA_TOKEN` (copy from the browser) or `TAIGA_USER` and `TAIGA_PASSWORD` in `.env`. Read-only for Taiga.
+Needs `TAIGA_TOKEN` in `.env` (copy it from the browser), or the script asks for it at the terminal with hidden input. No Taiga password is stored anywhere. Read-only for Taiga.
 
 ## First push (TG-23)
 ```bash

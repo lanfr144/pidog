@@ -2,8 +2,9 @@
 """Export the Taiga project to Git: docs/taiga/*.json, docs/taiga/backlog.md and specs/tasks.md.
 
 Only the Python standard library is used. Read-only: it never changes anything in Taiga.
-Settings from the environment (.env sourced): TAIGA_URL, TAIGA_PROJECT, and either TAIGA_TOKEN
-or TAIGA_USER + TAIGA_PASSWORD. Secrets are never printed or written.
+Settings from the environment (.env sourced): TAIGA_URL, TAIGA_PROJECT, TAIGA_TOKEN.
+No password is ever read from a file or from .env: without TAIGA_TOKEN the script asks for the
+token at the terminal (hidden input). Secrets are never printed or written.
 
     set -a; . ./.env; set +a
     python3 scripts/export_taiga.py                 # export
@@ -46,10 +47,13 @@ def get_token(base: str) -> str:
     token = os.environ.get("TAIGA_TOKEN", "")
     if token:
         return token
-    user, password = os.environ.get("TAIGA_USER", ""), os.environ.get("TAIGA_PASSWORD", "")
-    if not (user and password):
-        sys.exit("Set TAIGA_TOKEN, or TAIGA_USER and TAIGA_PASSWORD, in .env (names only are in .env.example).")
-    return api(base, "/auth", "", {"type": "normal", "username": user, "password": password})["auth_token"]
+    if not sys.stdin.isatty():
+        sys.exit("Set TAIGA_TOKEN in .env (copy it from the browser: localStorage.token), or run the script in a terminal.")
+    import getpass
+    token = getpass.getpass("Taiga token (input hidden, not stored): ").strip()
+    if not token:
+        sys.exit("No token given.")
+    return token
 
 
 def fetch_all(base: str, project: str) -> dict:

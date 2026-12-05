@@ -61,6 +61,24 @@ class StatusTests(unittest.TestCase):
             with self.assertRaises(config.ConfigError, msg=str(env)):
                 config.load_settings(env, self.root, pi=False, has_webcam=True)
 
+    def test_safety_limits_can_only_be_lowered(self):
+        for env in ({"PIDOG_MAX_SPEED": "61"}, {"PIDOG_HEAD_YAW_LIMIT": "36"}, {"PIDOG_HEAD_PITCH_LIMIT": "21"},
+                    {"PIDOG_MAX_SPEED": "0"}, {"PIDOG_HEAD_YAW_LIMIT": "abc"}, {"PIDOG_HEAD_YAW_LIMIT": "20"}):  # 20 < yaw 27 of a bin
+            with self.assertRaises(config.ConfigError, msg=str(env)):
+                config.load_settings(env, self.root, pi=False, has_webcam=True)
+        s = config.load_settings({"PIDOG_MAX_SPEED": "40", "PIDOG_HEAD_PITCH_LIMIT": "10"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual((s.max_speed, s.yaw_limit, s.pitch_limit), (40, 35.0, 10.0))
+        d = config.load_settings({}, self.root, pi=False, has_webcam=True)
+        self.assertEqual((d.max_speed, d.yaw_limit, d.pitch_limit), (60, 35.0, 20.0))
+
+    def test_school_settings_and_secret(self):
+        s = config.load_settings({"SCHOOL_API_KEY": "k-123", "AI_TTS_VOICE": "female-french"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.tts_voice, "female-french")
+        self.assertNotIn("k-123", repr(s))  # the key is never stored in Settings
+        self.assertEqual(config.school_api_key({"SCHOOL_API_KEY": "k-123"}), "k-123")
+        with self.assertRaises(config.ConfigError):
+            config.load_settings({"VOICE_AUDIO_FORMAT": "wav"}, self.root, pi=False, has_webcam=True)
+
     def test_arm_needs_url(self):
         s = config.load_settings({"GESTURE": "arm", "ARM_URL": "http://arm.local:8080/"}, self.root, pi=False, has_webcam=True)
         self.assertEqual(s.arm_url, "http://arm.local:8080")
