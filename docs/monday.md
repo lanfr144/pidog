@@ -1,0 +1,48 @@
+# Monday tests (read-only)
+
+Nothing is installed and nothing moves. The commands are in scripts; the output goes to `logs/monday_<date>.log`
+(the log holds no key). Run them from `~/pidog`, after `cp .env.example .env` and filling `.env`.
+
+```bash
+./scripts/monday.sh list     # the list below, with the command of each test
+./scripts/monday.sh pc       # tests that need no dog
+./scripts/monday.sh dog      # tests on the PiDog (shows a warning, waits for Enter; needs PIDOG_STATUS=available)
+```
+
+## 1. PC (no dog)
+
+| Test | What it decides | Command |
+|---|---|---|
+| P1 `.env` names = `.env.example` names | nothing forgotten | `scripts/check_env_sync.py` |
+| P2 no secret or school address in Git | the public repository stays clean | `scripts/check_secrets.py` |
+| P3 unit tests | the code still works | `PYTHONPATH=src python3 -m unittest discover -s tests -t .` |
+| P4 prerequisites | Python packages, webcam, folders | `scripts/check_prereqs.py` |
+| P5 LLM: school and external, text and vision | `LLM_STATUS` and the route (`LLM_PROVIDER`) | `scripts/check_llm.py` |
+| P6 TTS: WAV, MP3 | `VOICE_AUDIO_FORMAT` (WAV preferred) | `scripts/check_tts.py` |
+| P7 datasets | what is downloaded | `scripts/fetch_datasets.py --dry-run` |
+
+P5 and P6 only work inside the school network for the school server. From home, `LLM_STATUS` stays `unavailable`
+and the external LLM (Mistral by default) is used if `EXTERNAL_LLM_API_KEY` is set.
+Listen to the files written by P6 (`$DATA_DIR/voice_test/`): voice, pronunciation of the bin names.
+
+## 2. PiDog (read-only)
+
+Set `scripts/pidog_status.sh set available` only when you are the one using the dog (tell the other student).
+
+| Test | What it decides | Command |
+|---|---|---|
+| D1 ssh key, remote folder, web page | the dog is reachable | `./todo_wsl.sh check` |
+| D2 who holds camera, motors, audio (Buddy?) | no conflict with the teacher's program | `./todo_wsl.sh remote procs` |
+| D3 OS, Python, temperature, disk | environment page | `./todo_wsl.sh remote info` |
+| D4 `command -v aplay mpg123` and versions of pidog, robot_hat, vilib, picamera2, onnxruntime, cv2 | WAV or MP3 on the dog; what is missing | `./todo_wsl.sh remote versions` |
+| D5 microphone, two finger snaps | microphone and sound direction | `./todo_wsl.sh audio --record` |
+| D6 library API (sound direction, battery, ultrasonic) | how the sensors are read | `./todo_wsl.sh remote api` |
+| D7 camera detected, one photo, its size | 640x480 or 640x640 for the sorting company | `./todo_wsl.sh camera` |
+| D8 does the dog reach the internet? | can anything be installed or an external LLM be called from the dog (information only) | included in D4 |
+
+Not part of this list, because each needs its own go: playing a sound (`aplay`/`mpg123`), any movement (`./todo_wsl.sh hello-go`).
+
+## 3. What to bring back
+
+Paste `logs/monday_<date>.log` and `logs/dog_session_<date>.log`, and answer: WAV or MP3? microphone present?
+school LLM reachable from the classroom? photo size?

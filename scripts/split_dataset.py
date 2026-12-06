@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Split the photos into train / test (about 80 / 20) WITHOUT leakage and count per category.
 
-Input : data/raw/<label>/<label>_<object>_<nnn>.jpg   (label = bleu | vert | jaune | noir, see labels.json)
+Input : data/raw/<label>/<label>_<object>_<nnn>.jpg   (label = an ACTIVE label of .env LABELS, default paper_cardboard | glass | pmc, see labels.json)
 Output: data/train/<label>/... and test_photos/<label>/... (copies; test_photos is the test set the model never saw,
         and the folder that CAMERA=folder walks), plus data/split.json (kept in Git).
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -25,12 +26,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = {".jpg", ".jpeg", ".png"}
-PATTERN = re.compile(r"^(?P<label>[a-z]+)_(?P<obj>.+)_(?P<n>\d+)$")
+ACTIVE_ENV_DEFAULT = 35.0  # only used to read the label names; angles are not needed here
 
 
 def object_key(path: Path, label: str) -> tuple[str, bool]:
-    m = PATTERN.match(path.stem)
-    if m and m.group("label") == label:
+    m = re.match(rf"^{re.escape(label)}_(?P<obj>.+)_(?P<n>\d+)$", path.stem)
+    if m:
         return m.group("obj"), True
     return path.stem, False
 
@@ -70,7 +71,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     raw = Path(a.raw)
-    labels = [x["id"] for x in json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))["labels"]]
+    sys.path.insert(0, str(ROOT / "src"))
+    from pidog_recycling import config
+    labels = [x.id for x in config.build_labels(os.environ, ACTIVE_ENV_DEFAULT, ROOT)]
     report, problems = {}, 0
     for label in labels:
         folder = raw / label

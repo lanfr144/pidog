@@ -83,6 +83,21 @@ for d in ["test_photos", "logs", "data"]:
 flag = ROOT / "PIDOG_STATUS"
 state = flag.read_text().strip() if flag.is_file() else "unavailable (file missing)"
 add("OK", "PIDOG_STATUS", state)
+llm_flag = ROOT / "LLM_STATUS"
+add("OK", "LLM_STATUS", llm_flag.read_text().strip() if llm_flag.is_file() else "unavailable (file missing)")
+
+# 5b. Settings, labels and voice format (the same checks as the application at start)
+sys.path.insert(0, str(ROOT / "src"))
+try:
+    from pidog_recycling import config
+    st = config.load_settings(dict(os.environ), ROOT, pi=IS_PI)
+    add("OK", "labels", ", ".join(f"{x.id}({x.colour}, {x.yaw:g})" for x in st.labels))
+    add("OK", "voice format", st.voice_format)
+    add("OK", "LLM route", f"{st.llm_route(dict(os.environ))} (LLM_PROVIDER={st.llm_provider})")
+except ModuleNotFoundError as e:  # only scripts/check_prereqs.py was copied (dog): the settings are checked on the PC
+    add("WARN", "settings", f"src/pidog_recycling not here ({e.name}); checked on the PC")
+except Exception as e:  # ConfigError: the message says what to fix
+    add("FAIL", "settings", f"{type(e).__name__}: {e}"[:160])
 
 # 6. Camera device when CAMERA=webcam
 cam = os.environ.get("CAMERA", "")
@@ -99,14 +114,16 @@ elif cam == "folder":
 elif cam == "dog":
     add("OK" if IS_PI else "FAIL", "CAMERA=dog", "running on the Pi" if IS_PI else "only possible on the Pi")
 
-# 7. School AI server reachable (TCP only, no key sent, no request body)
-base = os.environ.get("SCHOOL_BASE_URL", "http://${SCHOOL_BASE_URL}:4000")
-u = urlparse(base)
-try:
-    with socket.create_connection((u.hostname, u.port or 80), timeout=3):
-        add("OK", "school AI server", f"{u.hostname}:{u.port} reachable")
-except OSError as e:
-    add("WARN", "school AI server", f"{u.hostname}:{u.port} not reachable ({e.__class__.__name__}); only needed for the experiment")
+# 7. School AI server reachable (TCP only, no key sent, no request body; the address stays in .env and is not printed)
+u = urlparse(os.environ.get("SCHOOL_BASE_URL", ""))
+if not u.hostname:
+    add("WARN", "school AI server", "SCHOOL_BASE_URL not set in .env; only needed for the experiment")
+else:
+    try:
+        with socket.create_connection((u.hostname, u.port or 80), timeout=3):
+            add("OK", "school AI server", "reachable")
+    except OSError as e:
+        add("WARN", "school AI server", f"not reachable ({e.__class__.__name__}); only needed for the experiment")
 
 # Report
 width = max(len(r[1]) for r in results)

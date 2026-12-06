@@ -9,10 +9,10 @@ Goal: training data and a test set the model never saw, taken like the demo. Obj
 - One object at a time. No hand in the picture if it can be avoided. No faces, no screens showing people, no readable names or addresses on labels.
 
 ## What to photograph
-- 4 labels: `bleu` (Paper), `vert` (Glass), `jaune` (PMC), `noir` (Residual).
-- About 50 photos per label, about 80 for `noir` (very varied). Count different OBJECTS, not only angles: at least 10 objects per label, 3 to 5 photos each (different side, rotation, position).
+- The active labels of `.env` (default 3: `paper_cardboard`, `glass`, `pmc`; `python3 scripts/check_prereqs.py` lists them).
+- About 50 photos per label (more for a very varied category). Count different OBJECTS, not only angles: at least 10 objects per label, 3 to 5 photos each (different side, rotation, position).
 - Ambiguous objects (greasy pizza box, drink carton, dirty paper): label them by the bin they belong to in the sorting guide the teacher gives; if you cannot decide, do not photograph them. The dog only reports a bin and a probability, so no further rule is needed.
-- The test set (`test_photos/`) is made only of your own webcam photos. Photos from the sorting company (`data/raw_external/`, with their licence text) are extra training data.
+- The test set (`test_photos/`) is made only of your own webcam photos. Photos from the sorting company (`data/raw_external/`, with their licence text) are extra training data, like RealWaste and TrashNet (`scripts/fetch_datasets.py`, prefixes `rw-`, `tn-`). Own photos get the prefix `own-` in the object name if they ever mix with those.
 
 ## File names
 `data/raw/<label>/<label>_<object>_<nnn>.jpg` - for example `vert_bottle-green_003.jpg`. Resolution 640x480 or more, JPEG.

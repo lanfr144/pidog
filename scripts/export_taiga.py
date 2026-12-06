@@ -20,6 +20,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import infra_guard  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 RESOURCES = {  # file name -> API path (project filter added)
     "milestones": "/milestones?project={p}",
@@ -54,6 +57,21 @@ def get_token(base: str) -> str:
     if not token:
         sys.exit("No token given.")
     return token
+
+
+def scrub_data(data):
+    """Replace the real addresses, accounts and secrets of .env by ${NAME} in every text of the export."""
+    values = infra_guard.sensitive_values({**infra_guard.read_env(ROOT / ".env"),
+                                           **{k: v for k, v in os.environ.items() if k in infra_guard.SENSITIVE and v}})
+    def walk(x):
+        if isinstance(x, str):
+            return infra_guard.scrub(x, values)
+        if isinstance(x, list):
+            return [walk(i) for i in x]
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        return x
+    return walk(data)
 
 
 def fetch_all(base: str, project: str) -> dict:
@@ -172,8 +190,10 @@ def main() -> None:
     if args.from_json:
         data = load_json(Path(args.from_json))
     else:
-        base = os.environ.get("TAIGA_URL", "${TAIGA_URL}")
-        data = fetch_all(base, os.environ.get("TAIGA_PROJECT", "20"))
+        base = os.environ.get("TAIGA_URL", "")
+        if not base:
+            sys.exit("Set TAIGA_URL in .env (address of the Taiga server).")
+        data = scrub_data(fetch_all(base, os.environ.get("TAIGA_PROJECT", "20")))
         save_json(data, ROOT / "docs" / "taiga")
     write_markdown(data)
     print(f"{len(data['userstories'])} stories, {len(data['tasks'])} tasks -> docs/taiga/ and specs/tasks.md")

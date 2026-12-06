@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,7 +17,7 @@ except ImportError:  # pragma: no cover
 
 
 def _has_cascades():
-    return cv2 is not None and (Path(getattr(cv2.data, "haarcascades", "")) / "haarcascade_frontalface_default.xml").is_file()
+    return cv2 is not None and cnp.haar_dir(cv2) is not None
 
 
 @unittest.skipUnless(_has_cascades(), "OpenCV 4.x with Haar files not installed here")
@@ -33,6 +34,23 @@ class NoPeopleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HaarFolderTests(unittest.TestCase):
+    def test_works_without_cv2_data_attribute(self):
+        # Ubuntu's python3-opencv has no cv2.data: the folder must still be found (or None), never an AttributeError
+        class Fake:  # no 'data' attribute
+            pass
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "haarcascade_frontalface_default.xml").write_text("<x/>")
+            old = os.environ.get("OPENCV_HAAR_DIR")
+            os.environ["OPENCV_HAAR_DIR"] = tmp
+            try:
+                self.assertEqual(cnp.haar_dir(Fake()), Path(tmp))
+            finally:
+                os.environ.pop("OPENCV_HAAR_DIR", None) if old is None else os.environ.__setitem__("OPENCV_HAAR_DIR", old)
+        os.environ.pop("OPENCV_HAAR_DIR", None)
+        self.assertTrue(cnp.haar_dir(Fake()) is None or cnp.haar_dir(Fake()).is_dir())
 
 
 class NoCascadeTests(unittest.TestCase):

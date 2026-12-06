@@ -1,0 +1,165 @@
+import contextlib
+import importlib.util
+import io
+import os
+import re
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("fetch_datasets", ROOT / "scripts" / "fetch_datasets.py")
+fd = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fd)
+
+TN = {"cardboard": 2, "glass": 2, "metal": 1, "paper": 3, "plastic": 2, "trash": 1}
+RW = {"Cardboard": 2, "Food Organics": 1, "Glass": 2, "Metal": 1, "Miscellaneous Trash": 1, "Paper": 1, "Plastic": 2,
+      "Textile Trash": 1, "Vegetation": 1}
+
+
+def make_zip(path: Path, top: str, classes: dict, evil=False):
+    with zipfile.ZipFile(path, "w") as z:
+        for cls, n in classes.items():
+            for i in range(1, n + 1):
+                z.writestr(f"{top}/{cls}/{cls.replace(' ', '')}{i}.jpg", b"jpg")
+        z.writestr("__MACOSX/x/._a.jpg", b"junk")
+        z.writestr(f"{top}/readme.txt", b"text")
+        if evil:
+            z.writestr("../../escape/Glass/evil.jpg", b"jpg")
+
+
+class FetchTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.saved = {k: dict(v) for k, v in fd.SOURCES.items()}
+        fd.SOURCES["trashnet"]["expected"] = dict(TN)
+        fd.SOURCES["realwaste"]["expected"] = {fd.norm_class(k): v for k, v in RW.items()}
+        make_zip(self.dir / "tn.zip", "dataset-resized", TN)
+        make_zip(self.dir / "rw.zip", "realwaste-main/RealWaste", RW)
+        self.args = ["--data-dir", str(self.dir / "data"), "--url", f"trashnet={(self.dir / 'tn.zip').as_uri()}",
+                     "--url", f"realwaste={(self.dir / 'rw.zip').as_uri()}"]
+        self.env = dict(os.environ)
+        os.environ.pop("LABELS", None)
+        os.environ.pop("BIN_COLORS", None)
+
+    def tearDown(self):
+        fd.SOURCES.clear()
+        fd.SOURCES.update(self.saved)
+        os.environ.clear()
+        os.environ.update(self.env)
+        self.tmp.cleanup()
+
+    def run_main(self, extra=()):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = fd.main(self.args + list(extra))
+        return code, buf.getvalue()
+
+    def test_download_tree_manifest_and_licences(self):
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        ext = self.dir / "data" / "external"
+        self.assertEqual(len(list((ext / "trashnet").rglob("tn-*.jpg"))), sum(TN.values()))
+        self.assertEqual(len(list((ext / "realwaste").rglob("rw-*.jpg"))), sum(RW.values()))
+        self.assertTrue((ext / "realwaste" / "food_organics" / "rw-foodorganics1.jpg").is_file())
+        self.assertIn("CC BY 4.0", (ext / "realwaste" / "LICENCE.txt").read_text())
+        self.assertIn("MIT", (ext / "trashnet" / "LICENCE.txt").read_text())
+        self.assertFalse(list(ext.rglob("*.zip")))                       # zips deleted after extraction
+        rows = (ext / "manifest.csv").read_text().splitlines()
+        self.assertEqual(rows[0], "source,source_class,file,label,licence")
+        self.assertEqual(len(rows) - 1, sum(TN.values()) + sum(RW.values()))
+        # default labels: paper_cardboard, glass, pmc
+        self.assertIn("trashnet,paper,trashnet/paper/tn-paper1.jpg,paper_cardboard,MIT", rows)
+        self.assertIn("realwaste,cardboard,realwaste/cardboard/rw-cardboard1.jpg,paper_cardboard,CC BY 4.0", rows)
+        self.assertIn("trashnet,metal,trashnet/metal/tn-metal1.jpg,pmc,MIT", rows)
+        self.assertIn("realwaste,vegetation,realwaste/vegetation/rw-vegetation1.jpg,,CC BY 4.0", rows)   # no bin
+        self.assertEqual(len(list((ext / "labelled" / "glass").iterdir())), TN["glass"] + RW["Glass"])
+        self.assertEqual(len(list((ext / "labelled" / "paper_cardboard").iterdir())), 3 + 2 + 2 + 1)
+
+    def test_second_run_downloads_nothing_and_remap_changes_labels(self):
+        self.assertEqual(self.run_main()[0], 0)
+        (self.dir / "tn.zip").unlink()
+        (self.dir / "rw.zip").unlink()                                    # a new download would now fail
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        self.assertIn("nothing to download", out)
+        os.environ["LABELS"] = "realwaste9"
+        code, out = self.run_main(["--remap"])
+        self.assertEqual(code, 0, out)
+        ext = self.dir / "data" / "external"
+        self.assertEqual(len(list((ext / "labelled" / "food").iterdir())), 1)
+        self.assertEqual(len(list((ext / "labelled" / "paper").iterdir())), 3 + 1)
+        self.assertIn("(no bin)", out)
+        self.assertIn("trashnet,trash,trashnet/trash/tn-trash1.jpg,,MIT", (ext / "manifest.csv").read_text())  # trash is not in realwaste9
+
+    def test_most_specific_label_wins_and_unused_label_is_reported(self):
+        os.environ["LABELS"] = "paper_cardboard,paper,glass"
+        os.environ["BIN_COLORS"] = "paper=pink"
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        rows = (self.dir / "data" / "external" / "manifest.csv").read_text()
+        self.assertIn("trashnet/paper/tn-paper1.jpg,paper,", rows)         # paper beats paper_cardboard
+        self.assertIn("trashnet/cardboard/tn-cardboard1.jpg,paper_cardboard,", rows)
+
+    def test_incomplete_zip_is_reported(self):
+        make_zip(self.dir / "tn.zip", "dataset-resized", {"glass": 1, "paper": 1})
+        code, out = self.run_main(["--only", "trashnet"])
+        self.assertEqual(code, 1)
+        self.assertIn("photos missing", out)
+
+    def test_not_a_zip_and_missing_data_dir(self):
+        (self.dir / "tn.zip").write_text("version https://git-lfs.github.com/spec/v1")
+        code, out = self.run_main(["--only", "trashnet"])
+        self.assertEqual(code, 1)
+        self.assertIn("not a zip", out)
+        os.environ.pop("DATA_DIR", None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(fd.main([]), 2)
+
+    def test_zip_slip_is_harmless(self):
+        make_zip(self.dir / "tn.zip", "dataset-resized", TN, evil=True)
+        self.run_main(["--only", "trashnet"])
+        self.assertFalse((self.dir / "escape").exists())
+        self.assertFalse((self.dir.parent / "escape").exists())
+
+    def test_data_dir_inside_git_folder_is_refused_unless_ignored(self):
+        import subprocess
+        repo = self.dir / "repo"
+        repo.mkdir()
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+        (repo / ".gitignore").write_text("ignored_data/\n")
+        old = fd.ROOT
+        fd.ROOT = repo
+        try:
+            self.assertTrue(fd.outside_or_ignored(self.dir / "elsewhere"))
+            self.assertTrue(fd.outside_or_ignored(repo / "ignored_data"))
+            self.assertFalse(fd.outside_or_ignored(repo / "tracked_data"))
+            code, out = self.run_main(["--data-dir", str(repo / "tracked_data")])
+            self.assertEqual(code, 2)
+            self.assertIn("inside the Git folder", out)
+            self.assertFalse((repo / "tracked_data").exists())
+        finally:
+            fd.ROOT = old
+
+    def test_no_dataset_photo_or_zip_is_tracked_by_git(self):
+        sys_path = str(ROOT / "scripts")
+        import sys
+        sys.path.insert(0, sys_path)
+        import check_secrets
+        try:
+            files = check_secrets.git_files()
+        except Exception:
+            self.skipTest("not a Git repository")
+        bad = [f for f in files if re.search(r"(^|/)(tn|rw)-[^/]*\.(jpe?g|png)$", f) or f.endswith((".zip", ".part")) or "/external/" in f"/{f}"]
+        self.assertEqual(bad, [])
+
+    def test_dry_run_writes_nothing(self):
+        code, out = self.run_main(["--dry-run"])
+        self.assertEqual(code, 0, out)
+        self.assertFalse((self.dir / "data").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

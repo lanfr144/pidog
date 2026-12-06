@@ -12,7 +12,7 @@ spec.loader.exec_module(sd)
 
 
 def make_raw(folder: Path, per_object=5, objects=10):
-    for label in ("bleu", "vert", "jaune", "noir"):
+    for label in ("paper_cardboard", "glass", "pmc"):
         d = folder / label
         d.mkdir(parents=True)
         for o in range(objects):
@@ -37,7 +37,7 @@ class SplitTests(unittest.TestCase):
             out = Path(tmp)
             self.assertEqual(run(paths(tmp)), 0)
             first = {p.relative_to(out) for p in out.rglob("*.jpg") if "raw" not in p.parts}
-            for label in ("bleu", "vert", "jaune", "noir"):
+            for label in ("paper_cardboard", "glass", "pmc"):
                 train = {sd.object_key(p, label)[0] for p in (out / "train" / label).glob("*.jpg")}
                 test = {sd.object_key(p, label)[0] for p in (out / "test" / label).glob("*.jpg")}
                 self.assertFalse(train & test, "same object on both sides")
@@ -52,13 +52,13 @@ class SplitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "raw"
             make_raw(raw)
-            for p in (raw / "noir").iterdir():
+            for p in (raw / "pmc").iterdir():
                 p.unlink()
             self.assertEqual(run(paths(tmp) + ["--dry-run"]), 1)
 
     def test_single_object_keeps_training_side(self):
-        files = [Path(f"vert_bottle_{i:03d}.jpg") for i in range(4)]
-        train, test, n, bad = sd.split_label(files, "vert", 0.2, 1)
+        files = [Path(f"glass_bottle_{i:03d}.jpg") for i in range(4)]
+        train, test, n, bad = sd.split_label(files, "glass", 0.2, 1)
         self.assertEqual((len(train), len(test), n, bad), (4, 0, 1, 0))
 
 

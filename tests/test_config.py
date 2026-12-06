@@ -51,19 +51,20 @@ class StatusTests(unittest.TestCase):
         self.assertEqual((s.camera, s.gesture), ("dog", "dog"))
 
     def test_threshold_per_bin(self):
-        s = config.load_settings({"CONF_THRESHOLD": "0.7", "CONF_THRESHOLD_VERT": "0.95"}, self.root, pi=False, has_webcam=False)
-        self.assertEqual(s.threshold_for("vert"), 0.95)
-        self.assertEqual(s.threshold_for("jaune"), 0.7)
+        s = config.load_settings({"CONF_THRESHOLD": "0.7", "CONF_THRESHOLDS": "glass=0.95"}, self.root, pi=False, has_webcam=False)
+        self.assertEqual(s.threshold_for("glass"), 0.95)
+        self.assertEqual(s.threshold_for("pmc"), 0.7)
 
     def test_bad_values(self):
-        for env in ({"CONF_THRESHOLD": "1.5"}, {"CONF_THRESHOLD": "abc"}, {"CONF_THRESHOLD_NOIR": "-0.1"},
+        for env in ({"CONF_THRESHOLD": "1.5"}, {"CONF_THRESHOLD": "abc"}, {"CONF_THRESHOLDS": "glass=-0.1"}, {"CONF_THRESHOLDS": "residual=0.9"}, {"CONF_THRESHOLDS": "glass"},
                     {"CAMERA": "tv"}, {"GESTURE": "arm"}, {"UNSURE_POLICY": "guess"}, {"PORT": "x"}):
             with self.assertRaises(config.ConfigError, msg=str(env)):
                 config.load_settings(env, self.root, pi=False, has_webcam=True)
 
     def test_safety_limits_can_only_be_lowered(self):
         for env in ({"PIDOG_MAX_SPEED": "61"}, {"PIDOG_HEAD_YAW_LIMIT": "36"}, {"PIDOG_HEAD_PITCH_LIMIT": "21"},
-                    {"PIDOG_MAX_SPEED": "0"}, {"PIDOG_HEAD_YAW_LIMIT": "abc"}, {"PIDOG_HEAD_YAW_LIMIT": "20"}):  # 20 < yaw 27 of a bin
+                    {"PIDOG_MAX_SPEED": "0"}, {"PIDOG_HEAD_YAW_LIMIT": "abc"},
+                    {"PIDOG_HEAD_YAW_LIMIT": "20", "BIN_YAWS": "pmc=27"}):  # an explicit angle beyond the limit
             with self.assertRaises(config.ConfigError, msg=str(env)):
                 config.load_settings(env, self.root, pi=False, has_webcam=True)
         s = config.load_settings({"PIDOG_MAX_SPEED": "40", "PIDOG_HEAD_PITCH_LIMIT": "10"}, self.root, pi=False, has_webcam=True)
@@ -76,18 +77,121 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(s.tts_voice, "female-french")
         self.assertNotIn("k-123", repr(s))  # the key is never stored in Settings
         self.assertEqual(config.school_api_key({"SCHOOL_API_KEY": "k-123"}), "k-123")
+        for fmt in ("wav", "mp3", "MP3"):
+            self.assertEqual(config.load_settings({"VOICE_AUDIO_FORMAT": fmt}, self.root, pi=False, has_webcam=True).voice_format, fmt.lower())
+        self.assertEqual(config.load_settings({}, self.root, pi=False, has_webcam=True).voice_format, "wav")
         with self.assertRaises(config.ConfigError):
-            config.load_settings({"VOICE_AUDIO_FORMAT": "wav"}, self.root, pi=False, has_webcam=True)
+            config.load_settings({"VOICE_AUDIO_FORMAT": "ogg"}, self.root, pi=False, has_webcam=True)
 
     def test_arm_needs_url(self):
         s = config.load_settings({"GESTURE": "arm", "ARM_URL": "http://arm.local:8080/"}, self.root, pi=False, has_webcam=True)
         self.assertEqual(s.arm_url, "http://arm.local:8080")
 
-    def test_labels_file(self):
-        labels = config.load_labels(ROOT)["labels"]
-        self.assertEqual([x["id"] for x in labels], ["bleu", "vert", "jaune", "noir"])
-        for x in labels:
-            self.assertTrue(-35 <= x["yaw"] <= 35, x)
+    def test_catalogue(self):
+        cat = config.load_labels(ROOT)
+        ids = [x["id"] for x in cat["labels"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for x in cat["labels"]:
+            self.assertIn(x["colour"], cat["colours"], x)
+        for name, preset in cat["presets"].items():
+            self.assertTrue(set(preset) <= set(ids), name)
+            self.assertTrue(cat["min_labels"] <= len(preset) <= cat["max_labels"], name)
+        self.assertEqual(len(cat["presets"]["realwaste9"]), 9)
+
+    def test_default_is_three_bins_with_colours(self):
+        s = config.load_settings({}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.label_ids(), ["paper_cardboard", "glass", "pmc"])
+        self.assertEqual([x.colour for x in s.labels], ["blue", "green", "yellow"])
+        self.assertEqual([x.yaw for x in s.labels], [-19.0, 0.0, 19.0])
+        self.assertEqual(s.labels[0].speech("fr"), "Bac bleu, Papier-carton")
+        self.assertEqual(s.labels[2].speech("en"), "Yellow bin, PMC (plastic, metal, drink cartons)")
+
+    def test_bin_colours_are_configurable(self):
+        s = config.load_settings({"BIN_COLORS": "paper_cardboard=red, glass=white"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual([x.colour for x in s.labels], ["red", "white", "yellow"])
+        self.assertEqual(s.labels[0].speech("fr"), "Bac rouge, Papier-carton")
+        for bad in ({"BIN_COLORS": "glass=blue"},            # same colour as paper_cardboard
+                    {"BIN_COLORS": "glass=turquoise"},        # unknown colour
+                    {"BIN_COLORS": "metal=red"}):             # not an active label
+            with self.assertRaises(config.ConfigError, msg=str(bad)):
+                config.load_settings(bad, self.root, pi=False, has_webcam=True)
+
+    def test_label_sets(self):
+        for count, env in ((3, "bins3"), (4, "bins4"), (9, "realwaste9"), (10, "full10")):
+            s = config.load_settings({"LABELS": env}, self.root, pi=False, has_webcam=True)
+            self.assertEqual(len(s.labels), count)
+            self.assertAlmostEqual(abs(s.labels[0].yaw), abs(s.labels[-1].yaw))      # symmetric, centred on the dog
+            self.assertTrue(all(abs(x.yaw) <= 35 for x in s.labels))
+            self.assertEqual(len({x.colour for x in s.labels}), count)               # default colours are all different
+        eleven = "cardboard,food,glass,metal,misc_trash,paper,plastic,textile,vegetation,trash,pmc"
+        self.assertEqual(len(config.load_settings({"LABELS": eleven}, self.root, pi=False, has_webcam=True).labels), 11)
+        for bad in ("glass,pmc", "glass,glass,pmc", "glass,pmc,nothing", eleven + ",residual"):
+            with self.assertRaises(config.ConfigError, msg=bad):
+                config.load_settings({"LABELS": bad}, self.root, pi=False, has_webcam=True)
+
+    def test_dog_accepts_at_most_six_labels(self):
+        (self.root / "PIDOG_STATUS").write_text("available")
+        ok = config.load_settings({"GESTURE": "dog", "CAMERA": "dog", "LABELS": "glass,pmc,paper,metal,plastic,food"}, self.root, pi=True)
+        self.assertEqual(len(ok.labels), 6)
+        with self.assertRaises(config.ConfigError):
+            config.load_settings({"GESTURE": "dog", "CAMERA": "dog", "LABELS": "realwaste9"}, self.root, pi=True)
+
+    def test_yaw_spacing_and_override(self):
+        self.assertEqual(config.auto_yaws(3, 35), [-19.0, 0.0, 19.0])
+        self.assertEqual(config.auto_yaws(1, 35), [0.0])
+        self.assertEqual(config.auto_yaws(11, 35)[0], -35.0)
+        self.assertEqual(config.auto_yaws(3, 10), [-10.0, 0.0, 10.0])
+        s = config.load_settings({"BIN_YAWS": "glass=3.5"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.labels[1].yaw, 3.5)
+
+    def test_unsure_policy_residual_needs_a_residual_bin(self):
+        with self.assertRaises(config.ConfigError):
+            config.load_settings({"UNSURE_POLICY": "residual"}, self.root, pi=False, has_webcam=True)
+        s = config.load_settings({"UNSURE_POLICY": "residual", "LABELS": "bins4"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.unsure_policy, "residual")
+
+
+class LlmTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "labels.json").write_text((ROOT / "labels.json").read_text(encoding="utf-8"), encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_flag_files(self):
+        self.assertEqual(config.read_llm_status(self.root), "unavailable")
+        (self.root / "LLM_STATUS").write_text("Available\n")
+        self.assertEqual(config.read_llm_status(self.root), "available")
+        (self.root / "LLM_STATUS").write_text("???")
+        self.assertEqual(config.read_llm_status(self.root), "unavailable")
+        self.assertEqual(config.read_status(self.root), "unavailable")   # the two flags are independent
+
+    def test_route(self):
+        r = config.llm_route
+        self.assertEqual(r("auto", "available", True, True), "school")
+        self.assertEqual(r("auto", "unavailable", True, True), "external")
+        self.assertEqual(r("auto", "unavailable", True, False), "none")
+        self.assertEqual(r("auto", "available", False, True), "external")
+        self.assertEqual(r("school", "unavailable", True, True), "school")   # forced: no silent fallback
+        self.assertEqual(r("school", "available", False, True), "none")
+        self.assertEqual(r("external", "available", True, False), "none")
+        self.assertEqual(r("external", "available", True, True), "external")
+
+    def test_settings_route_and_secret(self):
+        env = {"SCHOOL_BASE_URL": "http://school.invalid/v1", "EXTERNAL_LLM_BASE_URL": "https://llm.example/v1/",
+               "EXTERNAL_LLM_API_KEY": "ext-secret", "EXTERNAL_LLM_MODEL_FAST": "m-small"}
+        s = config.load_settings(env, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.external_base_url, "https://llm.example/v1")
+        self.assertEqual(s.llm_route(env), "external")                      # LLM_STATUS missing = unavailable
+        (self.root / "LLM_STATUS").write_text("available")
+        s = config.load_settings(env, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.llm_route(env), "school")
+        self.assertNotIn("ext-secret", repr(s))
+        self.assertEqual(config.external_api_key(env), "ext-secret")
+        with self.assertRaises(config.ConfigError):
+            config.load_settings({"LLM_PROVIDER": "openai"}, self.root, pi=False, has_webcam=True)
 
 
 if __name__ == "__main__":

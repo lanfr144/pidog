@@ -9,22 +9,38 @@ a contact sheet of the others. Exit code 1 if some photo is flagged, 3 if the de
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 IMG = {".jpg", ".jpeg", ".png"}
 
 
+HAAR_FOLDERS = ["/usr/share/opencv4/haarcascades", "/usr/share/opencv/haarcascades",
+                "/usr/local/share/opencv4/haarcascades"]  # Ubuntu/Debian package opencv-data
+
+
+def haar_dir(cv2, probe: str = "haarcascade_frontalface_default.xml") -> Path | None:
+    """Folder with the Haar files: the pip wheels have cv2.data, the Ubuntu package python3-opencv has not."""
+    data = getattr(cv2, "data", None)
+    candidates = [os.environ.get("OPENCV_HAAR_DIR", ""), getattr(data, "haarcascades", "") if data else "", *HAAR_FOLDERS]
+    for c in candidates:
+        if c and (Path(c) / probe).is_file():
+            return Path(c)
+    return None
+
+
 def load_detectors():
     import cv2
+    folder = haar_dir(cv2)
     names = ["haarcascade_frontalface_default.xml", "haarcascade_profileface.xml", "haarcascade_upperbody.xml"]
     dets = []
     for n in names:
-        path = Path(getattr(cv2.data, "haarcascades", "")) / n
-        c = cv2.CascadeClassifier(str(path)) if path.is_file() else None
+        path = folder / n if folder else None
+        c = cv2.CascadeClassifier(str(path)) if path and path.is_file() else None
         if c is None or c.empty():
             raise RuntimeError(f"detector file {n} not found in this OpenCV build ({cv2.__version__}); "
-                               "use opencv-python-headless 4.x (see requirements.txt) or check the photos by eye")
+                               "install them with: sudo apt install opencv-data (or set OPENCV_HAAR_DIR), or check the photos by eye")
         dets.append((n.replace("haarcascade_", "").replace(".xml", ""), c))
     return cv2, dets
 

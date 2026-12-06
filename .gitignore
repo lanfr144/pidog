@@ -46,3 +46,11 @@ dataset_export/
 # Editor / OS
 # The trained model IS tracked (models/*.onnx, small) so the demo is reproducible.
 wsl_doctor_report.txt
+LLM_STATUS
+
+# Public datasets are downloaded by scripts/fetch_datasets.py (see docs/datasets.md), never committed
+pidog_data/
+external/
+*.zip
+*.part
+docs/teacher/

@@ -1,51 +1,318 @@
 {
-  "_comment": "Bin table. 'yaw' is a FIRST ESTIMATE in degrees (limit -35..35) for bins about 35 cm in front of the dog, spaced about 12 cm apart; to be calibrated on the real set-up (task 110). Left to right order: blue, green, yellow, black.",
-  "unsure_label": "inconnu",
-  "no_object_label": "aucun",
-  "labels": [
-    {
-      "id": "bleu",
-      "category": "Papier",
-      "colour": "blue",
-      "yaw": -27,
-      "threshold_env": "CONF_THRESHOLD_BLEU",
-      "speech": {
-        "fr": "Bac bleu, Papier",
-        "en": "Blue bin, Papier"
-      }
-    },
-    {
-      "id": "vert",
-      "category": "Verre",
-      "colour": "green",
-      "yaw": -9,
-      "threshold_env": "CONF_THRESHOLD_VERT",
-      "speech": {
-        "fr": "Bac vert, Verre",
-        "en": "Green bin, Verre"
-      }
-    },
-    {
-      "id": "jaune",
-      "category": "PMC",
-      "colour": "yellow",
-      "yaw": 9,
-      "threshold_env": "CONF_THRESHOLD_JAUNE",
-      "speech": {
-        "fr": "Bac jaune, PMC",
-        "en": "Yellow bin, PMC"
-      }
-    },
-    {
-      "id": "noir",
-      "category": "Résiduel",
-      "colour": "black",
-      "yaw": 27,
-      "threshold_env": "CONF_THRESHOLD_NOIR",
-      "speech": {
-        "fr": "Bac noir, Résiduel",
-        "en": "Black bin, Résiduel"
-      }
-    }
+ "_comment": "Catalogue of the possible labels (categories of waste). Which ones are ACTIVE is chosen in .env (LABELS, BIN_COLORS, BIN_YAWS, CONF_THRESHOLDS). A label is a category, not a colour: the colour of the bin is a setting. 'sources' = the folders of the public datasets that belong to the label (used by scripts/fetch_datasets.py).",
+ "unsure_label": "inconnu",
+ "no_object_label": "aucun",
+ "min_labels": 3,
+ "max_labels": 11,
+ "max_labels_dog": 6,
+ "bin_spacing_deg": 19,
+ "default_labels": "bins3",
+ "presets": {
+  "bins3": [
+   "paper_cardboard",
+   "glass",
+   "pmc"
+  ],
+  "bins4": [
+   "paper_cardboard",
+   "glass",
+   "pmc",
+   "residual"
+  ],
+  "realwaste9": [
+   "cardboard",
+   "food",
+   "glass",
+   "metal",
+   "misc_trash",
+   "paper",
+   "plastic",
+   "textile",
+   "vegetation"
+  ],
+  "full10": [
+   "cardboard",
+   "food",
+   "glass",
+   "metal",
+   "misc_trash",
+   "paper",
+   "plastic",
+   "textile",
+   "vegetation",
+   "trash"
   ]
+ },
+ "colours": {
+  "blue": {
+   "fr": "bleu",
+   "en": "blue",
+   "hex": "#1e63c9"
+  },
+  "green": {
+   "fr": "vert",
+   "en": "green",
+   "hex": "#2e9e4f"
+  },
+  "yellow": {
+   "fr": "jaune",
+   "en": "yellow",
+   "hex": "#f2c500"
+  },
+  "black": {
+   "fr": "noir",
+   "en": "black",
+   "hex": "#222222"
+  },
+  "white": {
+   "fr": "blanc",
+   "en": "white",
+   "hex": "#f4f4f4"
+  },
+  "grey": {
+   "fr": "gris",
+   "en": "grey",
+   "hex": "#8a8f98"
+  },
+  "orange": {
+   "fr": "orange",
+   "en": "orange",
+   "hex": "#f28a1b"
+  },
+  "brown": {
+   "fr": "marron",
+   "en": "brown",
+   "hex": "#7a4b2a"
+  },
+  "beige": {
+   "fr": "beige",
+   "en": "beige",
+   "hex": "#d8c3a0"
+  },
+  "purple": {
+   "fr": "violet",
+   "en": "purple",
+   "hex": "#7b4bb3"
+  },
+  "olive": {
+   "fr": "olive",
+   "en": "olive",
+   "hex": "#7d8a2e"
+  },
+  "red": {
+   "fr": "rouge",
+   "en": "red",
+   "hex": "#d03a32"
+  },
+  "pink": {
+   "fr": "rose",
+   "en": "pink",
+   "hex": "#e86aa6"
+  }
+ },
+ "labels": [
+  {
+   "id": "paper_cardboard",
+   "category": {
+    "fr": "Papier-carton",
+    "en": "paper and cardboard"
+   },
+   "colour": "blue",
+   "sources": {
+    "trashnet": [
+     "paper",
+     "cardboard"
+    ],
+    "realwaste": [
+     "paper",
+     "cardboard"
+    ]
+   }
+  },
+  {
+   "id": "glass",
+   "category": {
+    "fr": "Verre",
+    "en": "glass"
+   },
+   "colour": "green",
+   "sources": {
+    "trashnet": [
+     "glass"
+    ],
+    "realwaste": [
+     "glass"
+    ]
+   }
+  },
+  {
+   "id": "pmc",
+   "category": {
+    "fr": "PMC",
+    "en": "PMC (plastic, metal, drink cartons)"
+   },
+   "colour": "yellow",
+   "sources": {
+    "trashnet": [
+     "plastic",
+     "metal"
+    ],
+    "realwaste": [
+     "plastic",
+     "metal"
+    ]
+   }
+  },
+  {
+   "id": "residual",
+   "category": {
+    "fr": "Résiduel",
+    "en": "residual"
+   },
+   "colour": "black",
+   "sources": {
+    "trashnet": [
+     "trash"
+    ],
+    "realwaste": [
+     "miscellaneous_trash",
+     "textile_trash"
+    ]
+   }
+  },
+  {
+   "id": "paper",
+   "category": {
+    "fr": "Papier",
+    "en": "paper"
+   },
+   "colour": "blue",
+   "sources": {
+    "trashnet": [
+     "paper"
+    ],
+    "realwaste": [
+     "paper"
+    ]
+   }
+  },
+  {
+   "id": "cardboard",
+   "category": {
+    "fr": "Carton",
+    "en": "cardboard"
+   },
+   "colour": "beige",
+   "sources": {
+    "trashnet": [
+     "cardboard"
+    ],
+    "realwaste": [
+     "cardboard"
+    ]
+   }
+  },
+  {
+   "id": "metal",
+   "category": {
+    "fr": "Métal",
+    "en": "metal"
+   },
+   "colour": "grey",
+   "sources": {
+    "trashnet": [
+     "metal"
+    ],
+    "realwaste": [
+     "metal"
+    ]
+   }
+  },
+  {
+   "id": "plastic",
+   "category": {
+    "fr": "Plastique",
+    "en": "plastic"
+   },
+   "colour": "orange",
+   "sources": {
+    "trashnet": [
+     "plastic"
+    ],
+    "realwaste": [
+     "plastic"
+    ]
+   }
+  },
+  {
+   "id": "food",
+   "category": {
+    "fr": "Déchets alimentaires",
+    "en": "food waste"
+   },
+   "colour": "brown",
+   "sources": {
+    "trashnet": [],
+    "realwaste": [
+     "food_organics"
+    ]
+   }
+  },
+  {
+   "id": "textile",
+   "category": {
+    "fr": "Textiles",
+    "en": "textiles"
+   },
+   "colour": "purple",
+   "sources": {
+    "trashnet": [],
+    "realwaste": [
+     "textile_trash"
+    ]
+   }
+  },
+  {
+   "id": "vegetation",
+   "category": {
+    "fr": "Végétaux",
+    "en": "vegetation"
+   },
+   "colour": "olive",
+   "sources": {
+    "trashnet": [],
+    "realwaste": [
+     "vegetation"
+    ]
+   }
+  },
+  {
+   "id": "misc_trash",
+   "category": {
+    "fr": "Déchets divers",
+    "en": "miscellaneous waste"
+   },
+   "colour": "black",
+   "sources": {
+    "trashnet": [],
+    "realwaste": [
+     "miscellaneous_trash"
+    ]
+   }
+  },
+  {
+   "id": "trash",
+   "category": {
+    "fr": "Déchets (TrashNet)",
+    "en": "trash (TrashNet)"
+   },
+   "colour": "white",
+   "sources": {
+    "trashnet": [
+     "trash"
+    ],
+    "realwaste": []
+   }
+  }
+ ]
 }
