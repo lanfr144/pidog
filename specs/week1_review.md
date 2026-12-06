@@ -15,7 +15,7 @@ the "Done?" column below says what is written; nothing is "pass" until the owner
 | #33 principles | `specs/principles.md` | teacher approval (TG-36) |
 | #37 spec | `specs/spec.md` | teacher approval (TG-42) |
 | #43 plan and tasks | `specs/plan.md`, `specs/tasks.md`, this review | complete this review on 2026-12-09 |
-| #48 categories | `labels.json` (yaw angles are a first estimate) | confirm black = Residual with the teacher |
+| #48 categories | `labels.json` (yaw angles are a first estimate) | 3 bins by default (spec v2); confirm the 3 categories and colours with the teacher |
 | #52 photos | `docs/photo-protocol.md`, `scripts/split_dataset.py`, `scripts/check_no_people.py` | take the photos (TG-54), split (TG-55), check (TG-56) |
 | #57 Buddy and example | none (needs the dog) | TG-58 to TG-60 |
 | #160 Docker | `Dockerfile`, compose files, `scripts/check_prereqs.py`, README section | run the test of TG-164 (needs Docker) |
@@ -45,4 +45,4 @@ Points planned: 39 (stories of sprint 1). Points done: <owner, 2026-12-09>.
 
 ## 5. Next week (sprint 2)
 
-See `plan.md`. Checkpoint: trained model and the on-screen simulation running on the PC.
+See `plan.md`. Checkpoint: trained model and the simulation (mock dog, head drawn on the page) running on the PC.

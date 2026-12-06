@@ -4,6 +4,8 @@ First version generated on 2026-12-05 from the backlog (status at that date); th
 
 Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
+Update 2026-12-06 (spec v2): three bins by default and a configurable label list (TG-50), one simulation path (TG-41, TG-86, TG-170), no log entry when there is no object, `PIDOG_STATUS` / `LLM_STATUS`, datasets RealWaste and TrashNet (`scripts/fetch_datasets.py`), Monday tests (`scripts/monday.sh`). The stories of Taiga that still say four bins or black bin are to be aligned by the owner; the next export overwrites this file.
+
 
 ## Sprint 1 - Set up and collect (2026-12-03 to 2026-12-09)
 
@@ -45,7 +47,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 - [ ] TG-24 [PC] Complete .gitignore (.env, .venv, .lgd-nfy*, __pycache__, large datasets decision)
   Check: `git status` never shows `.env`, `PIDOG_STATUS`, photos or logs
 - [ ] TG-25 [PC] Write scripts/export_taiga.py (API -> docs/taiga/*.json + backlog.md)
-  Check: `python3 scripts/export_taiga.py` writes `docs/taiga/*.json`; `python3 -m unittest discover -s tests` passes
+  Check: `python3 scripts/export_taiga.py` writes `docs/taiga/*.json`; `PYTHONPATH=src python3 -m unittest discover -s tests -t .` passes
 - [ ] TG-26 [PC] First Taiga export committed to Git
   Check: commit `TG-26` contains `docs/taiga/` and `specs/tasks.md` with 148 tasks
 - [ ] TG-27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
@@ -81,7 +83,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: categories table matches `labels.json`; limits per bin in section 6 and 7
 - [ ] TG-40 [PC] Write the dog appendix (moves, speeds <= 60, yaw -35..35, pitch -20..20)
   Check: dog appendix values match the guide: speed <= 60, yaw -35..35, pitch -20..20
-- [ ] TG-41 [PC] Write the on-screen simulation behaviour
+- [ ] TG-41 [PC] Write the simulation behaviour: the dog actuator on a mock dog prints `[SIM]` lines, the page draws the head from the mock state (spec 3, 10)
   Check: scenario for simulation prints the `[SIM] ...` line
 - [ ] TG-42 [PC] Teacher approval
   Check: teacher's approval recorded
@@ -101,7 +103,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 - [x] TG-49 [PC] Ask which bins exist at school - DONE: PMC (yellow), Paper (blue), Glass (green), black bin added 2026-12-05
   Check: school bin list written in spec section 4
-- [ ] TG-50 [PC] Write labels.json and the bin colour table: pmc/yellow, paper/blue, glass/green + residual/black
+- [ ] TG-50 [PC] Write labels.json (catalogue of 13 labels, presets, colours) and the settings LABELS, BIN_COLORS, BIN_YAWS, CONF_THRESHOLDS: default 3 bins paper_cardboard/blue, glass/green, pmc/yellow; 3 to 11 labels (done, spec 4)
   Check: `labels.json` loads in `config.py` (test passes); 4 labels
 - [ ] TG-51 [PC] Propose one yaw angle per bin (within -35..35) as a first estimate
   Check: every yaw in `labels.json` is inside -35..35 (test passes)
@@ -203,7 +205,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-85** As a user, when the dog is not available, I see on screen the head turning toward the right bin so that I can follow the behaviour (5 pts)
 
-- [ ] TG-86 [PC] Describe the on-screen indicator in spec.md (what a person sees)
+- [ ] TG-86 [PC] Describe the head indicator in spec.md (what a person sees: the head of the mock dog drawn on the page)
   Check: (check to write at the start of its sprint)
 - [ ] TG-87 [PC] Implement the indicator in the web page
   Check: (check to write at the start of its sprint)
@@ -221,7 +223,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-93** As a student, I compare my classifier with the school vision model so that I can include an experiment in my report (3 pts)
 
-- [ ] TG-94 [PC] Write the experiment script (OpenAI-compatible client, base URL ${SCHOOL_BASE_URL})
+- [ ] TG-94 [PC] Write the experiment script (OpenAI-compatible client, base URL from SCHOOL_BASE_URL in .env)
   Check: (check to write at the start of its sprint)
 - [ ] TG-95 [PC] Run on test_photos/ and compare accuracy
   Check: (check to write at the start of its sprint)
@@ -321,7 +323,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: (check to write at the start of its sprint)
 - [ ] TG-169 [PC] Choose and test the object locator on test_photos/ (offset from the image centre)
   Check: (check to write at the start of its sprint)
-- [ ] TG-170 [PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, simulated head on screen
+- [ ] TG-170 [PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, mock dog head drawn on the page, no image shifting (AC-17)
   Check: (check to write at the start of its sprint)
 - [ ] TG-171 [PC] Test: object off-centre, not found, out of reach; head back at start in every case
   Check: (check to write at the start of its sprint)

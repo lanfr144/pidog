@@ -9,13 +9,13 @@ wrong, change this file first (with a commit `TG-<ref> ...`), then the spec, the
 
 1. **Spec first.** `spec.md`, `plan.md`, `tasks.md` are written and approved before the code. Order of change: spec, plan and tasks, code.
 2. **Simple, robust, didactic.** The smallest design that works and that a classmate can read in one sitting. No clever code without a comment saying why.
-3. **PC first, then the dog.** Everything is built and tested on the PC (webcam in WSL or Docker, head turn shown on screen). Every part is then tested on the dog.
+3. **PC first, then the dog.** Everything is built and tested on the PC (webcam in WSL or Docker, a mock dog whose head is drawn on the page). Every part is then tested on the dog.
 4. **Safety before function.** Speed <= 60, head yaw -35..35, head pitch -20..20, always finish lying down, a reset to the start position that always works (two finger snaps, `Esc`, web button), and one stop path for any error.
-5. **The dog is shared.** Nothing is sent to the dog unless the flag `PIDOG_STATUS` says `available`. Even then, read-only checks come first and any movement needs the owner's explicit "go".
+5. **The dog is shared.** Nothing is sent to the dog unless the flag `PIDOG_STATUS` says `available` (the dog can be reached; the two students tell each other when they use it, there is no common lock). Even then, read-only checks come first and any movement needs the owner's explicit "go".
 6. **Objects only, never people.** Photos contain objects on a plain background. No faces, no hands holding things if avoidable, no readable personal information. Photos are checked before they enter the dataset.
 7. **Honest uncertainty.** A prediction is shown with its probability. Below the limit of its bin the dog says it is not sure; it never pretends.
 8. **A human can correct.** Every decision is logged with its photo. A person gives the right answer in the web page, and the corrected photos can be exported for retraining.
-9. **Layers with small interfaces.** camera -> locator -> classifier -> decision -> actuator -> log. Only the actuator knows if it is a screen, the dog or a robot arm (reachable by a web call). Swapping one layer must not change another.
+9. **Layers with small interfaces.** camera -> locator -> classifier -> decision -> actuator -> log. Only the actuator knows if it is the dog (real or mock) or a robot arm (reachable by a web call). Swapping one layer must not change another.
 10. **Everything configurable is in `.env`.** Limits per bin, camera, gesture, port, URLs. No password, key or token in Git or in a script; SSH by key.
 11. **Never test on training data.** The test photos are never used for training, and one physical object is never on both sides.
 12. **Traceable.** Every commit is `TG-<ref> text`; Taiga holds the stories and tasks and is exported to Git; versions are tags `X.Y.Z`.
