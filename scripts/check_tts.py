@@ -3,7 +3,7 @@
 
     python3 scripts/check_tts.py                # asks the server for a sentence in wav and in mp3
     python3 scripts/check_tts.py --out ~/voice  # keep the files (default: $DATA_DIR/voice_test, else a temporary folder)
-    python3 scripts/check_tts.py --text "Bac vert, Verre" --voice female-french
+    python3 scripts/check_tts.py --text "Bac blanc, Verre" --voice female-french
 
 For each format the answer must really be an audio file of that format (header checked), not an error text.
 Result: the format to write in .env (WAV preferred: aplay exists on every Raspberry Pi OS). Then listen to the files on the PC.

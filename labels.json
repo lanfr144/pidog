@@ -135,7 +135,7 @@
     "fr": "Verre",
     "en": "glass"
    },
-   "colour": "green",
+   "colour": "white",
    "sources": {
     "trashnet": [
      "glass"
@@ -306,7 +306,7 @@
     "fr": "Déchets (TrashNet)",
     "en": "trash (TrashNet)"
    },
-   "colour": "white",
+   "colour": "red",
    "sources": {
     "trashnet": [
      "trash"

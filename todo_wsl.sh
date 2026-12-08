@@ -99,7 +99,7 @@ QUESTIONS TO ANSWER WHILE THE DOG IS AVAILABLE (write each answer in the report 
  9. Does scripts/check_prereqs.py pass on the Pi without Docker?                    -> ./todo_wsl.sh remote prereqs
 10. Where exactly will the bins stand? Are all inside yaw -35..35 from the dog?     -> measure at the demo place
 11. Does the dog sit up at the start and lie down at the end (start position)?      -> test when the reset code exists
-12. Teacher's 3D-printed bins: 3 bins, which colours (default blue/green/yellow = BIN_COLORS), delivery date, size?  -> ask the teacher
+12. Teacher's 3D-printed bins: 3 bins, which colours (default blue/white/yellow = BIN_COLORS), delivery date, size?  -> ask the teacher
     (live demo: Thursday 2027-01-07; holidays 2026-12-19 to 2027-01-03; is the dog reachable then?)
 13. Which 3 categories will the teacher print (LABELS: paper_cardboard, glass, pmc)? Same colours as BIN_COLORS?  -> ask the teacher
 14. Company contact (photos and list of demo objects): has the sorting company answered?  -> REMIND THE OWNER

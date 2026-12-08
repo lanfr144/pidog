@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: DRAFT v2.2 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
+Status: DRAFT v2.3 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -42,11 +42,11 @@ The labels (categories), the colour of each bin and the head angles are settings
 | Label | Category | Default colour | Yaw (computed, 12 cm bins at 35 cm) |
 |---|---|---|---|
 | `paper_cardboard` | Paper and cardboard | blue | -19 deg |
-| `glass` | Glass | green | 0 deg |
+| `glass` | Glass | white | 0 deg |
 | `pmc` | PMC (plastic, metal, drink cartons) | yellow | +19 deg |
 
 - Number of labels: 3 to 11 in simulation; at most 6 on the dog (Student Guide: 3 to 6 categories), otherwise the application refuses to start. Presets: `bins3` (default), `bins4` (+ `residual`), `realwaste9` (the 9 RealWaste classes), `full10` (+ TrashNet `trash`). `LABELS` also accepts a list, e.g. `LABELS=paper,cardboard,glass,pmc`.
-- Colours: `BIN_COLORS=glass=white,...`; two bins cannot have the same colour. The spoken name uses the colour ("Bac bleu, Papier-carton"). The teacher prints 3 bins; their colours are to confirm, the default is blue, green, yellow.
+- Colours: `BIN_COLORS=glass=white,...`; two bins cannot have the same colour. The spoken name uses the colour ("Bac bleu, Papier-carton"). The teacher prints 3 bins, blue, yellow and white (confirmed by the owner on 2026-12-08): blue = paper and cardboard, yellow = PMC, white = glass, which is the default.
 - The bins stand in front of the dog, inside the head rotation range (yaw -35..35): the dog turns its head only. Yaw is computed from the number of bins: centred on the dog, about 19 degrees between two bins (12 cm bins at 35 cm), closer with many bins so that the outer bins stay inside the limit; `BIN_YAWS` replaces the computed values and MUST be used after the calibration on the real set-up (task #110).
 - Bins are 3D-printed by the teacher (number and colours to confirm) or replaced by the A3 printout (all bins at real size, `docs/bins/`). The blue bin is 14.5 cm high with the lid closed; photos are in `docs/bins/`. Bin photos are never training data.
 - "Residual" (if active) is a real category of objects. It is not "not sure" and not "no object".
@@ -264,7 +264,7 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 
 ## 15. Open points
 
-1. Which 3 categories and which colours has the teacher printed? (default: `paper_cardboard` blue, `glass` green, `pmc` yellow; colours are a setting).
+1. The teacher's 3 printed bins are blue, yellow and white (2026-12-08). Assumed: `paper_cardboard` blue, `pmc` yellow, `glass` white (the default); the teacher is asked to confirm which category goes with which colour. Colours stay a setting.
 2. List of demo objects and example photos: waiting for the sorting company (meeting 2026-12-17 15:00-16:30, online). TrashNet and RealWaste already give training photos; the company photos are a bonus and a check on local objects.
 3. Delivery date of the 3D-printed bins.
 4. Finger snaps: **yes, with the microphone** (2026-12-08: noise floor 27, two bursts of 11000 to 16000 in 5 s; the first test of 2026-12-07 was only badly timed). The `SoundDirection` sensor also works (2026-12-08: two detections 0.8 s apart with angles 295 and 310, plus one stray detection at the start): optional, the microphone is the main source. Still to do: the detector in the code (two bursts 0.3 to 2 s apart, ignored while the dog speaks) and a test against the barks. Fallback: `Esc` and web button.
@@ -283,3 +283,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-06 | v2 after the teacher's review: 3 bins by default and a configurable list of 3 to 11 labels with configurable colours (sections 1, 2, 4, 6, 8, AC-18); no object means nothing logged (5.3, 8, AC-05); centring by head movement with its own criterion (5.4, 11, AC-17); one simulation path, the dog actuator on a mock dog (3, 10); voice format WAV or MP3 decided by the Monday test (6, 11); `PIDOG_STATUS` is "dog reachable", no common lock, and `LLM_STATUS` with an external LLM fallback (5.9, 6, AC-19); public datasets RealWaste and TrashNet with licences (12, AC-20) |
 | 2026-12-07 | v2.1 measures on the dog: photo size 640 x 480, software already installed, WAV decided, microphone present (sections 11, 15) |
 | 2026-12-08 | v2.2 finger snaps are detected with the microphone (measured); the direction sensor hears them too and is optional (sections 11, 15) |
+| 2026-12-08 | v2.3 the teacher's 3 bins are blue, yellow, white: default colours blue, white (glass), yellow instead of green (sections 4, 15) |

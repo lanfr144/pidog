@@ -1,6 +1,6 @@
 # PiDog Recycling Helper
 
-A camera looks at one object. A classifier names the bin (default: blue = paper and cardboard, green = glass, yellow = PMC;
+A camera looks at one object. A classifier names the bin (default: blue = paper and cardboard, white = glass, yellow = PMC;
 the categories and colours are settings, 3 to 11 labels) and a probability. If the probability reaches the limit of that bin, the dog turns its head to the bin, says its name
 and wags its tail. If not, it tilts its head and says it is not sure. A web page shows the video, the decision and a log
 where a human can give the right answer; corrected photos are exported for retraining. Objects only, never people.

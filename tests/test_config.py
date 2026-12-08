@@ -101,7 +101,7 @@ class StatusTests(unittest.TestCase):
     def test_default_is_three_bins_with_colours(self):
         s = config.load_settings({}, self.root, pi=False, has_webcam=True)
         self.assertEqual(s.label_ids(), ["paper_cardboard", "glass", "pmc"])
-        self.assertEqual([x.colour for x in s.labels], ["blue", "green", "yellow"])
+        self.assertEqual([x.colour for x in s.labels], ["blue", "white", "yellow"])
         self.assertEqual([x.yaw for x in s.labels], [-19.0, 0.0, 19.0])
         self.assertEqual(s.labels[0].speech("fr"), "Bac bleu, Papier-carton")
         self.assertEqual(s.labels[2].speech("en"), "Yellow bin, PMC (plastic, metal, drink cartons)")
