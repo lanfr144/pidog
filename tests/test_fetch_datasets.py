@@ -7,6 +7,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("fetch_datasets", ROOT / "scripts" / "fetch_datasets.py")
@@ -102,6 +103,22 @@ class FetchTests(unittest.TestCase):
         rows = (self.dir / "data" / "external" / "manifest.csv").read_text()
         self.assertIn("trashnet/cardboard/tn-cardboard1.jpg,paper,", rows)
         self.assertIn("realwaste/cardboard/rw-cardboard1.jpg,paper,", rows)
+
+    def test_remove_tree_tries_again(self):
+        victim = self.dir / "victim"
+        (victim / "a").mkdir(parents=True)
+        real, calls = fd.shutil.rmtree, []
+
+        def flaky(path, *a, **k):
+            calls.append(1)
+            if len(calls) < 3:
+                raise OSError(39, "Directory not empty")
+            return real(path, *a, **k)
+
+        with mock.patch.object(fd.shutil, "rmtree", flaky), mock.patch.object(fd.time, "sleep"):
+            fd.remove_tree(victim)
+        self.assertFalse(victim.exists())
+        self.assertEqual(len(calls), 3)
 
     def test_copy_makes_real_files_not_links(self):
         code, out = self.run_main([])

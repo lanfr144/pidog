@@ -1,6 +1,6 @@
 # PiDog Recycling Helper - PC image (the PiDog has no Docker and does not use this file).
 # Only the PC dependencies are installed: no robot_hat, vilib, picamera2.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 # System libraries: OpenCV runtime, V4L2 tools for the webcam check, curl-less network check is done in Python.
 RUN apt-get update \

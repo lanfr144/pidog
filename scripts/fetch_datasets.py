@@ -188,12 +188,26 @@ def assign(labels, source: str, cls: str, fold=None) -> str:
     return assign(labels, source, fold[cls]) if fold and cls in fold else ""
 
 
+def remove_tree(path: Path, tries: int = 5) -> None:
+    """rmtree that tries again: on a Windows drive seen from WSL (/mnt/d) a folder can be 'not empty' for a moment after its files went."""
+    for i in range(tries - 1):
+        try:
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            time.sleep(0.5 * (i + 1))
+    if path.exists():
+        shutil.rmtree(path)
+
+
 def build_manifest(ext: Path, labels, licences: dict[str, str], fold=None, copy: bool = False) -> dict[str, int]:
     """Write manifest.csv and the links of labelled/ (real copies with copy=True: Windows Explorer shows a WSL link as 0 bytes).
     Returns the number of photos per label ('' = no bin)."""
     labelled = ext / "labelled"
     if labelled.exists():
-        shutil.rmtree(labelled)
+        remove_tree(labelled)
     per_label: dict[str, int] = {"": 0}
     for lab in labels:
         per_label[lab.id] = 0

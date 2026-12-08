@@ -17,6 +17,7 @@ build/
 htmlcov/
 # Virtual environments
 .venv/
+.venv*/
 venv/
 env/
 # PiDog / lgpio / Raspberry Pi runtime artifacts

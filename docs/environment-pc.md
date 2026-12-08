@@ -5,10 +5,10 @@
 | Item | Value |
 |---|---|
 | Machine | WSL2, Ubuntu 24.04, distribution `AI-P02` |
-| Python | the system Python: `/usr/bin/python3` 3.12.3. **Conda / miniforge is not used** (the SunFounder installers and `lgpio` expect the system Python) |
+| Python | 3.13, like the Pi: `curl -LsSf https://astral.sh/uv/install.sh | sh; uv venv --python 3.13 .venv313; uv pip install --python .venv313/bin/python -r requirements-dev.txt`, then `.venv313/bin/python`. The system Python `/usr/bin/python3` 3.12.3 also runs everything (and has `cv2` from apt). **Conda / miniforge is not used** (the SunFounder installers and `lgpio` expect the system Python) |
 | SunFounder libraries | `robot-hat` 2.5.8, `vilib` 0.4.0, `pidog` 1.4.0 (sources of `pidog` in `~/sunfounder-pidog`) |
 | Project folder | `~/pidog` in the Linux file system, NOT `/mnt/c` (see "Traps") |
-| Docker | PC only, `python:3.12-slim`, see README |
+| Docker | PC only, `python:3.13-slim`, see README |
 | Files | LF, no CR (`.gitattributes`) |
 
 The PC never moves the dog. It builds, trains and simulates; `robot_hat` and `picamera2` only work on the Pi.
