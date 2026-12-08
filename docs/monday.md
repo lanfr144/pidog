@@ -31,7 +31,9 @@ Set `scripts/pidog_status.sh set available` only when you are the one using the 
 
 | Test | What it decides | Command |
 |---|---|---|
+| D0 the ssh connection fails | why: network, key file, key accepted (read-only, nothing real printed) | `./scripts/ssh_debug.sh` |
 | D1 ssh key, remote folder, web page | the dog is reachable | `./todo_wsl.sh check` |
+| D1b copy `todo_pidog.sh` to the dog | the next steps run there (never `.env`) | `./todo_wsl.sh copy` |
 | D2 who holds camera, motors, audio (Buddy?) | no conflict with the teacher's program | `./todo_wsl.sh remote procs` |
 | D3 OS, Python, temperature, disk | environment page | `./todo_wsl.sh remote info` |
 | D4 `command -v aplay mpg123` and versions of pidog, robot_hat, vilib, picamera2, onnxruntime, cv2 | WAV or MP3 on the dog; what is missing | `./todo_wsl.sh remote versions` |
@@ -44,5 +46,17 @@ Not part of this list, because each needs its own go: playing a sound (`aplay`/`
 
 ## 3. What to bring back
 
+Everything printed by `monday.sh` and `ssh_debug.sh` goes through `scripts/infra_guard.py --filter`: addresses, accounts and keys of `.env` appear as `${NAME}`, so the output and the log can be pasted.
+
 Paste `logs/monday_<date>.log` and `logs/dog_session_<date>.log`, and answer: WAV or MP3? microphone present?
 school LLM reachable from the classroom? photo size?
+
+## ssh key with a passphrase
+
+The scripts use `BatchMode`: they never ask for a passphrase. If the key has one (`ssh-keygen -y -f "$PIDOG_SSH_KEY"` asks for it), load it once in each terminal before any dog test:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add "$PIDOG_SSH_KEY"
+./scripts/ssh_debug.sh      # must end with: OK
+```

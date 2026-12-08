@@ -96,7 +96,7 @@ def answer_text(data) -> str:
         return ""
 
 
-def check_server(name: str, base: str, key: str, model_fast: str, say=print) -> dict:
+def check_server(name: str, base: str, key: str, model_fast: str, model_general: str = "", say=print) -> dict:
     """Run the three tests. Returns {'models': bool, 'text': bool, 'vision': bool, 'detail': str}."""
     res = {"models": False, "text": False, "vision": False, "detail": ""}
     if not base:
@@ -126,16 +126,20 @@ def check_server(name: str, base: str, key: str, model_fast: str, say=print) -> 
         res["detail"] = res["detail"] or reason(status, err)
         return res
     image = "data:image/png;base64," + base64.b64encode(red_square_png()).decode()
-    status, data, err = call(base, "/chat/completions", key, {
-        "model": model_fast, "max_tokens": 40, "messages": [{"role": "user", "content": [
-            {"type": "text", "text": "What colour is this picture? One word."},
-            {"type": "image_url", "image_url": {"url": image}}]}]})
-    text = answer_text(data)
-    res["vision"] = status == 200 and any(w in text.lower() for w in ("red", "rouge"))
-    if res["vision"]:
-        say(f"  {name}: vision question OK   ({text.strip()[:30]!r})")
-    else:
-        say(f"  {name}: vision question FAIL " + (reason(status, err) if status != 200 else f"answer {text.strip()[:40]!r} (expected red/rouge)"))
+    # the fast model first, then the general one (a model that thinks first needs many tokens before it answers)
+    tries = [(model_fast, 300)] + ([(model_general, 2000)] if model_general and model_general != model_fast else [])
+    for model, tokens in tries:
+        status, data, err = call(base, "/chat/completions", key, {
+            "model": model, "max_tokens": tokens, "messages": [{"role": "user", "content": [
+                {"type": "text", "text": "What colour is this picture? One word."},
+                {"type": "image_url", "image_url": {"url": image}}]}]})
+        text = answer_text(data)
+        res["vision"] = status == 200 and any(w in text.lower() for w in ("red", "rouge"))
+        if res["vision"]:
+            res["vision_model"] = model
+            say(f"  {name}: vision question OK   with {model!r} ({text.strip()[:30]!r})")
+            break
+        say(f"  {name}: vision question FAIL with {model!r}: " + (reason(status, err) if status != 200 else f"answer {text.strip()[:40]!r} (expected red/rouge)"))
     return res
 
 
@@ -150,10 +154,11 @@ def main(argv=None) -> int:
     print("LLM check (keys are never printed)")
     if a.provider in ("school", "both"):
         school = check_server("school  ", env.get("SCHOOL_BASE_URL", ""), env.get("SCHOOL_API_KEY", ""),
-                              env.get("AI_MODEL_FAST") or "school-fast")
+                              env.get("AI_MODEL_FAST") or "school-fast", env.get("AI_MODEL_GENERAL") or "")
     if a.provider in ("external", "both"):
         external = check_server("external", (env.get("EXTERNAL_LLM_BASE_URL") or "").rstrip("/"), env.get("EXTERNAL_LLM_API_KEY", ""),
-                                env.get("EXTERNAL_LLM_MODEL_FAST") or "mistral-small-latest")
+                                env.get("EXTERNAL_LLM_MODEL_FAST") or "mistral-small-latest",
+                                env.get("EXTERNAL_LLM_MODEL_GENERAL") or "")
     if school is not None and not a.no_write and a.provider in ("school", "both"):
         state = "available" if school["text"] else "unavailable"
         (ROOT / "LLM_STATUS").write_text(state + "\n", encoding="utf-8")

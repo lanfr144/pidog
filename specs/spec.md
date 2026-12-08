@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: DRAFT v2 2026-12-06 (after the teacher's review of 2026-12-06) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
+Status: DRAFT v2.2 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -205,6 +205,9 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 | Voice | files made once on the laptop with the school model `school-tts` (voice such as `male-french`), one per active label; the school TTS answered WAV and refused MP3 in the teacher's test, so the format is `VOICE_AUDIO_FORMAT=wav` or `mp3`, decided by the Monday test (`scripts/check_tts.py` on the PC; `aplay` and `mpg123` on the Pi, `command -v`); played with `aplay -q` (WAV) or `mpg123 -q` (MP3), no key and no `sudo` on the Pi; the library `speak()` needs `sudo` and is not used |
 | Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly |
 | Number of bins | at most 6 labels on the dog |
+| Camera | OV5647 (5 Mpixel, fixed focus), read with `picamera2`; the photo is asked at **640 x 480** (native mode, 4:3, whole field of view) and resized or centre-cropped to the model input; the default 2592 x 1944 photo (640 KB) is too big and too slow; about 35 cm from the object, objects only, never people |
+| Software on the dog (measured 2026-12-07) | Raspberry Pi 5, 15 GB RAM, Debian 13, Python 3.13.5, `pidog` 1.3.13, `robot_hat`, `vilib`, `picamera2`, `onnxruntime` 1.24.4, OpenCV 4.10, numpy, Flask and Pillow already installed; no Docker; internet reachable; no other program holds camera, motors or sound; port 8101 is free |
+| Sound | `aplay` and `mpg123` present; capture card `googlevoicehat` (microphone present); finger snaps are detected from the microphone (`arecord`, 16 kHz, blocks of 100 ms): measured noise floor 27, snaps 5000 to 16000, so a threshold of about 10 times the floor finds two bursts; the `SoundDirection` sensor (`isdetected()`, `read()` = angle 0-359) also hears the snaps (two detections 0.8 s apart, angles 295 and 310) but gave one detection with no snap, so it is a second source, optional; the barks of the dog itself MUST NOT count (no listening while the dog speaks) |
 | Collision | the code refuses to start if Buddy (`main.py`) or another app is running |
 | Use | only with `PIDOG_STATUS=available` (the dog can be reached; the two students agree by talking, there is no common lock); any movement needs the owner's explicit "go" |
 
@@ -264,12 +267,12 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 1. Which 3 categories and which colours has the teacher printed? (default: `paper_cardboard` blue, `glass` green, `pmc` yellow; colours are a setting).
 2. List of demo objects and example photos: waiting for the sorting company (meeting 2026-12-17 15:00-16:30, online). TrashNet and RealWaste already give training photos; the company photos are a bonus and a check on local objects.
 3. Delivery date of the 3D-printed bins.
-4. Can finger snaps be detected (sensor `sound_direction` or microphone)? Results of the Monday checks (`scripts/monday.sh dog`). Fallback: `Esc` and web button.
+4. Finger snaps: **yes, with the microphone** (2026-12-08: noise floor 27, two bursts of 11000 to 16000 in 5 s; the first test of 2026-12-07 was only badly timed). The `SoundDirection` sensor also works (2026-12-08: two detections 0.8 s apart with angles 295 and 310, plus one stray detection at the start): optional, the microphone is the main source. Still to do: the detector in the code (two bursts 0.3 to 2 s apart, ignored while the dog speaks) and a test against the barks. Fallback: `Esc` and web button.
 5. Real yaw angles: measure on the dog and write them in `BIN_YAWS`.
 6. Dog access: the dog is in the classroom and the owner can have a time slot every school day (owner, 2026-12-05); the school is closed from 2026-12-19 to 2027-01-03, so no dog work then. The teacher agreed.
 7. Demo date: Thursday 2027-01-07 (week 4 of the guide), decided by the owner on 2026-12-05; the teacher's agreement is still to be noted.
 8. Port: the guide gives 8101 to the first student and 8102 to the second; `PORT` in `.env` holds the one the teacher assigns.
-9. Voice file format: WAV or MP3? Decided by the Monday test (`scripts/check_tts.py`, `command -v aplay mpg123` on the dog).
+9. Voice file format: decided on 2026-12-07: **WAV** (the school TTS refuses MP3; `aplay` is on the dog). `VOICE_AUDIO_FORMAT=wav`. Still to check: one WAV played on the dog speaker, with the owner's "go".
 10. Is the school LLM reachable from the classroom? (`scripts/llm_status.sh check`).
 
 ## 16. Change log
@@ -278,3 +281,5 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 |---|---|
 | 2026-12-05 | v1 sent for approval (4 bins) |
 | 2026-12-06 | v2 after the teacher's review: 3 bins by default and a configurable list of 3 to 11 labels with configurable colours (sections 1, 2, 4, 6, 8, AC-18); no object means nothing logged (5.3, 8, AC-05); centring by head movement with its own criterion (5.4, 11, AC-17); one simulation path, the dog actuator on a mock dog (3, 10); voice format WAV or MP3 decided by the Monday test (6, 11); `PIDOG_STATUS` is "dog reachable", no common lock, and `LLM_STATUS` with an external LLM fallback (5.9, 6, AC-19); public datasets RealWaste and TrashNet with licences (12, AC-20) |
+| 2026-12-07 | v2.1 measures on the dog: photo size 640 x 480, software already installed, WAV decided, microphone present (sections 11, 15) |
+| 2026-12-08 | v2.2 finger snaps are detected with the microphone (measured); the direction sensor hears them too and is optional (sections 11, 15) |

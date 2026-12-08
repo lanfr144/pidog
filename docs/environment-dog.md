@@ -22,3 +22,33 @@ sound_direction, sound_effect, ultrasonic) but `speak()` stopped with "Play soun
 Everything above can be run from the PC with `todo_wsl.sh` (steps `check`, `readonly`, `audio`, `camera`, `remote <step>`).
 
 SunFounder pidog upstream commit used: cee4bff0874641143c1dad101a40ba88897a4c20 (2026-09-11)
+
+Measured on 2026-12-07 (read-only, `scripts/monday.sh dog`):
+
+| Item | Result |
+|---|---|
+| ssh | works with the key (passphrase: load it with `ssh-add`, see `docs/monday.md`); remote folder `projects/lanfr144` exists |
+| Other programs | no Buddy or pidog service; only ports 22 and 111 listen, so 8101 is free |
+| System | Raspberry Pi 5, Debian 13 (trixie), Python 3.13.5, 15 GB RAM, 45 GB free, 47 C, no under-voltage; Docker absent |
+| Libraries | `pidog` 1.3.13, `robot_hat` 2.5.2a1, `vilib` 0.3.18, `picamera2` 0.3.34, `onnxruntime` 1.24.4, OpenCV 4.10, numpy 2.2.4, Flask 3.1.1, Pillow 11.1: nothing to install |
+| Internet | reachable (HTTP 200) |
+| Audio | `aplay`, `mpg123`, `arecord`, `ffplay`, `sox` present; playback and capture on card 2 (`googlevoicehat`); bark file `~/pidog/sounds/single_bark_1.mp3`; `Pidog.speak()` needs `sudo`, not used |
+| Microphone | recording works; snaps not yet heard (peak 196, then 947; silence is below 500): repeat with `todo_wsl.sh audio --record` and `todo_wsl.sh sound` |
+| Sound direction | class `SoundDirection` (`busy_pin=6`, `read()`, `isdetected()`, `close()`) |
+| Battery, distance | `get_battery_voltage()` (robot_hat, Pidog), `read_distance()` |
+| Camera | OV5647, modes 640x480 (59 fps), 1296x972, 1920x1080, 2592x1944; the default photo is 2592x1944 (639 KB); decision: 640x480 |
+
+Measured on 2026-12-07 (read-only, `scripts/monday.sh dog`):
+
+| Item | Result |
+|---|---|
+| ssh | works with the key (passphrase: load it with `ssh-add`, see `docs/monday.md`); remote folder `projects/lanfr144` exists |
+| Other programs | no Buddy or pidog service; only ports 22 and 111 listen, so 8101 is free |
+| System | Raspberry Pi 5, Debian 13 (trixie), Python 3.13.5, 15 GB RAM, 45 GB free, 47 C, no under-voltage; Docker absent |
+| Libraries | `pidog` 1.3.13, `robot_hat` 2.5.2a1, `vilib` 0.3.18, `picamera2` 0.3.34, `onnxruntime` 1.24.4, OpenCV 4.10, numpy 2.2.4, Flask 3.1.1, Pillow 11.1: nothing to install |
+| Internet | reachable (HTTP 200) |
+| Audio | `aplay`, `mpg123`, `arecord`, `ffplay`, `sox` present; playback and capture on card 2 (`googlevoicehat`); bark file `~/pidog/sounds/single_bark_1.mp3`; `Pidog.speak()` needs `sudo`, not used |
+| Microphone | works: 2026-12-08 noise floor 27, two snaps 11000 to 16000 (2 bursts counted); the first tests were badly timed |
+| Sound direction | class `SoundDirection` (`busy_pin=6`, `read()`, `isdetected()`, `close()`) |
+| Battery, distance | `get_battery_voltage()` (robot_hat, Pidog), `read_distance()` |
+| Camera | OV5647, modes 640x480 (59 fps), 1296x972, 1920x1080, 2592x1944; the default photo is 2592x1944 (639 KB); decision: 640x480 |

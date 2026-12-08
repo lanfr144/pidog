@@ -155,6 +155,64 @@ class FetchTests(unittest.TestCase):
         bad = [f for f in files if re.search(r"(^|/)(tn|rw)-[^/]*\.(jpe?g|png)$", f) or f.endswith((".zip", ".part")) or "/external/" in f"/{f}"]
         self.assertEqual(bad, [])
 
+    def test_cut_connection_is_retried_and_resumed(self):
+        import http.client
+        data = (self.dir / "rw.zip").read_bytes()
+        calls = []
+
+        class Resp:
+            def __init__(self, body, status, cut):
+                self.body, self.status, self.cut = body, status, cut
+                self.headers = {"Content-Length": str(len(body))}
+                self.pos = 0
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, n):
+                if self.cut and self.pos >= self.cut:
+                    raise http.client.IncompleteRead(b"")          # what the UCI server did
+                chunk = self.body[self.pos:self.pos + min(n, 25)]
+                self.pos += len(chunk)
+                return chunk
+
+        def fake_urlopen(req, timeout=0):
+            rng = req.headers.get("Range")
+            start = int(rng.split("=")[1].rstrip("-")) if rng else 0
+            calls.append(start)
+            return Resp(data[start:], 206 if rng else 200, cut=100 if len(calls) < 3 else 0)
+
+        orig = fd.urllib.request.urlopen
+        fd.urllib.request.urlopen = fake_urlopen
+        try:
+            dest = self.dir / "got.zip"
+            with contextlib.redirect_stdout(io.StringIO()):
+                fd.download(["http://example.invalid/x.zip"], dest, attempts=5, pause=0)
+        finally:
+            fd.urllib.request.urlopen = orig
+        self.assertEqual(dest.read_bytes(), data)
+        self.assertEqual(calls[0], 0)
+        self.assertEqual(calls[1], 100)                                  # second try resumes after the 100 bytes received
+        self.assertEqual(calls[2], 200)
+
+    def test_download_gives_up_with_a_clear_message(self):
+        import http.client
+        orig_open, orig_which = fd.urllib.request.urlopen, fd.shutil.which
+
+        def always_cut(req, timeout=0):
+            raise http.client.IncompleteRead(b"")
+
+        fd.urllib.request.urlopen, fd.shutil.which = always_cut, lambda name: None
+        try:
+            with self.assertRaises(RuntimeError) as ctx, contextlib.redirect_stdout(io.StringIO()):
+                fd.download(["http://example.invalid/x.zip"], self.dir / "x.zip", attempts=2, pause=0)
+        finally:
+            fd.urllib.request.urlopen, fd.shutil.which = orig_open, orig_which
+        self.assertIn("IncompleteRead", str(ctx.exception))
+
     def test_dry_run_writes_nothing(self):
         code, out = self.run_main(["--dry-run"])
         self.assertEqual(code, 0, out)

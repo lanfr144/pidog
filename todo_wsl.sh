@@ -50,7 +50,11 @@ step_copy() {
 
 step_readonly() { step_copy; remote all-readonly; }
 
-step_audio() { ./scripts/check_dog_audio.sh "${1:-}"; }
+step_audio() {  # [READ-ONLY] "audio" lists the sound devices; "audio --record" also records 5 s (snap your fingers twice)
+  step_copy >/dev/null
+  remote audio
+  if [ "${1:-}" = "--record" ]; then remote audio-record; fi
+}
 
 step_camera() {
   hr "camera: detected? then one photo, then bring it back to test_photos/dog_cam/"
@@ -120,7 +124,7 @@ main() {
     *) need_available
        case "$1" in
          check) step_check ;; copy) step_copy ;; readonly) step_readonly ;;
-         audio) step_audio "${2:-}" ;; camera) step_camera ;; hello-dry) step_hello_dry ;;
+         audio) step_audio "${2:-}" ;; sound) step_copy >/dev/null; remote sound-direction ;; camera) step_camera ;; hello-dry) step_hello_dry ;;
          hello-go) step_hello_go ;; fetch) step_fetch ;; deploy) step_deploy ;;
          remote) shift; remote "$@" ;;
          shell) pi_ssh -t "cd '$R' && exec bash -l" ;;
@@ -128,5 +132,10 @@ main() {
        esac ;;
   esac
 }
-main "$@" 2>&1 | tee -a "$LOG"
+# Everything printed (screen and log) goes through scripts/infra_guard.py --filter: values of .env become ${NAME}.
+# Not for "shell" and "hello-go" (they need an interactive prompt, e.g. the sudo password).
+case "${1:-help}" in
+  shell|hello-go) main "$@" 2>&1 | tee -a "$LOG" ;;
+  *) main "$@" 2>&1 | python3 "$(dirname "$0")/scripts/infra_guard.py" --filter | tee -a "$LOG" ;;
+esac
 exit "${PIPESTATUS[0]}"

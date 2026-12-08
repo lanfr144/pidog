@@ -26,10 +26,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import os
 import re
 import shutil
+import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -77,35 +80,58 @@ def safe_stem(name: str) -> str:
     return re.sub(r"[^a-z0-9._-]+", "_", Path(name).stem.lower()).strip("_.") or "img"
 
 
-def download(urls: list[str], dest: Path) -> None:
-    """Download the first URL that gives a real zip file. A cut download is resumed (Range)."""
+def _fetch(url: str, part: Path) -> None:
+    """One attempt: append to `part` (resume with Range when part exists). Raises on a cut connection."""
+    have = part.stat().st_size if part.exists() else 0
+    req = urllib.request.Request(url, headers={"User-Agent": "pidog-fetch/1.0"})
+    if have:
+        req.add_header("Range", f"bytes={have}-")
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        status = getattr(resp, "status", 200)
+        mode = "ab" if have and status == 206 else "wb"
+        total = int(resp.headers.get("Content-Length") or 0) + (have if mode == "ab" else 0)
+        done = have if mode == "ab" else 0
+        shown = -1
+        with part.open(mode) as out:
+            while chunk := resp.read(1 << 20):
+                out.write(chunk)
+                done += len(chunk)
+                step = done * 10 // total if total else done // (50 << 20)      # 10 % steps, or every 50 MB without a size
+                if step != shown:
+                    shown = step
+                    say(f"   {done / 1e6:.0f}" + (f" / {total / 1e6:.0f}" if total else "") + " MB")
+
+
+def _curl(url: str, part: Path) -> None:
+    """Last resort: curl resumes by itself and retries on a cut connection."""
+    subprocess.run(["curl", "-fL", "--retry", "8", "--retry-delay", "3", "-C", "-", "-o", str(part), url], check=True)
+
+
+def download(urls: list[str], dest: Path, attempts: int = 5, pause: float = 3.0) -> None:
+    """Download the first URL that gives a real zip file.
+
+    A cut connection (IncompleteRead, timeout) is retried `attempts` times and resumed from the bytes already received; if the
+    server never lets it finish and curl exists, curl tries. A downloaded file that is not a zip is dropped (error page, Git LFS).
+    """
     part = dest.with_suffix(".part")
     last = "no address"
     for url in urls:
-        try:
-            have = part.stat().st_size if part.exists() else 0
-            req = urllib.request.Request(url, headers={"User-Agent": "pidog-fetch/1.0"})
-            if have:
-                req.add_header("Range", f"bytes={have}-")
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                status = getattr(resp, "status", 200)
-                mode = "ab" if have and status == 206 else "wb"
-                total = int(resp.headers.get("Content-Length") or 0) + (have if mode == "ab" else 0)
-                done, shown = (have if mode == "ab" else 0), -1
-                with part.open(mode) as out:
-                    while chunk := resp.read(1 << 20):
-                        out.write(chunk)
-                        done += len(chunk)
-                        if total and done * 10 // total != shown:
-                            shown = done * 10 // total
-                            say(f"   {done / 1e6:.0f} / {total / 1e6:.0f} MB")
+        methods = [_fetch] * attempts + ([_curl] if shutil.which("curl") else [])
+        for n, method in enumerate(methods):
+            try:
+                method(url, part)
+            except (urllib.error.URLError, http.client.HTTPException, OSError, TimeoutError, subprocess.CalledProcessError) as exc:
+                last = f"{url}: {type(exc).__name__} {exc}"
+                if n < len(methods) - 1:
+                    say(f"   connection cut ({type(exc).__name__}), new try {n + 2} of {len(methods)}, resuming from {part.stat().st_size / 1e6 if part.exists() else 0:.0f} MB")
+                    time.sleep(pause)
+                continue
             if zipfile.is_zipfile(part):
                 part.replace(dest)
                 return
             last = f"{url}: not a zip file (a Git LFS pointer or an error page?)"
             part.unlink(missing_ok=True)
-        except (urllib.error.URLError, OSError, TimeoutError) as exc:
-            last = f"{url}: {exc}"
+            break
     raise RuntimeError(f"download failed: {last}")
 
 

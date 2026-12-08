@@ -73,9 +73,15 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--replace-file", help="write the replacement list for git filter-repo")
     ap.add_argument("--scrub", nargs="+", metavar="FILE", help="replace the values of .env by ${NAME} in these files, in place")
+    ap.add_argument("--filter", action="store_true", help="read stdin, write it to stdout with every value of .env replaced by ${NAME} (line by line)")
     ap.add_argument("--env", default=str(ROOT / ".env"))
     args = ap.parse_args(argv)
     values = sensitive_values({**read_env(Path(args.env)), **{k: v for k, v in os.environ.items() if k in SENSITIVE and v}})
+    if args.filter:
+        for line in sys.stdin:
+            sys.stdout.write(scrub(line, values))
+            sys.stdout.flush()
+        return 0
     if args.scrub:
         for name in args.scrub:
             path = Path(name)

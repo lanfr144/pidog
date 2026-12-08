@@ -82,15 +82,65 @@ step_audio() {  # [READ-ONLY]
 }
 
 step_audio_record() {  # [READ-ONLY, uses the microphone for 5 s] snap your fingers twice
-  hr "audio-record: 5 seconds, snap your fingers twice, 1 s apart"
-  sleep 2
+  hr "audio-record: 5 seconds, snap your fingers twice, 1 s apart, about 30 cm from the dog"
+  for c in 3 2 1; do echo "recording starts in $c ..."; sleep 1; done
+  echo ">>> SNAP NOW (twice) <<<"
   f=$(mktemp /tmp/mic_test.XXXXXX.wav)
   if arecord -f S16_LE -r 16000 -c 1 -d 5 "$f" 2>&1; then
-    $PY -c 'import sys,wave,array; w=wave.open(sys.argv[1]); a=array.array("h", w.readframes(w.getnframes())); print("samples:",len(a),"peak:",max(map(abs,a)) if a else 0,"(32767 = full scale; silence is usually below 500)")' "$f"
+    $PY - "$f" <<'PY'
+import sys, wave, array, statistics
+w = wave.open(sys.argv[1]); a = array.array("h", w.readframes(w.getnframes())); n = 1600   # blocks of 100 ms at 16 kHz
+blocks = [max(map(abs, a[i:i + n])) for i in range(0, len(a) - n + 1, n)] or [0]
+floor = statistics.median(blocks); limit = max(3 * floor, floor + 300)
+bursts, quiet = 0, 3
+for b in blocks:
+    if b > limit and quiet >= 3: bursts += 1
+    quiet = 0 if b > limit else quiet + 1
+top = sorted(sorted(enumerate(blocks), key=lambda x: -x[1])[:4])
+print("samples:", len(a), "peak:", max(blocks), "(32767 = full scale)")
+print("noise floor (median of the 100 ms blocks):", floor)
+print("loudest blocks (time, peak):", ", ".join(f"{i / 10:.1f}s {p}" for i, p in top))
+print(f"bursts above {limit:.0f}: {bursts}   (two snaps = 2; 0 or 1 = the microphone is too weak or too far)")
+PY
   else
     echo "recording failed: no microphone, or the device is busy"
   fi
   rm -f "$f"
+}
+
+step_sound_direction() {  # [READ-ONLY] the sound-direction sensor of the dog; no motor, no sound
+  hr "sound-direction: 10 s, snap your fingers twice, 1 s apart, about 30 cm from the dog"
+  $PY - <<'PY'
+import inspect, time
+try:
+    from pidog.sound_direction import SoundDirection
+except Exception as e:
+    print("import failed:", e); raise SystemExit(0)
+for name in ("__init__", "read", "isdetected"):
+    try: print(inspect.getsource(getattr(SoundDirection, name)).rstrip())
+    except Exception as e: print(name, "source not readable:", e)
+sd = None
+try:
+    sd = SoundDirection()
+    if sd.isdetected():
+        print("(an old detection was waiting: cleared, direction =", sd.read(), ")")
+    for c in (3, 2, 1):
+        print(f"listening starts in {c} ...", flush=True); time.sleep(1)
+    print(">>> SNAP NOW (twice, 1 s apart) <<<", flush=True)
+    t0, n = time.time(), 0
+    while time.time() - t0 < 10:
+        if sd.isdetected():
+            n += 1; print(f"{time.time() - t0:4.1f}s detected, direction = {sd.read()}", flush=True)
+        time.sleep(0.05)
+    print("detections:", n, "(a few lines per snap are normal; 0 = nothing heard)")
+except PermissionError as e:
+    print("permission denied:", e, "-> may need sudo or the gpio/spi group")
+except Exception as e:
+    print("error:", type(e).__name__, e)
+finally:
+    try: sd and sd.close()
+    except Exception: pass
+PY
 }
 
 step_api() {  # [READ-ONLY] discover the library API without starting the hardware
@@ -177,14 +227,14 @@ TXT
 usage() {
   cat <<'TXT'
 usage: bash todo_pidog.sh <step>
- [READ-ONLY] info procs packages versions audio audio-record api camera camera-photo prereqs hello-dry all-readonly later
+ [READ-ONLY] info procs packages versions audio audio-record sound-direction api camera camera-photo prereqs hello-dry all-readonly later
  [MOVES]     hello-go
 TXT
 }
 
 case "${1:-help}" in
   info) step_info ;; procs) step_procs ;; packages) step_packages ;; versions) step_versions ;; audio) step_audio ;;
-  audio-record) step_audio_record ;; api) step_api ;; camera) step_camera ;; camera-photo) step_camera_photo ;;
+  audio-record) step_audio_record ;; sound-direction) step_sound_direction ;; api) step_api ;; camera) step_camera ;; camera-photo) step_camera_photo ;;
   prereqs) step_prereqs ;; hello-dry) step_hello_dry ;; hello-go) step_hello_go ;;
   all-readonly) step_all_readonly ;; later) step_later ;;
   *) usage ;;

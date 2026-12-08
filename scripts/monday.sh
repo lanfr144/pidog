@@ -40,7 +40,10 @@ PC (no dog needed)
   P6  school TTS: wav? mp3?  -> VOICE_AUDIO_FORMAT                scripts/check_tts.py
   P7  datasets: what is downloaded, what is missing               scripts/fetch_datasets.py --dry-run
 Dog (needs PIDOG_STATUS=available, read-only, owner present)
+  D0  why does the ssh connection fail? (read-only)               scripts/ssh_debug.sh
   D1  ssh with the key, remote folder, web page                   todo_wsl.sh check
+  D5b sound-direction sensor, 10 s (snap your fingers twice)      todo_wsl.sh sound
+  D1b copy todo_pidog.sh and the check scripts to the dog (no .env)  todo_wsl.sh copy
   D2  who holds the camera / motors / audio (Buddy?)              todo_wsl.sh remote procs
   D3  OS, Python, temperature, disk, throttling                   todo_wsl.sh remote info
   D4  versions: aplay, mpg123, pidog, robot_hat, vilib, picamera2, onnxruntime, cv2   todo_wsl.sh remote versions
@@ -95,12 +98,14 @@ WARNING - commands will be sent to the PiDog (read-only, nothing moves):
   ssh with your key, ps / ls / dpkg, 5 s of microphone (snap your fingers twice when asked), one camera photo.
   Nothing is installed, nothing is played, no motor is started.
 TXT
-  if [ "$YES" != 1 ]; then read -r -p "Press Enter to continue, Ctrl-C to stop... " _; fi
+  if [ "$YES" != 1 ]; then echo "Press Enter to continue, Ctrl-C to stop."; read -r _; fi
   run "D1 ssh + web page"          bash ./todo_wsl.sh check
+  run "D1b copy todo_pidog.sh to the dog" bash ./todo_wsl.sh copy
   run "D2 who uses the dog"        bash ./todo_wsl.sh remote procs
   run "D3 system"                  bash ./todo_wsl.sh remote info
   run "D4 versions (aplay, mpg123, libraries)" bash ./todo_wsl.sh remote versions
   run "D5 microphone"              bash ./todo_wsl.sh audio --record
+  run "D5b sound-direction sensor (snap twice)" bash ./todo_wsl.sh sound
   run "D6 library API"             bash ./todo_wsl.sh remote api
   run "D7 camera + photo"          bash ./todo_wsl.sh camera
   run "D7b photo size"             photo_size
@@ -123,5 +128,6 @@ main() {
     *) echo "usage: $0 pc | dog | all | list [--yes]"; exit 2 ;;
   esac
 }
-main "$@" 2>&1 | tee -a "$LOG"
+# everything printed (screen and log) goes through the filter: the values of .env (addresses, accounts, keys) become ${NAME}
+main "$@" 2>&1 | $PY scripts/infra_guard.py --filter | tee -a "$LOG"
 exit "${PIPESTATUS[0]}"
