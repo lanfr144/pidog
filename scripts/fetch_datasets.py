@@ -225,12 +225,12 @@ def build_manifest(ext: Path, labels, licences: dict[str, str], fold=None, copy:
                     d.mkdir(parents=True, exist_ok=True)
                     link = d / f.name
                     if copy:
-                        shutil.copy2(f, link)
+                        shutil.copyfile(f, link)  # content only: setting the dates fails on a Windows drive seen from WSL
                         continue
                     try:
                         link.symlink_to(os.path.relpath(f, d))
                     except OSError:  # file system without links
-                        shutil.copy2(f, link)
+                        shutil.copyfile(f, link)  # content only: setting the dates fails on a Windows drive seen from WSL
     with (ext / "manifest.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["source", "source_class", "file", "label", "licence"])
