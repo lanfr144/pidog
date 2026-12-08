@@ -91,7 +91,8 @@ sys.path.insert(0, str(ROOT / "src"))
 try:
     from pidog_recycling import config
     st = config.load_settings(dict(os.environ), ROOT, pi=IS_PI)
-    add("OK", "labels", ", ".join(f"{x.id}({x.colour}, {x.yaw:g})" for x in st.labels))
+    add("OK", "bins", ", ".join(f"{b.colour}({'+'.join(b.classes)}, yaw {b.yaw:g})" for b in st.bins))
+    add("OK", "classes", ", ".join(x.id for x in st.labels))
     add("OK", "voice format", st.voice_format)
     add("OK", "LLM route", f"{st.llm_route(dict(os.environ))} (LLM_PROVIDER={st.llm_provider})")
 except ModuleNotFoundError as e:  # only scripts/check_prereqs.py was copied (dog): the settings are checked on the PC

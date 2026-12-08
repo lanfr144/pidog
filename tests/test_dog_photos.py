@@ -16,10 +16,10 @@ def run(*args, cwd=ROOT):
 
 class DogPhotos(unittest.TestCase):
     def test_dry_run_shows_the_names(self):
-        code, out = run("glass", "bottle-green", "2", "--dry-run")
+        code, out = run("glass", "zz-dry-run", "2", "--dry-run")
         self.assertEqual(code, 0, out)
-        self.assertIn("data/raw/glass/glass_bottle-green_001.jpg", out)
-        self.assertIn("data/raw/glass/glass_bottle-green_002.jpg", out)
+        self.assertIn("data/raw/glass/glass_zz-dry-run_001.jpg", out)
+        self.assertIn("data/raw/glass/glass_zz-dry-run_002.jpg", out)
 
     def test_unknown_label_is_refused(self):
         code, out = run("coffee", "cup", "--dry-run")

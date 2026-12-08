@@ -1,5 +1,5 @@
 {
- "_comment": "Catalogue of the possible labels (categories of waste). Which ones are ACTIVE is chosen in .env (LABELS, BIN_COLORS, BIN_YAWS, CONF_THRESHOLDS). A label is a category, not a colour: the colour of the bin is a setting. 'sources' = the folders of the public datasets that belong to the label (used by scripts/fetch_datasets.py).",
+ "_comment": "Catalogue of the possible classes (kinds of waste the classifier learns). A BIN has a colour and one or several classes: BINS in .env, for example BINS=blue=paper,cardboard;white=glass;yellow=plastic,metal (default_bins). The old way, LABELS, makes one bin per class. A class that is in no bin is 'not sure'. fold_into: when a class has no bin, it goes with the class named here if that one has a bin (no cardboard bin: cardboard goes with paper). 'sources' = the folders of the public datasets that belong to the class (used by scripts/fetch_datasets.py).",
  "unsure_label": "inconnu",
  "no_object_label": "aucun",
  "min_labels": 3,
@@ -7,6 +7,11 @@
  "max_labels_dog": 6,
  "bin_spacing_deg": 19,
  "default_labels": "bins3",
+ "default_bins": "blue=paper,cardboard;white=glass;yellow=plastic,metal",
+ "fold_into": {
+  "cardboard": "paper",
+  "paper": "cardboard"
+ },
  "presets": {
   "bins3": [
    "paper_cardboard",

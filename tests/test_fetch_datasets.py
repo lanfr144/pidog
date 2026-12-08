@@ -43,6 +43,7 @@ class FetchTests(unittest.TestCase):
         self.env = dict(os.environ)
         os.environ.pop("LABELS", None)
         os.environ.pop("BIN_COLORS", None)
+        os.environ.pop("BINS", None)
 
     def tearDown(self):
         fd.SOURCES.clear()
@@ -70,13 +71,13 @@ class FetchTests(unittest.TestCase):
         rows = (ext / "manifest.csv").read_text().splitlines()
         self.assertEqual(rows[0], "source,source_class,file,label,licence")
         self.assertEqual(len(rows) - 1, sum(TN.values()) + sum(RW.values()))
-        # default labels: paper_cardboard, glass, pmc
-        self.assertIn("trashnet,paper,trashnet/paper/tn-paper1.jpg,paper_cardboard,MIT", rows)
-        self.assertIn("realwaste,cardboard,realwaste/cardboard/rw-cardboard1.jpg,paper_cardboard,CC BY 4.0", rows)
-        self.assertIn("trashnet,metal,trashnet/metal/tn-metal1.jpg,pmc,MIT", rows)
+        # default classes (bins blue = paper + cardboard, yellow = plastic + metal, white = glass)
+        self.assertIn("trashnet,paper,trashnet/paper/tn-paper1.jpg,paper,MIT", rows)
+        self.assertIn("realwaste,cardboard,realwaste/cardboard/rw-cardboard1.jpg,cardboard,CC BY 4.0", rows)
+        self.assertIn("trashnet,metal,trashnet/metal/tn-metal1.jpg,metal,MIT", rows)
         self.assertIn("realwaste,vegetation,realwaste/vegetation/rw-vegetation1.jpg,,CC BY 4.0", rows)   # no bin
         self.assertEqual(len(list((ext / "labelled" / "glass").iterdir())), TN["glass"] + RW["Glass"])
-        self.assertEqual(len(list((ext / "labelled" / "paper_cardboard").iterdir())), 3 + 2 + 2 + 1)
+        self.assertEqual(len(list((ext / "labelled" / "paper").iterdir())) + len(list((ext / "labelled" / "cardboard").iterdir())), 3 + 2 + 2 + 1)
 
     def test_second_run_downloads_nothing_and_remap_changes_labels(self):
         self.assertEqual(self.run_main()[0], 0)
@@ -93,6 +94,24 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(len(list((ext / "labelled" / "paper").iterdir())), 3 + 1)
         self.assertIn("(no bin)", out)
         self.assertIn("trashnet,trash,trashnet/trash/tn-trash1.jpg,,MIT", (ext / "manifest.csv").read_text())  # trash is not in realwaste9
+
+    def test_no_cardboard_bin_cardboard_goes_with_paper(self):
+        os.environ["BINS"] = "blue=paper;yellow=plastic,metal;white=glass"
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        rows = (self.dir / "data" / "external" / "manifest.csv").read_text()
+        self.assertIn("trashnet/cardboard/tn-cardboard1.jpg,paper,", rows)
+        self.assertIn("realwaste/cardboard/rw-cardboard1.jpg,paper,", rows)
+
+    def test_copy_makes_real_files_not_links(self):
+        code, out = self.run_main([])
+        self.assertEqual(code, 0, out)
+        code, out = self.run_main(["--remap", "--copy"])
+        self.assertEqual(code, 0, out)
+        files = [p for p in (self.dir / "data" / "external" / "labelled").rglob("*.jpg")]
+        self.assertTrue(files)
+        self.assertFalse([p for p in files if p.is_symlink()])
+        self.assertTrue(all(p.stat().st_size > 0 for p in files))
 
     def test_most_specific_label_wins_and_unused_label_is_reported(self):
         os.environ["LABELS"] = "paper_cardboard,paper,glass"

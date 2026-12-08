@@ -160,7 +160,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     from pidog_recycling import config
     try:
-        labels = config.build_labels(os.environ, config.HARD_MAX_YAW, ROOT)
+        labels = config.build_bins(os.environ, config.HARD_MAX_YAW, ROOT)
     except config.ConfigError as exc:
         print(f"settings: {exc}")
         return 1

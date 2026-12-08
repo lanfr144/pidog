@@ -4,7 +4,8 @@ Rules (specs/spec.md section 6):
   - every setting comes from the environment (the .env file is sourced by the shell or by Docker);
   - an environment variable always wins over the defaults chosen from the flag;
   - the dog is only driven (GESTURE=dog) when the code runs ON the Pi AND the flag says "available";
-  - the labels (categories) come from labels.json (catalogue) and the .env variables LABELS, BIN_COLORS, BIN_YAWS, CONF_THRESHOLDS.
+  - the classes (kinds of waste) come from labels.json (catalogue); the bins (colour + one or several classes) from BINS in .env
+    (or, the old way, LABELS + BIN_COLORS = one bin per class); BIN_YAWS, CONF_THRESHOLDS.
 """
 from __future__ import annotations
 
@@ -103,49 +104,144 @@ class Label:
         return f"Bac {self.colour_fr}, {self.category}"
 
 
-def build_labels(env, yaw_limit: float, root: Path = ROOT, dog: bool = False) -> tuple:
-    """Active labels, in the order of the bins from left to right, from LABELS / BIN_COLORS / BIN_YAWS."""
+def _join(names: list, lang: str) -> str:
+    """'a', 'a and b', 'a, b and c' (French: et)."""
+    word = " et " if lang == "fr" else " and "
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + word + names[-1]
+
+
+@dataclass(frozen=True)
+class Bin:
+    """One physical bin: a colour, one or several classes of waste, and where the head turns to reach it."""
+    colour: str
+    colour_fr: str
+    colour_en: str
+    hex: str
+    yaw: float
+    classes: tuple          # ids of the classes that go in this bin
+    names_fr: tuple = ()
+    names_en: tuple = ()
+
+    @property
+    def id(self) -> str:
+        return self.colour
+
+    @property
+    def category(self) -> str:
+        return _join(list(self.names_fr), "fr")
+
+    @property
+    def category_en(self) -> str:
+        return _join(list(self.names_en), "en")
+
+    def speech(self, lang: str = "fr") -> str:
+        if lang == "en":
+            return f"{self.colour_en.capitalize()} bin, {self.category_en}"
+        return f"Bac {self.colour_fr}, {self.category}"
+
+
+def parse_bins(text: str, cat: dict) -> list:
+    """'blue=paper,cardboard;yellow=plastic,metal' -> [('blue', ['paper', 'cardboard']), ('yellow', ['plastic', 'metal'])]."""
+    known = {x["id"] for x in cat["labels"]}
+    out = []
+    for item in (text or "").split(";"):
+        item = item.strip()
+        if not item:
+            continue
+        colour, sep, classes = item.partition("=")
+        colour = colour.strip()
+        ids = [c.strip() for c in classes.split(",") if c.strip()]
+        if not sep or not colour or not ids:
+            raise ConfigError(f"BINS: {item!r} is not of the form colour=class,class")
+        if colour not in cat["colours"]:
+            raise ConfigError(f"BINS: colour {colour!r} unknown; known: {sorted(cat['colours'])}")
+        unknown = [c for c in ids if c not in known]
+        if unknown:
+            raise ConfigError(f"BINS: unknown class(es) {unknown}; known: {sorted(known)}")
+        out.append((colour, ids))
+    return out
+
+
+def build_bins_and_labels(env, yaw_limit: float, root: Path = ROOT, dog: bool = False) -> tuple:
+    """(bins, labels): the bins from left to right and the active classes.
+
+    BINS=blue=paper,cardboard;yellow=plastic,metal;white=glass  (a bin has a colour and one or several classes), or the old way
+    LABELS (+ BIN_COLORS): one bin per class. Neither set: labels.json "default_bins". BIN_YAWS: colour=degrees (BINS) or class=degrees (LABELS).
+    """
     cat = load_labels(root)
     by_id = {x["id"]: x for x in cat["labels"]}
-    raw = (env.get("LABELS") or cat["default_labels"]).strip()
-    ids = cat["presets"][raw] if raw in cat["presets"] else [x.strip() for x in raw.split(",") if x.strip()]
-    unknown = [i for i in ids if i not in by_id]
-    if unknown:
-        raise ConfigError(f"LABELS: unknown label(s) {unknown}; known: {sorted(by_id)} or a preset {sorted(cat['presets'])}")
-    if len(set(ids)) != len(ids):
-        raise ConfigError("LABELS: a label is listed twice")
-    low, high = cat["min_labels"], cat["max_labels"]
-    if not low <= len(ids) <= high:
-        raise ConfigError(f"LABELS: {len(ids)} label(s), expected {low} to {high}")
-    if dog and len(ids) > cat["max_labels_dog"]:
-        raise ConfigError(f"LABELS: {len(ids)} labels refused on the dog (at most {cat['max_labels_dog']}: the Student Guide asks for 3 to 6 categories)")
-    colours = _pairs(env.get("BIN_COLORS", ""), "BIN_COLORS")
-    yaws = _pairs(env.get("BIN_YAWS", ""), "BIN_YAWS")
-    for name, given in (("BIN_COLORS", colours), ("BIN_YAWS", yaws)):
-        extra = [k for k in given if k not in ids]
+    bins_text = (env.get("BINS") or "").strip()
+    labels_text = (env.get("LABELS") or "").strip()
+    if bins_text and (labels_text or (env.get("BIN_COLORS") or "").strip()):
+        raise ConfigError("BINS replaces LABELS and BIN_COLORS: leave those two empty (the colour is written in BINS)")
+    if labels_text:
+        ids = cat["presets"][labels_text] if labels_text in cat["presets"] else [x.strip() for x in labels_text.split(",") if x.strip()]
+        unknown = [i for i in ids if i not in by_id]
+        if unknown:
+            raise ConfigError(f"LABELS: unknown label(s) {unknown}; known: {sorted(by_id)} or a preset {sorted(cat['presets'])}")
+        if len(set(ids)) != len(ids):
+            raise ConfigError("LABELS: a label is listed twice")
+        colours = _pairs(env.get("BIN_COLORS", ""), "BIN_COLORS")
+        extra = [k for k in colours if k not in ids]
         if extra:
-            raise ConfigError(f"{name}: {extra} is not an active label")
-    auto = auto_yaws(len(ids), yaw_limit, float(cat.get("bin_spacing_deg", 19)))
-    out = []
-    for i, label_id in enumerate(ids):
-        entry = by_id[label_id]
-        colour = colours.get(label_id, entry["colour"])
-        if colour not in cat["colours"]:
-            raise ConfigError(f"BIN_COLORS: colour {colour!r} unknown; known: {sorted(cat['colours'])}")
+            raise ConfigError(f"BIN_COLORS: {extra} is not an active label")
+        groups = []
+        for label_id in ids:
+            colour = colours.get(label_id, by_id[label_id]["colour"])
+            if colour not in cat["colours"]:
+                raise ConfigError(f"BIN_COLORS: colour {colour!r} unknown; known: {sorted(cat['colours'])}")
+            groups.append((colour, [label_id]))
+        yaw_keys = {c: lab for c, [lab] in groups}      # BIN_YAWS names a class in this mode
+        name = "LABELS"
+    else:
+        groups = parse_bins(bins_text or cat["default_bins"], cat)
+        yaw_keys = None
+        name = "BINS"
+    flat = [c for _, ids in groups for c in ids]
+    if len(set(flat)) != len(flat):
+        raise ConfigError(f"{name}: a class is in two bins")
+    colours_used = [c for c, _ in groups]
+    if len(set(colours_used)) != len(colours_used):
+        dup = sorted({c for c in colours_used if colours_used.count(c) > 1})
+        raise ConfigError(f"two bins have the same colour {dup}: choose another one")
+    low, high = cat["min_labels"], cat["max_labels"]
+    if not low <= len(groups) <= high:
+        raise ConfigError(f"{name}: {len(groups)} bin(s), expected {low} to {high}")
+    if dog and len(groups) > cat["max_labels_dog"]:
+        raise ConfigError(f"{name}: {len(groups)} bins refused on the dog (at most {cat['max_labels_dog']}: the Student Guide asks for 3 to 6 categories)")
+    yaws = _pairs(env.get("BIN_YAWS", ""), "BIN_YAWS")
+    allowed = set(yaw_keys.values()) if yaw_keys else set(colours_used)
+    extra = [k for k in yaws if k not in allowed]
+    if extra:
+        raise ConfigError(f"BIN_YAWS: {extra} is not an active " + ("label" if yaw_keys else "bin colour"))
+    auto = auto_yaws(len(groups), yaw_limit, float(cat.get("bin_spacing_deg", 19)))
+    bins, labels = [], []
+    for i, (colour, ids) in enumerate(groups):
+        key = ids[0] if yaw_keys else colour
         try:
-            yaw = float(yaws[label_id]) if label_id in yaws else auto[i]
+            yaw = float(yaws[key]) if key in yaws else auto[i]
         except ValueError as exc:
-            raise ConfigError(f"BIN_YAWS: {yaws[label_id]!r} is not a number") from exc
+            raise ConfigError(f"BIN_YAWS: {yaws[key]!r} is not a number") from exc
         if abs(yaw) > yaw_limit:
-            raise ConfigError(f"yaw {yaw:g} of bin {label_id} is outside PIDOG_HEAD_YAW_LIMIT={yaw_limit:g}")
+            raise ConfigError(f"yaw {yaw:g} of bin {colour} is outside PIDOG_HEAD_YAW_LIMIT={yaw_limit:g}")
         c = cat["colours"][colour]
-        out.append(Label(label_id, entry["category"]["fr"], entry["category"]["en"], colour, c["fr"], c["en"], c["hex"], yaw,
-                         entry.get("sources", {})))
-    used = [x.colour for x in out]
-    if len(set(used)) != len(used):
-        dup = sorted({c for c in used if used.count(c) > 1})
-        raise ConfigError(f"two bins have the same colour {dup}: choose another one in BIN_COLORS")
-    return tuple(out)
+        entries = [by_id[x] for x in ids]
+        bins.append(Bin(colour, c["fr"], c["en"], c["hex"], yaw, tuple(ids), tuple(e["category"]["fr"] for e in entries),
+                        tuple(e["category"]["en"] for e in entries)))
+        for e in entries:
+            labels.append(Label(e["id"], e["category"]["fr"], e["category"]["en"], colour, c["fr"], c["en"], c["hex"], yaw,
+                                e.get("sources", {})))
+    return tuple(bins), tuple(labels)
+
+
+def build_labels(env, yaw_limit: float, root: Path = ROOT, dog: bool = False) -> tuple:
+    """The active classes (what the classifier learns), bin by bin from left to right. Each carries the colour and yaw of its bin."""
+    return build_bins_and_labels(env, yaw_limit, root, dog)[1]
+
+
+def build_bins(env, yaw_limit: float, root: Path = ROOT, dog: bool = False) -> tuple:
+    """The bins from left to right."""
+    return build_bins_and_labels(env, yaw_limit, root, dog)[0]
 
 
 def _threshold(text: str, name: str) -> float:
@@ -178,7 +274,9 @@ class Settings:
     model_tts: str = "school-tts"
     tts_voice: str = "male-french"
     voice_format: str = "wav"
-    labels: tuple = ()          # active Label objects, left to right
+    labels: tuple = ()          # active classes (Label objects), bin by bin from left to right
+    bins: tuple = ()            # Bin objects, left to right
+    fold_into: dict = field(default_factory=dict)  # class without bin -> class whose bin it uses
     llm_provider: str = "auto"
     llm_status: str = "unavailable"   # flag file LLM_STATUS: is the school LLM reachable?
     external_base_url: str = ""
@@ -193,6 +291,19 @@ class Settings:
         """Which LLM to call now: 'school', 'external' or 'none'."""
         return llm_route(self.llm_provider, self.llm_status, bool(self.school_base_url and school_api_key(env)),
                          bool(self.external_base_url and external_api_key(env)))
+
+    def bin_for(self, class_id: str):
+        """The Bin of a class, or None = 'not sure'. A class that has no bin of its own goes with its fold_into class
+        (no cardboard bin: cardboard goes with paper); any other class is not handled."""
+        for b in self.bins:
+            if class_id in b.classes:
+                return b
+        target = self.fold_into.get(class_id)
+        if target:
+            for b in self.bins:
+                if target in b.classes:
+                    return b
+        return None
 
     def threshold_for(self, label_id: str) -> float:
         return self.thresholds.get(label_id, self.conf_threshold)
@@ -277,7 +388,7 @@ def load_settings(env=None, root: Path = ROOT, pi: bool | None = None, has_webca
     max_speed = int(max_speed_value)
     yaw_limit = _limit(env, "PIDOG_HEAD_YAW_LIMIT", HARD_MAX_YAW)
     pitch_limit = _limit(env, "PIDOG_HEAD_PITCH_LIMIT", HARD_MAX_PITCH)
-    labels = build_labels(env, yaw_limit, root, dog=(gesture == "dog" or camera == "dog"))
+    bins, labels = build_bins_and_labels(env, yaw_limit, root, dog=(gesture == "dog" or camera == "dog"))
     if policy == "residual" and not {"residual", "misc_trash"} & {x.id for x in labels}:
         raise ConfigError("UNSURE_POLICY=residual needs an active label residual (or misc_trash) in LABELS")
     thresholds = {}
@@ -301,7 +412,7 @@ def load_settings(env=None, root: Path = ROOT, pi: bool | None = None, has_webca
         model_general=env.get("AI_MODEL_GENERAL") or Settings.model_general,
         model_tts=env.get("AI_MODEL_TTS") or Settings.model_tts,
         tts_voice=env.get("AI_TTS_VOICE") or Settings.tts_voice,
-        voice_format=voice_format, labels=labels, llm_provider=provider, llm_status=read_llm_status(root),
+        voice_format=voice_format, labels=labels, bins=bins, fold_into=dict(load_labels(root).get("fold_into", {})), llm_provider=provider, llm_status=read_llm_status(root),
         external_base_url=(env.get("EXTERNAL_LLM_BASE_URL") or "").rstrip("/"),
         external_model_fast=env.get("EXTERNAL_LLM_MODEL_FAST") or "",
         external_model_general=env.get("EXTERNAL_LLM_MODEL_GENERAL") or "",

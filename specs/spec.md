@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: DRAFT v2.5 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
+Status: DRAFT v2.6 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -15,7 +15,7 @@ human give the right answer. Objects only, never people.
 | Word | Meaning |
 |---|---|
 | bin | one of the real or printed bins in front of the dog (3 by default); each has a category and a colour |
-| label | the id of a category (`paper_cardboard`, `glass`, `pmc` by default; the full catalogue is `labels.json`); `inconnu` = not sure (a decision, logged). The colour of a bin is a setting, not part of the label |
+| label (class) | the id of a kind of waste (`paper`, `cardboard`, `glass`, `plastic`, `metal` by default; the full catalogue is `labels.json`); `inconnu` = not sure (a decision, logged). A bin (colour) holds one or several classes; the colour is a setting (`BINS`), not part of the class |
 | `aucun` | state of the locator when the background is empty: it is NOT a label and NOT a decision, nothing is logged for it |
 | probability | the classifier's score for a label, 0..1, shown as a percentage |
 | limit (threshold) | the minimum probability for a bin; one per bin, in `.env` |
@@ -37,27 +37,29 @@ the Pi and the flag is `available` (implemented in `src/pidog_recycling/config.p
 
 ## 4. Categories and bins
 
-The labels (categories), the colour of each bin and the head angles are settings (`LABELS`, `BIN_COLORS`, `BIN_YAWS` in `.env`; catalogue in `labels.json`). Default: 3 bins, left to right as seen from the dog.
+The bins and the classes are settings, not code: `BINS` in `.env` (`BINS=blue=paper,cardboard;white=glass;yellow=plastic,metal`), `BIN_YAWS`, `CONF_THRESHOLDS`; the catalogue of the classes is `labels.json`. A **bin** has a colour and one or several **classes** (kinds of waste). The classifier learns the **classes** (finer than the bins); the dog says and points at the **bin** of the recognised class. Default: 3 bins, left to right as seen from the dog.
 
-| Label | Category | Default colour | Yaw (computed, 12 cm bins at 35 cm) |
+| Bin (colour) | Classes in this bin | Spoken name | Yaw (computed, 12 cm bins at 35 cm) |
 |---|---|---|---|
-| `paper_cardboard` | Paper and cardboard | blue | -19 deg |
-| `glass` | Glass | white | 0 deg |
-| `pmc` | PMC (plastic, metal, drink cartons) | yellow | +19 deg |
+| blue | `paper`, `cardboard` | "Bac bleu, Papier et Carton" | -19 deg |
+| white | `glass` | "Bac blanc, Verre" | 0 deg |
+| yellow | `plastic`, `metal` | "Bac jaune, Plastique et Métal" | +19 deg |
 
-- Number of labels: 3 to 11 in simulation; at most 6 on the dog (Student Guide: 3 to 6 categories), otherwise the application refuses to start. Presets: `bins3` (default), `bins4` (+ `residual`), `realwaste9` (the 9 RealWaste classes), `full10` (+ TrashNet `trash`). `LABELS` also accepts a list, e.g. `LABELS=paper,cardboard,glass,pmc`.
-- Colours: `BIN_COLORS=glass=white,...`; two bins cannot have the same colour. The spoken name uses the colour ("Bac bleu, Papier-carton"). The teacher prints 3 bins, blue, yellow and white (confirmed by the owner on 2026-12-08): blue = paper and cardboard, yellow = PMC, white = glass, which is the default.
+- Number of bins: 3 to 11 in simulation; at most 6 on the dog (Student Guide: 3 to 6 categories), otherwise the application refuses to start. The old way (`LABELS`, `BIN_COLORS`: one bin per class, presets `bins3`, `bins4`, `realwaste9`, `full10`) still works when `BINS` is empty and `LABELS` is set; the two ways cannot be mixed.
+- Colours: written in `BINS`; two bins cannot have the same colour; a class is in one bin only. The teacher prints 3 bins, blue, yellow and white (2026-12-08); which kinds of waste go in which colour is decided in `BINS` (teacher's answer: change the line, nothing else).
+- **Cardboard rule:** if there is no cardboard class in `BINS`, cardboard goes with paper (`fold_into` in `labels.json`, both for the training photos and at decision time); the same for paper without a paper class.
+- **Unknown objects:** a recognised class that is in no bin (food, textile, vegetation, other waste...) gives "not sure" (section 5.2), never a guess. In training, the public photos of those classes (1,797 photos) are the class `inconnu`, so the model can recognise "not one of mine".
 - The bins stand in front of the dog, inside the head rotation range (yaw -35..35): the dog turns its head only. Yaw is computed from the number of bins: centred on the dog, about 19 degrees between two bins (12 cm bins at 35 cm), closer with many bins so that the outer bins stay inside the limit; `BIN_YAWS` replaces the computed values and MUST be used after the calibration on the real set-up (task #110).
 - Bins are 3D-printed by the teacher (number and colours to confirm) or replaced by the A3 printout (all bins at real size, `docs/bins/`). The blue bin is 14.5 cm high with the lid closed; photos are in `docs/bins/`. Bin photos are never training data.
 - "Residual" (if active) is a real category of objects. It is not "not sure" and not "no object".
-- No physical bin means no active label: a category without a bin is not trained. Photos of the public datasets that belong to no active label are kept only to test the "not sure" answer.
+- A class in no bin is not a bin class: its photos train only the class `inconnu` ("not sure") and test it.
 
 ## 5. Behaviour (scenarios)
 
 ### 5.1 Sure decision
 Given the dog is at the start position and an object is on the plain background,
-When the object is centred and the classifier gives label L with probability p and p >= limit(L),
-Then the dog turns its head to the yaw of L, says the bin name (e.g. "Bac jaune, PMC"), wags its tail, and returns the head to the start position; the page shows L and p as a percentage. In simulation the console prints one line such as `[SIM] head yaw=-19, wag_tail, say "Bac bleu, Papier-carton"` and the page draws the head.
+When the object is centred and the classifier gives class C with probability p and p >= limit(C), and C is in a bin B,
+Then the dog turns its head to the yaw of B, says the bin name (e.g. "Bac jaune, PMC"), wags its tail, and returns the head to the start position; the page shows L and p as a percentage. In simulation the console prints one line such as `[SIM] head yaw=-19, wag_tail, say "Bac bleu, Papier-carton"` and the page draws the head.
 
 ### 5.2 Not sure
 Given an object is centred and the best label L has p < limit(L),
@@ -109,10 +111,10 @@ Given the file `LLM_STATUS` is `available` (written by `scripts/check_llm.py` or
 When the application needs an LLM (experiment of section 12, voice files),
 Then it uses the school server; if the flag is missing or `unavailable` (the school server sits behind the school firewall) it uses the external server of `EXTERNAL_LLM_*` (the Claude API, or an OpenAI-compatible one, chosen from the address) when a key is set, and nothing otherwise. `LLM_PROVIDER=school` or `external` forces one of them and never falls back silently.
 
-### 5.10 Limits per bin
+### 5.10 Limits per class
 Given `CONF_THRESHOLDS=glass=0.95` and `CONF_THRESHOLD=0.80`,
-When the classifier says `glass` with 0.90 and `pmc` with 0.85 in two runs,
-Then the first is `inconnu` (0.90 < 0.95) and the second is a sure `pmc` (0.85 >= 0.80).
+When the classifier says `glass` with 0.90 and `plastic` with 0.85 in two runs,
+Then the first is `inconnu` (0.90 < 0.95) and the second is a sure `plastic`, so the yellow bin (0.85 >= 0.80).
 
 ### 5.11 Robot arm by a web call
 Given `GESTURE=arm` and `ARM_URL` set,
@@ -129,10 +131,10 @@ Every setting is an environment variable (names in `.env.example`). Order of pri
 | `GESTURE` | `sim`, `dog`, `arm` | `dog` on the Pi when available, else `sim` |
 | `PORT` | number | 8101 |
 | `CONF_THRESHOLD` | 0..1 | 0.80 (starting value, tuned on validation photos) |
-| `LABELS` | preset (`bins3`, `bins4`, `realwaste9`, `full10`) or list of label ids, 3 to 11 (at most 6 on the dog) | `bins3` |
-| `BIN_COLORS` | `label=colour` pairs; colours of `labels.json`; no duplicate | empty = default colour of each label |
-| `BIN_YAWS` | `label=degrees` pairs, within `PIDOG_HEAD_YAW_LIMIT` | empty = computed from the number of bins |
-| `CONF_THRESHOLDS` | `label=limit` pairs, 0..1 | empty = `CONF_THRESHOLD` for every bin |
+| `BINS` | `colour=class,class;colour=class...`, 3 to 11 bins (at most 6 on the dog), each class in one bin, no duplicate colour | `blue=paper,cardboard;white=glass;yellow=plastic,metal` |
+| `LABELS`, `BIN_COLORS` | the old way, one bin per class (preset or list of class ids, `class=colour` pairs); empty when `BINS` is used | empty |
+| `BIN_YAWS` | `colour=degrees` pairs (`class=degrees` with `LABELS`), within `PIDOG_HEAD_YAW_LIMIT` | empty = computed from the number of bins |
+| `CONF_THRESHOLDS` | `class=limit` pairs, 0..1 | empty = `CONF_THRESHOLD` for every class |
 | `DATA_DIR` | root folder of the data tree (datasets, voice test files), outside the Git folder | `~/pidog_data` |
 | `UNSURE_POLICY` | `ask`, `residual` | `ask` |
 | `ARM_URL` | URL | empty |
@@ -204,7 +206,7 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 | Gestures | head turn (also for centring, section 5.4), tilt, tail wag only; no walking |
 | Voice | files made once on the laptop with the school model `school-tts` (voice such as `male-french`), one per active label; the school TTS answered WAV and refused MP3 in the teacher's test, so the format is `VOICE_AUDIO_FORMAT=wav` or `mp3`, decided by the Monday test (`scripts/check_tts.py` on the PC; `aplay` and `mpg123` on the Pi, `command -v`); played with `aplay -q` (WAV) or `mpg123 -q` (MP3), no key and no `sudo` on the Pi; the library `speak()` needs `sudo` and is not used |
 | Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly; the library `close()` and `stop_and_lie()` lie down at speed 85, above our limit of 60, so the code lies the dog down itself at speed 60 or less before calling `close()` |
-| Number of bins | at most 6 labels on the dog |
+| Number of bins | at most 6 bins on the dog |
 | Camera | OV5647 (5 Mpixel, fixed focus), read with `picamera2`; the photo is asked at **640 x 480** (native mode, 4:3, whole field of view) and resized or centre-cropped to the model input; the default 2592 x 1944 photo (640 KB) is too big and too slow; about 35 cm from the object, objects only, never people |
 | Software on the dog (measured 2026-12-07) | Raspberry Pi 5, 15 GB RAM, Debian 13, Python 3.13.5, `pidog` 1.3.13, `robot_hat`, `vilib`, `picamera2`, `onnxruntime` 1.24.4, OpenCV 4.10, numpy, Flask and Pillow already installed; no Docker; internet reachable; no other program holds camera, motors or sound; port 8101 is free |
 | Sound | `aplay` and `mpg123` present; capture card `googlevoicehat` (microphone present); finger snaps are detected from the microphone (`arecord`, 16 kHz, blocks of 100 ms): measured noise floor 27, snaps 5000 to 16000, so a threshold of about 10 times the floor finds two bursts; the `SoundDirection` sensor (`isdetected()`, `read()` = angle 0-359) also hears the snaps (two detections 0.8 s apart, angles 295 and 310) but gave one detection with no snap, so it is a second source, optional; the barks of the dog itself MUST NOT count (no listening while the dog speaks) |
@@ -214,7 +216,7 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 ## 12. Classifier and evaluation
 
 - Model trained on the PC (PyTorch), exported to ONNX, run with ONNX Runtime on the CPU (the dog has no GPU).
-- Data: own photos taken with the dog camera (about 50 per label), split by object into train (`data/train/`) and the test set the model never saw (`test_photos/`, about a fifth of the photos; `CAMERA=folder` walks it, sub-folders included) with `scripts/split_dataset.py`. Public datasets are extra training data only, never test data: RealWaste (4752 photos, 9 classes, CC BY 4.0, https://doi.org/10.24432/C5SS4G) and TrashNet (2527 photos, 6 classes, MIT, https://github.com/garythung/trashnet), downloaded by `scripts/fetch_datasets.py` into `$DATA_DIR/external/<source>/<class>/` with `manifest.csv` (source class, file, label of the active set, licence) and a licence file per source; photos from the sorting company are also extra training data. File prefixes tell the origin: `tn-` TrashNet, `rw-` RealWaste, `crab-` sorting company, `own-` dog camera. Photos that belong to no active label stay out of training and serve to test the "not sure" answer. The licences are in `docs/datasets.md` and cited in the report; the datasets are not committed to Git (size, rights): the script is the only way to get them.
+- Data: own photos taken with the dog camera (about 50 per label), split by object into train (`data/train/`) and the test set the model never saw (`test_photos/`, about a fifth of the photos; `CAMERA=folder` walks it, sub-folders included) with `scripts/split_dataset.py`. Public datasets are extra training data only, never test data: RealWaste (4752 photos, 9 classes, CC BY 4.0, https://doi.org/10.24432/C5SS4G) and TrashNet (2527 photos, 6 classes, MIT, https://github.com/garythung/trashnet), downloaded by `scripts/fetch_datasets.py` into `$DATA_DIR/external/<source>/<class>/` with `manifest.csv` (source class, file, label of the active set, licence) and a licence file per source; photos from the sorting company are also extra training data. File prefixes tell the origin: `tn-` TrashNet, `rw-` RealWaste, `crab-` sorting company, `own-` dog camera. Photos that belong to no bin class train the class `inconnu` and test the "not sure" answer. The licences are in `docs/datasets.md` and cited in the report; the datasets are not committed to Git (size, rights): the script is the only way to get them.
 - Metrics per label (one against the others) on the test set, plus overall: precision, recall, specificity, F1, accuracy, the confusion matrix, and the share of "not sure" answers (coverage).
 
 | Metric | Role | Avoids |
@@ -236,7 +238,7 @@ A story is accepted when its criteria below are met on the PC and, for the dog c
 | Id | Criterion (measurable) | Scenario | PC check | Dog check |
 |---|---|---|---|---|
 | AC-01 | With `p >= limit(L)` the decision is L; with `p < limit(L)` it is `inconnu`; the page shows the label and p as a percentage | 5.1, 5.2 | unit tests on the decision function | same code, dog tilts head |
-| AC-02 | Each bin can have its own limit (`CONF_THRESHOLDS`); an empty limit falls back to `CONF_THRESHOLD`; a value outside 0..1 stops the start with `ConfigError` | 5.10 | unit tests (`test_config`) | `check_prereqs.py` on the Pi |
+| AC-02 | Each class can have its own limit (`CONF_THRESHOLDS`); an empty limit falls back to `CONF_THRESHOLD`; a value outside 0..1 stops the start with `ConfigError` | 5.10 | unit tests (`test_config`) | `check_prereqs.py` on the Pi |
 | AC-03 | A sure decision turns the head to the yaw of the bin (default 3 bins: -19, 0, +19; computed from the number of bins), says the bin name, wags the tail and returns to the start position within 10 s | 5.1 | console line `[SIM]` and head drawn on the page | owner "go", head, voice, tail |
 | AC-04 | Not sure: head tilt (`tilting_head_left`) and "not sure" said; nothing pointed at; log decision `inconnu` | 5.2 | unit test and `[SIM]` line | owner "go" |
 | AC-05 | No object (`aucun`): no gesture, no sound, and no log entry and no photo saved | 5.3 | test with an empty-background photo: `log.jsonl` unchanged | same |
@@ -252,7 +254,7 @@ A story is accepted when its criteria below are met on the PC and, for the dog c
 | AC-15 | No password, key or token in Git (school key, external LLM key, Taiga token); `.env` and `.env.example` have the same names | 6 | `check_secrets.py` and `check_env_sync.py` | not applicable |
 | AC-16 | The demo of Thursday 2027-01-07 runs from a clean checkout in 5 minutes following `plan.md` section 5, on the PC at least, on the dog if available | all | rehearsal on Jan 6 | rehearsal with the dog |
 | AC-17 | Centring by head movement: an object off-centre is brought to the middle (tolerance from `.env`) in at most 5 head moves, every move inside yaw -35..35 and pitch -20..20; if it fails, the dog says so and the log entry is `inconnu`; in simulation the mock dog receives the same moves and the page draws them (no image shifting) | 5.4, 11 | unit test with a fake locator; `[SIM]` lines | owner "go", head moves, photo taken after centring |
-| AC-18 | Labels are configurable: `LABELS` with 3 to 11 labels (at most 6 with `GESTURE=dog`), `BIN_COLORS` without duplicate colour, yaws computed from the number of bins and inside the limit, `CONF_THRESHOLDS` only for active labels; a wrong value gives `ConfigError` | 4, 6 | unit tests `test_config` | read the active labels in the start log line |
+| AC-18 | Bins and classes are configurable: `BINS` (colour + one or several classes, 3 to 11 bins, at most 6 with `GESTURE=dog`, no duplicate colour, a class in one bin only), yaws computed from the number of bins and inside the limit, `CONF_THRESHOLDS` only for active classes, a class without bin folds (cardboard with paper) or is "not sure"; a wrong value gives `ConfigError` | 4, 6 | unit tests `test_config` | read the active labels in the start log line |
 | AC-19 | Flags: `PIDOG_STATUS` and `LLM_STATUS` are separate; the LLM route is school when `LLM_STATUS=available`, else external when a key is set, else none; `LLM_PROVIDER=school` or `external` never falls back; keys are never printed | 5.9 | unit tests `test_config`, `test_check_llm` | not applicable |
 | AC-20 | `scripts/fetch_datasets.py` fills `$DATA_DIR/external/` with the 4752 RealWaste and 2527 TrashNet photos (prefixes `rw-`, `tn-`), writes `manifest.csv` and the licence files, can be run again without downloading twice, and `--remap` follows a change of `LABELS` | 12 | unit tests with small fake zips; counts printed | not applicable |
 
@@ -264,7 +266,7 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 
 ## 15. Open points
 
-1. The teacher's 3 printed bins are blue, yellow and white (2026-12-08). Assumed: `paper_cardboard` blue, `pmc` yellow, `glass` white (the default); the teacher is asked to confirm which category goes with which colour. Colours stay a setting.
+1. The teacher's 3 printed bins are blue, yellow and white (2026-12-08). Which kinds of waste go in which colour is a setting (`BINS`), so no answer is needed to continue; the default is blue = paper and cardboard, white = glass, yellow = plastic and metal (PMC). A bin may hold several classes.
 2. List of demo objects and example photos: waiting for the sorting company (meeting 2026-12-17 15:00-16:30, online). TrashNet and RealWaste already give training photos; the company photos are a bonus and a check on local objects.
 3. Delivery date of the 3D-printed bins.
 4. Finger snaps: **yes, with the microphone** (2026-12-08: noise floor 27, two bursts of 11000 to 16000 in 5 s; the first test of 2026-12-07 was only badly timed). The `SoundDirection` sensor also works (2026-12-08: two detections 0.8 s apart with angles 295 and 310, plus one stray detection at the start): optional, the microphone is the main source. Still to do: the detector in the code (two bursts 0.3 to 2 s apart, ignored while the dog speaks) and a test against the barks. Fallback: `Esc` and web button.
@@ -287,3 +289,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-08 | v2.3 the teacher's 3 bins are blue, yellow, white: default colours blue, white (glass), yellow instead of green (sections 4, 15) |
 | 2026-12-08 | v2.4 the external LLM can be the Claude API (own request format, chosen from the address) or an OpenAI-compatible server (section 6) |
 | 2026-12-08 | v2.5 `PORT`, `PIDOG_MAX_SPEED`, `CAMERA=dog` and the LLM route are validated more strictly (school route needs its key; dog camera needs the dog available); lie-down speed before `close()`; open points 8 and 11 (port 8101, external LLM acceptance) |
+| 2026-12-08 | v2.6 a bin has a colour and one or several classes (`BINS`); the classifier learns the classes; no cardboard bin: cardboard goes with paper; a class in no bin is "not sure"; `inconnu` is trained with the other public photos (sections 4, 5, 6, 12, AC-18) |

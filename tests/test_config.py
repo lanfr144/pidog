@@ -68,7 +68,7 @@ class StatusTests(unittest.TestCase):
     def test_safety_limits_can_only_be_lowered(self):
         for env in ({"PIDOG_MAX_SPEED": "61"}, {"PIDOG_HEAD_YAW_LIMIT": "36"}, {"PIDOG_HEAD_PITCH_LIMIT": "21"},
                     {"PIDOG_MAX_SPEED": "0"}, {"PIDOG_MAX_SPEED": "40.5"}, {"PIDOG_HEAD_YAW_LIMIT": "abc"},
-                    {"PIDOG_HEAD_YAW_LIMIT": "20", "BIN_YAWS": "pmc=27"}):  # an explicit angle beyond the limit
+                    {"PIDOG_HEAD_YAW_LIMIT": "20", "BIN_YAWS": "yellow=27"}):  # an explicit angle beyond the limit
             with self.assertRaises(config.ConfigError, msg=str(env)):
                 config.load_settings(env, self.root, pi=False, has_webcam=True)
         s = config.load_settings({"PIDOG_MAX_SPEED": "40", "PIDOG_HEAD_PITCH_LIMIT": "10"}, self.root, pi=False, has_webcam=True)
@@ -104,19 +104,55 @@ class StatusTests(unittest.TestCase):
 
     def test_default_is_three_bins_with_colours(self):
         s = config.load_settings({}, self.root, pi=False, has_webcam=True)
-        self.assertEqual(s.label_ids(), ["paper_cardboard", "glass", "pmc"])
-        self.assertEqual([x.colour for x in s.labels], ["blue", "white", "yellow"])
-        self.assertEqual([x.yaw for x in s.labels], [-19.0, 0.0, 19.0])
-        self.assertEqual(s.labels[0].speech("fr"), "Bac bleu, Papier-carton")
-        self.assertEqual(s.labels[2].speech("en"), "Yellow bin, PMC (plastic, metal, drink cartons)")
+        self.assertEqual([b.colour for b in s.bins], ["blue", "white", "yellow"])
+        self.assertEqual([b.classes for b in s.bins], [("paper", "cardboard"), ("glass",), ("plastic", "metal")])
+        self.assertEqual(s.label_ids(), ["paper", "cardboard", "glass", "plastic", "metal"])   # what the classifier learns
+        self.assertEqual([b.yaw for b in s.bins], [-19.0, 0.0, 19.0])
+        self.assertEqual([x.yaw for x in s.labels], [-19.0, -19.0, 0.0, 19.0, 19.0])           # a class turns the head to its bin
+        self.assertEqual(s.bins[0].speech("fr"), "Bac bleu, Papier et Carton")
+        self.assertEqual(s.bins[2].speech("en"), "Yellow bin, plastic and metal")
+        self.assertEqual(s.bins[1].speech("fr"), "Bac blanc, Verre")
+
+    def test_bins_setting_groups_classes(self):
+        env = {"BINS": "red=paper,cardboard,glass;blue=pmc;white=metal", "BIN_YAWS": "blue=5"}
+        s = config.load_settings(env, self.root, pi=False, has_webcam=True)
+        self.assertEqual([b.colour for b in s.bins], ["red", "blue", "white"])
+        self.assertEqual(s.bins[1].yaw, 5.0)
+        self.assertEqual(s.bin_for("glass").colour, "red")
+        self.assertEqual(s.bins[0].speech("en"), "Red bin, paper, cardboard and glass")
+        for bad in ("blue=paper;blue=glass;white=metal",            # same colour twice
+                    "blue=paper;yellow=paper;white=glass",          # a class in two bins
+                    "blue=paper;yellow=nothing;white=glass",        # unknown class
+                    "turquoise=paper;yellow=glass;white=metal",     # unknown colour
+                    "blue=paper;yellow=glass",                      # only two bins
+                    "blue=paper;yellow",                            # no '='
+                    ):
+            with self.assertRaises(config.ConfigError, msg=bad):
+                config.load_settings({"BINS": bad}, self.root, pi=False, has_webcam=True)
+        for both in ({"BINS": "blue=paper;yellow=glass;white=metal", "LABELS": "bins3"},
+                     {"BINS": "blue=paper;yellow=glass;white=metal", "BIN_COLORS": "glass=red"},
+                     {"BIN_YAWS": "paper=3"}):      # yaws are named by colour with BINS (the default)
+            with self.assertRaises(config.ConfigError, msg=str(both)):
+                config.load_settings(both, self.root, pi=False, has_webcam=True)
+
+    def test_class_without_bin_folds_or_is_not_sure(self):
+        s = config.load_settings({"BINS": "blue=paper;yellow=plastic,metal;white=glass"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.bin_for("cardboard").colour, "blue")      # no cardboard bin: cardboard goes with paper
+        self.assertEqual(s.bin_for("paper").colour, "blue")
+        self.assertIsNone(s.bin_for("food"))                         # not a treated waste: "I am not sure"
+        self.assertIsNone(s.bin_for("textile"))
+        d = config.load_settings({}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(d.bin_for("cardboard").colour, "blue")      # default: cardboard has its own class, same bin as paper
+        self.assertIsNone(d.bin_for("vegetation"))
 
     def test_bin_colours_are_configurable(self):
-        s = config.load_settings({"BIN_COLORS": "paper_cardboard=red, glass=white"}, self.root, pi=False, has_webcam=True)
+        s = config.load_settings({"LABELS": "bins3", "BIN_COLORS": "paper_cardboard=red, glass=white"}, self.root, pi=False, has_webcam=True)
         self.assertEqual([x.colour for x in s.labels], ["red", "white", "yellow"])
         self.assertEqual(s.labels[0].speech("fr"), "Bac rouge, Papier-carton")
-        for bad in ({"BIN_COLORS": "glass=blue"},            # same colour as paper_cardboard
-                    {"BIN_COLORS": "glass=turquoise"},        # unknown colour
-                    {"BIN_COLORS": "metal=red"}):             # not an active label
+        self.assertEqual([b.speech("fr") for b in s.bins][0], "Bac rouge, Papier-carton")    # old way: one bin per class
+        for bad in ({"LABELS": "bins3", "BIN_COLORS": "glass=blue"},            # same colour as paper_cardboard
+                    {"LABELS": "bins3", "BIN_COLORS": "glass=turquoise"},        # unknown colour
+                    {"LABELS": "bins3", "BIN_COLORS": "metal=red"}):             # not an active label
             with self.assertRaises(config.ConfigError, msg=str(bad)):
                 config.load_settings(bad, self.root, pi=False, has_webcam=True)
 
@@ -145,8 +181,10 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(config.auto_yaws(1, 35), [0.0])
         self.assertEqual(config.auto_yaws(11, 35)[0], -35.0)
         self.assertEqual(config.auto_yaws(3, 10), [-10.0, 0.0, 10.0])
-        s = config.load_settings({"BIN_YAWS": "glass=3.5"}, self.root, pi=False, has_webcam=True)
-        self.assertEqual(s.labels[1].yaw, 3.5)
+        s = config.load_settings({"BIN_YAWS": "white=3.5"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.bins[1].yaw, 3.5)
+        old = config.load_settings({"LABELS": "bins3", "BIN_YAWS": "glass=3.5"}, self.root, pi=False, has_webcam=True)
+        self.assertEqual(old.labels[1].yaw, 3.5)
 
     def test_unsure_policy_residual_needs_a_residual_bin(self):
         with self.assertRaises(config.ConfigError):

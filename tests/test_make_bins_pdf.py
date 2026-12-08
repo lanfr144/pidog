@@ -24,8 +24,9 @@ class BinsPdf(unittest.TestCase):
 
     def test_real_size_and_centring(self):
         from pidog_recycling import config
-        labels = config.build_labels({}, 35.0, ROOT)
-        pages = mb.make_pages(labels, "fr", 12.0)
+        bins = config.build_bins({}, 35.0, ROOT)
+        self.assertEqual(len(bins), 3)
+        pages = mb.make_pages(bins, "fr", 12.0)
         self.assertEqual(len(pages), 1)
         self.assertEqual(pages[0].size, (mb.px(42.0), mb.px(29.7)))
         import numpy as np

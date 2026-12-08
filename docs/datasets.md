@@ -35,7 +35,7 @@ is a summary written on 2026-12-06.
 $DATA_DIR/external/realwaste/<class>/rw-<name>.jpg
 $DATA_DIR/external/trashnet/<class>/tn-<name>.jpg
 $DATA_DIR/external/manifest.csv            source class -> label of the ACTIVE set (empty = no bin)
-$DATA_DIR/external/labelled/<label>/...    links, for the training
+$DATA_DIR/external/labelled/<label>/...    links, for the training (Windows Explorer shows a link from WSL as 0 bytes: the real photos are in trashnet/ and realwaste/; `--remap --copy` makes real copies)
 ```
 
 Photos taken with the dog camera (prefix `own-`) are the **test set** and are never mixed with these. Photos that belong

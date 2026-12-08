@@ -12,7 +12,7 @@ spec.loader.exec_module(sd)
 
 
 def make_raw(folder: Path, per_object=5, objects=10):
-    for label in ("paper_cardboard", "glass", "pmc"):
+    for label in ("paper", "cardboard", "plastic", "metal", "glass"):
         d = folder / label
         d.mkdir(parents=True)
         for o in range(objects):
@@ -37,7 +37,7 @@ class SplitTests(unittest.TestCase):
             out = Path(tmp)
             self.assertEqual(run(paths(tmp)), 0)
             first = {p.relative_to(out) for p in out.rglob("*.jpg") if "raw" not in p.parts}
-            for label in ("paper_cardboard", "glass", "pmc"):
+            for label in ("paper", "cardboard", "plastic", "metal", "glass"):
                 train = {sd.object_key(p, label)[0] for p in (out / "train" / label).glob("*.jpg")}
                 test = {sd.object_key(p, label)[0] for p in (out / "test" / label).glob("*.jpg")}
                 self.assertFalse(train & test, "same object on both sides")
@@ -52,7 +52,7 @@ class SplitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "raw"
             make_raw(raw)
-            for p in (raw / "pmc").iterdir():
+            for p in (raw / "plastic").iterdir():
                 p.unlink()
             self.assertEqual(run(paths(tmp) + ["--dry-run"]), 1)
 

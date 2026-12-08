@@ -173,20 +173,24 @@ def complete(source: str, counts: dict[str, int]) -> bool:
     return all(counts.get(c, 0) >= n for c, n in exp.items())
 
 
-def assign(labels, source: str, cls: str) -> str:
+def assign(labels, source: str, cls: str, fold=None) -> str:
     """Label of a source class among the active labels. When several labels claim it (paper and paper_cardboard),
-    the most specific one (fewest source classes) wins; a tie goes to the first in the list."""
+    the most specific one (fewest source classes) wins; a tie goes to the first in the list.
+    `fold` (labels.json fold_into): a class nobody claims goes with its partner (no cardboard class: cardboard photos join paper)."""
     best = None
     for index, label in enumerate(labels):
         if cls in label.sources.get(source, []):
             size = sum(len(v) for v in label.sources.values())
             if best is None or (size, index) < best[0]:
                 best = ((size, index), label.id)
-    return best[1] if best else ""
+    if best:
+        return best[1]
+    return assign(labels, source, fold[cls]) if fold and cls in fold else ""
 
 
-def build_manifest(ext: Path, labels, licences: dict[str, str]) -> dict[str, int]:
-    """Write manifest.csv and the links of labelled/. Returns the number of photos per label ('' = no bin)."""
+def build_manifest(ext: Path, labels, licences: dict[str, str], fold=None, copy: bool = False) -> dict[str, int]:
+    """Write manifest.csv and the links of labelled/ (real copies with copy=True: Windows Explorer shows a WSL link as 0 bytes).
+    Returns the number of photos per label ('' = no bin)."""
     labelled = ext / "labelled"
     if labelled.exists():
         shutil.rmtree(labelled)
@@ -196,7 +200,7 @@ def build_manifest(ext: Path, labels, licences: dict[str, str]) -> dict[str, int
     rows = []
     for source in SOURCES:
         for cls, _ in count_photos(ext / source).items():
-            label = assign(labels, source, cls)
+            label = assign(labels, source, cls, fold)
             for f in sorted((ext / source / cls).iterdir()):
                 if f.suffix.lower() not in IMG:
                     continue
@@ -206,6 +210,9 @@ def build_manifest(ext: Path, labels, licences: dict[str, str]) -> dict[str, int
                     d = labelled / label
                     d.mkdir(parents=True, exist_ok=True)
                     link = d / f.name
+                    if copy:
+                        shutil.copy2(f, link)
+                        continue
                     try:
                         link.symlink_to(os.path.relpath(f, d))
                     except OSError:  # file system without links
@@ -236,6 +243,7 @@ def main(argv=None) -> int:
     ap.add_argument("--data-dir", help="root of the data tree (default: DATA_DIR of .env)")
     ap.add_argument("--only", choices=sorted(SOURCES), help="one source only")
     ap.add_argument("--remap", action="store_true", help="no download: rebuild manifest.csv and labelled/ for the active labels")
+    ap.add_argument("--copy", action="store_true", help="labelled/ gets real copies of the photos, not links (Windows shows links as 0 bytes; needs disk space)")
     ap.add_argument("--dry-run", action="store_true", help="show what would be done, write nothing")
     ap.add_argument("--keep-zip", action="store_true", help="keep the downloaded zip files (default: delete them after extraction)")
     ap.add_argument("--url", action="append", default=[], metavar="SOURCE=URL", help="another address for a source (also file:// path)")
@@ -311,7 +319,7 @@ def main(argv=None) -> int:
         return 1 if problems else 0
     ext.mkdir(parents=True, exist_ok=True)
     licences = {s: ("CC BY 4.0" if s == "realwaste" else "MIT") for s in SOURCES}
-    per_label = build_manifest(ext, labels, licences)
+    per_label = build_manifest(ext, labels, licences, config.load_labels(ROOT).get("fold_into", {}), a.copy)
     say(f"\nactive labels: {', '.join(x.id for x in labels)}")
     say(f"{'label':<18}photos")
     for lab in labels:
