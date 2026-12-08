@@ -271,7 +271,7 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 5. Real yaw angles: measure on the dog and write them in `BIN_YAWS`.
 6. Dog access: the dog is in the classroom and the owner can have a time slot every school day (owner, 2026-12-05); the school is closed from 2026-12-19 to 2027-01-03, so no dog work then. The teacher agreed.
 7. Demo date: Thursday 2027-01-07 (week 4 of the guide), decided by the owner on 2026-12-05; the teacher's agreement is still to be noted.
-8. Port: the guide gives 8101 to the first student and 8102 to the second; the owner reports that 8081 was agreed with the teacher in a talk (2026-12-08). `PORT` in `.env` holds the one in use (1 to 65535, else `ConfigError`); the teacher confirms it in writing in the answer to the mail.
+8. Port: the guide gives 8101 to the first student and 8102 to the second; the owner is the first student, so `PORT=8101` (confirmed by the owner on 2026-12-08; a test value of 8081 in `.env` was a mistake). `PORT` must be 1 to 65535, else `ConfigError`.
 9. Voice file format: decided on 2026-12-07: **WAV** (the school TTS refuses MP3; `aplay` is on the dog). `VOICE_AUDIO_FORMAT=wav`. Still to check: one WAV played on the dog speaker, with the owner's "go".
 11. External LLM: the guide names the school server. The external LLM (Claude API) is only a fallback when the school server is unreachable (flag `LLM_STATUS`), receives photos of objects only, never people, and is not used for the demo decision. The demo runs with `LLM_PROVIDER=school`. The teacher is asked to accept this fallback.
 10. Is the school LLM reachable from the classroom? (`scripts/llm_status.sh check`).
@@ -286,4 +286,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-08 | v2.2 finger snaps are detected with the microphone (measured); the direction sensor hears them too and is optional (sections 11, 15) |
 | 2026-12-08 | v2.3 the teacher's 3 bins are blue, yellow, white: default colours blue, white (glass), yellow instead of green (sections 4, 15) |
 | 2026-12-08 | v2.4 the external LLM can be the Claude API (own request format, chosen from the address) or an OpenAI-compatible server (section 6) |
-| 2026-12-08 | v2.5 `PORT`, `PIDOG_MAX_SPEED`, `CAMERA=dog` and the LLM route are validated more strictly (school route needs its key; dog camera needs the dog available); lie-down speed before `close()`; open points 8 and 10 (port, external LLM acceptance) |
+| 2026-12-08 | v2.5 `PORT`, `PIDOG_MAX_SPEED`, `CAMERA=dog` and the LLM route are validated more strictly (school route needs its key; dog camera needs the dog available); lie-down speed before `close()`; open points 8 and 11 (port 8101, external LLM acceptance) |
