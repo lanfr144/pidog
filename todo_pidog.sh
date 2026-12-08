@@ -179,8 +179,8 @@ step_camera_photo() {  # [READ-ONLY, uses the camera, no movement] one photo of 
   hr "camera-photo: one picture (objects only, never people)"
   mkdir -p dog_photos
   out="dog_photos/dog_cam_$(date +%Y%m%d_%H%M%S).jpg"
-  if have rpicam-still; then rpicam-still --nopreview -t 1500 -o "$out" 2>&1 | tail -3
-  elif have libcamera-still; then libcamera-still --nopreview -t 1500 -o "$out" 2>&1 | tail -3
+  if have rpicam-still; then rpicam-still --nopreview --width 640 --height 480 -t 1500 -o "$out" 2>&1 | tail -3
+  elif have libcamera-still; then libcamera-still --nopreview --width 640 --height 480 -t 1500 -o "$out" 2>&1 | tail -3
   else echo "no rpicam-still/libcamera-still"; fi
   ls -l "$out" 2>/dev/null && echo "PHOTO=$out"
 }

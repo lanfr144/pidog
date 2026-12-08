@@ -65,6 +65,39 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, WAV + b"x" * 20, "audio/wav")
 
 
+class ClaudeHandler(BaseHTTPRequestHandler):
+    """A fake Claude API: x-api-key + anthropic-version, /v1/models and /v1/messages."""
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body):
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _auth(self):
+        if self.headers.get("x-api-key") != "claude-key" or not self.headers.get("anthropic-version") or self.headers.get("Authorization"):
+            self._send(401, b"{}")
+            return False
+        return True
+
+    def do_GET(self):
+        if self._auth() and self.path == "/v1/models":
+            self._send(200, json.dumps({"data": [{"id": "claude-fast"}]}).encode())
+
+    def do_POST(self):
+        if not self._auth():
+            return
+        req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        content = req["messages"][0]["content"]
+        has_picture = isinstance(content, list) and any(b.get("type") == "image" and b["source"]["type"] == "base64" for b in content)
+        text = "Red" if has_picture else "OK"
+        self._send(200, json.dumps({"content": [{"type": "text", "text": text}]}).encode())
+
+
 class LlmCheckTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -134,6 +167,26 @@ class LlmCheckTests(unittest.TestCase):
         self.assertIn("vision question FAIL", out)
         self.assertEqual(code, 0)
         self.assertFalse((Path(self.tmp.name) / "LLM_STATUS").exists())
+
+    def test_claude_style_api(self):
+        srv = HTTPServer(("127.0.0.1", 0), ClaudeHandler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            os.environ.update({"EXTERNAL_LLM_BASE_URL": f"http://127.0.0.1:{srv.server_port}/v1", "EXTERNAL_LLM_API_KEY": "claude-key",
+                               "EXTERNAL_LLM_MODEL_FAST": "claude-fast", "EXTERNAL_LLM_API_STYLE": "anthropic"})
+            code, out = self.run_main(cl, ["--provider", "external", "--no-write"])
+        finally:
+            srv.shutdown()
+        self.assertIn("API style anthropic", out)
+        self.assertIn("models        OK", out)
+        self.assertIn("text question OK", out)
+        self.assertIn("vision question OK", out)
+        self.assertNotIn("claude-key", out)
+
+    def test_api_style_from_the_address(self):
+        self.assertEqual(cl.api_style("https://api.anthropic.com/v1"), "anthropic")
+        self.assertEqual(cl.api_style("https://api.mistral.ai/v1"), "openai")
+        self.assertEqual(cl.api_style("http://127.0.0.1:9/v1", "anthropic"), "anthropic")
 
     def test_png_is_valid(self):
         png = cl.red_square_png()

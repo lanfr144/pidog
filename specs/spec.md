@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: DRAFT v2.3 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
+Status: DRAFT v2.4 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -107,7 +107,7 @@ Then it runs in PC simulation and sends nothing to the dog.
 
 Given the file `LLM_STATUS` is `available` (written by `scripts/check_llm.py` or `scripts/llm_status.sh`),
 When the application needs an LLM (experiment of section 12, voice files),
-Then it uses the school server; if the flag is missing or `unavailable` (the school server sits behind the school firewall) it uses the external OpenAI-compatible server of `EXTERNAL_LLM_*` when a key is set, and nothing otherwise. `LLM_PROVIDER=school` or `external` forces one of them and never falls back silently.
+Then it uses the school server; if the flag is missing or `unavailable` (the school server sits behind the school firewall) it uses the external server of `EXTERNAL_LLM_*` (the Claude API, or an OpenAI-compatible one, chosen from the address) when a key is set, and nothing otherwise. `LLM_PROVIDER=school` or `external` forces one of them and never falls back silently.
 
 ### 5.10 Limits per bin
 Given `CONF_THRESHOLDS=glass=0.95` and `CONF_THRESHOLD=0.80`,
@@ -141,7 +141,7 @@ Every setting is an environment variable (names in `.env.example`). Order of pri
 | `AI_MODEL_FAST`, `AI_MODEL_GENERAL`, `AI_MODEL_TTS` | school model names | `school-fast`, `school-general`, `school-tts` |
 | `AI_TTS_VOICE`, `VOICE_AUDIO_FORMAT` | voice name, `wav` or `mp3` (decided by the Monday test) | `male-french`, `wav` |
 | `LLM_PROVIDER` | `auto`, `school`, `external` | `auto` |
-| `EXTERNAL_LLM_BASE_URL`, `EXTERNAL_LLM_API_KEY`, `EXTERNAL_LLM_MODEL_FAST`, `EXTERNAL_LLM_MODEL_GENERAL` | any OpenAI-compatible server (recommended: Mistral, `https://api.mistral.ai/v1`, models `mistral-small-latest` and `mistral-medium-latest`); the key is the second secret | Mistral address and models, key empty |
+| `EXTERNAL_LLM_BASE_URL`, `EXTERNAL_LLM_API_KEY`, `EXTERNAL_LLM_MODEL_FAST`, `EXTERNAL_LLM_MODEL_GENERAL` | the Claude API (`https://api.anthropic.com/v1`, models `claude-haiku-5-5` and `claude-sonnet-5-5`) or any OpenAI-compatible server such as Mistral; the key is the second secret | Claude address and models, key empty |
 | `PIDOG_MAX_SPEED`, `PIDOG_HEAD_YAW_LIMIT`, `PIDOG_HEAD_PITCH_LIMIT` | numbers; can only lower the hard limits 60, 35 and 20 | 60, 35, 20 |
 | `TAIGA_URL`, `TAIGA_PROJECT`, `TAIGA_TOKEN` | export only; real address and token only in `.env` (the token can be typed at the terminal) | empty, 20, empty |
 | `PIDOG_HOST`, `PIDOG_SSH_USER`, `PIDOG_SSH_KEY`, `PIDOG_BASE_URL`, `PIDOG_REMOTE_DIR` | address and account of the dog, SSH by key (path of the private key, never a password); real values only in `.env` | see `.env.example` |
@@ -284,3 +284,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-07 | v2.1 measures on the dog: photo size 640 x 480, software already installed, WAV decided, microphone present (sections 11, 15) |
 | 2026-12-08 | v2.2 finger snaps are detected with the microphone (measured); the direction sensor hears them too and is optional (sections 11, 15) |
 | 2026-12-08 | v2.3 the teacher's 3 bins are blue, yellow, white: default colours blue, white (glass), yellow instead of green (sections 4, 15) |
+| 2026-12-08 | v2.4 the external LLM can be the Claude API (own request format, chosen from the address) or an OpenAI-compatible server (section 6) |

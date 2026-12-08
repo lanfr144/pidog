@@ -22,7 +22,7 @@ Nothing is installed and nothing moves. The commands are in scripts; the output 
 | P7 datasets | what is downloaded | `scripts/fetch_datasets.py --dry-run` |
 
 P5 and P6 only work inside the school network for the school server. From home, `LLM_STATUS` stays `unavailable`
-and the external LLM (Mistral by default) is used if `EXTERNAL_LLM_API_KEY` is set.
+and the external LLM (Claude by default, or Mistral) is used if `EXTERNAL_LLM_API_KEY` is set.
 Listen to the files written by P6 (`$DATA_DIR/voice_test/`): voice, pronunciation of the bin names.
 
 ## 2. PiDog (read-only)

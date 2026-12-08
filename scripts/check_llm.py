@@ -10,6 +10,9 @@ The school server sits behind the school firewall: from home it answers nothing.
 
 For each server: 1. list of models (GET /models)  2. a text question  3. a vision question (a small red square is sent;
 the answer must contain "rouge" or "red").  LLM_STATUS = available when the school text question works, else unavailable.
+Two API styles: "openai" (school server, Mistral, ...: Authorization: Bearer, /chat/completions) and "anthropic" (Claude, base URL
+https://api.anthropic.com/v1: header x-api-key, /messages). The style is chosen from the address (anthropic.com = anthropic); the
+optional variables EXTERNAL_LLM_API_STYLE (openai|anthropic) and EXTERNAL_LLM_API_VERSION (anthropic-version header) override it.
 Reads .env itself (no need to source it). Keys are never printed. Exit 0 = the route chosen by LLM_PROVIDER works, 1 = it does not.
 """
 from __future__ import annotations
@@ -25,11 +28,13 @@ import urllib.error
 import urllib.request
 import zlib
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 TIMEOUT = 25
+ANTHROPIC_VERSION = "2026-10-21"   # value of the anthropic-version header, as in the Claude API documentation
 
 
 def red_square_png(size: int = 32) -> bytes:
@@ -53,12 +58,23 @@ def load_env() -> dict:
     return env
 
 
-def call(base: str, path: str, key: str, payload: dict | None = None):
+def api_style(base: str, forced: str = "") -> str:
+    """"anthropic" for the Claude API, "openai" for every OpenAI-compatible server (school, Mistral...)."""
+    if forced.lower() in ("openai", "anthropic"):
+        return forced.lower()
+    host = (urlparse(base).hostname or "").lower()
+    return "anthropic" if host == "anthropic.com" or host.endswith(".anthropic.com") else "openai"
+
+
+def call(base: str, path: str, key: str, payload: dict | None = None, style: str = "openai", version: str = ANTHROPIC_VERSION):
     """Return (status, parsed json or None, error text). The key is removed from every error text."""
     req = urllib.request.Request(base.rstrip("/") + path, method="POST" if payload is not None else "GET",
                                  data=json.dumps(payload).encode() if payload is not None else None)
     req.add_header("Content-Type", "application/json")
-    if key:
+    if key and style == "anthropic":
+        req.add_header("x-api-key", key)
+        req.add_header("anthropic-version", version)
+    elif key:
         req.add_header("Authorization", f"Bearer {key}")
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
@@ -89,6 +105,8 @@ def reason(status: int, err: str) -> str:
 
 
 def answer_text(data) -> str:
+    if isinstance(data, dict) and isinstance(data.get("content"), list):    # Claude: content = list of blocks
+        return "".join(b.get("text", "") for b in data["content"] if isinstance(b, dict))
     try:
         content = data["choices"][0]["message"]["content"]
         return content if isinstance(content, str) else json.dumps(content)
@@ -96,7 +114,8 @@ def answer_text(data) -> str:
         return ""
 
 
-def check_server(name: str, base: str, key: str, model_fast: str, model_general: str = "", say=print) -> dict:
+def check_server(name: str, base: str, key: str, model_fast: str, model_general: str = "", say=print,
+                 style: str = "openai", version: str = ANTHROPIC_VERSION) -> dict:
     """Run the three tests. Returns {'models': bool, 'text': bool, 'vision': bool, 'detail': str}."""
     res = {"models": False, "text": False, "vision": False, "detail": ""}
     if not base:
@@ -107,7 +126,8 @@ def check_server(name: str, base: str, key: str, model_fast: str, model_general:
         res["detail"] = "key not set in .env"
         say(f"  {name}: {res['detail']}")
         return res
-    status, data, err = call(base, "/models", key)
+    chat = "/messages" if style == "anthropic" else "/chat/completions"
+    status, data, err = call(base, "/models", key, style=style, version=version)
     if status == 200 and isinstance(data, dict):
         ids = [m.get("id", "") for m in data.get("data", []) if isinstance(m, dict)]
         res["models"] = True
@@ -117,22 +137,27 @@ def check_server(name: str, base: str, key: str, model_fast: str, model_general:
         say(f"  {name}: models        FAIL {res['detail']}")
         if status == 0:
             return res
-    status, data, err = call(base, "/chat/completions", key, {
-        "model": model_fast, "max_tokens": 30, "messages": [{"role": "user", "content": "Reply with the single word OK."}]})
+    status, data, err = call(base, chat, key, {
+        "model": model_fast, "max_tokens": 30, "messages": [{"role": "user", "content": "Reply with the single word OK."}]},
+        style=style, version=version)
     text = answer_text(data)
     res["text"] = status == 200 and bool(text.strip())
     say(f"  {name}: text question {'OK   ' + repr(text.strip()[:30]) if res['text'] else 'FAIL ' + reason(status, err)}")
     if not res["text"]:
         res["detail"] = res["detail"] or reason(status, err)
         return res
-    image = "data:image/png;base64," + base64.b64encode(red_square_png()).decode()
+    b64 = base64.b64encode(red_square_png()).decode()
+    if style == "anthropic":
+        picture = {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": b64}}
+    else:
+        picture = {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}}
     # the fast model first, then the general one (a model that thinks first needs many tokens before it answers)
     tries = [(model_fast, 300)] + ([(model_general, 2000)] if model_general and model_general != model_fast else [])
     for model, tokens in tries:
-        status, data, err = call(base, "/chat/completions", key, {
+        status, data, err = call(base, chat, key, {
             "model": model, "max_tokens": tokens, "messages": [{"role": "user", "content": [
-                {"type": "text", "text": "What colour is this picture? One word."},
-                {"type": "image_url", "image_url": {"url": image}}]}]})
+                {"type": "text", "text": "What colour is this picture? One word."}, picture]}]},
+            style=style, version=version)
         text = answer_text(data)
         res["vision"] = status == 200 and any(w in text.lower() for w in ("red", "rouge"))
         if res["vision"]:
@@ -156,9 +181,13 @@ def main(argv=None) -> int:
         school = check_server("school  ", env.get("SCHOOL_BASE_URL", ""), env.get("SCHOOL_API_KEY", ""),
                               env.get("AI_MODEL_FAST") or "school-fast", env.get("AI_MODEL_GENERAL") or "")
     if a.provider in ("external", "both"):
-        external = check_server("external", (env.get("EXTERNAL_LLM_BASE_URL") or "").rstrip("/"), env.get("EXTERNAL_LLM_API_KEY", ""),
+        ext_base = (env.get("EXTERNAL_LLM_BASE_URL") or "").rstrip("/")
+        style = api_style(ext_base, env.get("EXTERNAL_LLM_API_STYLE", ""))
+        external = check_server("external", ext_base, env.get("EXTERNAL_LLM_API_KEY", ""),
                                 env.get("EXTERNAL_LLM_MODEL_FAST") or "mistral-small-latest",
-                                env.get("EXTERNAL_LLM_MODEL_GENERAL") or "")
+                                env.get("EXTERNAL_LLM_MODEL_GENERAL") or "", style=style,
+                                version=env.get("EXTERNAL_LLM_API_VERSION") or ANTHROPIC_VERSION)
+        print(f"  external: API style {style}")
     if school is not None and not a.no_write and a.provider in ("school", "both"):
         state = "available" if school["text"] else "unavailable"
         (ROOT / "LLM_STATUS").write_text(state + "\n", encoding="utf-8")
