@@ -27,11 +27,17 @@ class EnvSync(unittest.TestCase):
             env = self.write(d, "env", "A=1\nPIDOG_SSH_PASSWORD=x\n")
             self.assertEqual(check_env_sync.compare(env, ex), (["B"], ["PIDOG_SSH_PASSWORD"], ["PIDOG_SSH_PASSWORD"]))
 
+    def test_passwd_is_forbidden_too(self):
+        with tempfile.TemporaryDirectory() as d:
+            ex = self.write(d, "ex", "PIDOG_SSH_PASSWD=\n")
+            env = self.write(d, "env", "PIDOG_SSH_PASSWD=x\n")
+            self.assertEqual(check_env_sync.compare(env, ex), ([], [], ["PIDOG_SSH_PASSWD"]))
+
     def test_example_of_repo_has_no_password_and_unique_names(self):
         ex = ROOT / ".env.example"
         n = check_env_sync.names(ex)
         self.assertEqual(len(n), len(set(n)), "duplicate name in .env.example")
-        self.assertFalse([x for x in n if "PASSWORD" in x.upper()])
+        self.assertFalse([x for x in n if "PASSWORD" in x.upper() or "PASSWD" in x.upper()])
 
     def test_every_setting_in_config_is_in_example(self):
         n = set(check_env_sync.names(ROOT / ".env.example"))

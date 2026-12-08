@@ -33,7 +33,7 @@
  "46": "`weekly_review_template.md` has pass/fail, PC/dog and spec changes",
  "47": "`week1_review.md` completed on 2026-12-09, every line pass/fail with evidence",
  "49": "school bin list written in spec section 4",
- "50": "`labels.json` loads in `config.py` (test passes); 4 labels",
+ "50": "`labels.json` loads in `config.py` (test passes); catalogue of 13 labels, 3 active by default",
  "51": "every yaw in `labels.json` is inside -35..35 (test passes)",
  "53": "`docs/photo-protocol.md` says set-up, counts, names, no people",
  "54": "at least 10 objects per label photographed; files named `<label>_<object>_<nnn>.jpg`",

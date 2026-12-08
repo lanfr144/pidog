@@ -196,8 +196,8 @@ def main(argv=None) -> int:
     school_ok = bool(school and school["text"])
     ext_ok = bool(external and external["text"])
     if school is None:   # judged without the school test: use the flag
-        school_ok = config.read_llm_status(ROOT) == "available" and bool(env.get("SCHOOL_BASE_URL"))
-    route = config.llm_route(provider, "available" if school_ok else "unavailable", bool(env.get("SCHOOL_BASE_URL")),
+        school_ok = config.read_llm_status(ROOT) == "available" and bool(env.get("SCHOOL_BASE_URL") and config.school_api_key(env))
+    route = config.llm_route(provider, "available" if school_ok else "unavailable", bool(env.get("SCHOOL_BASE_URL") and config.school_api_key(env)),
                              bool(env.get("EXTERNAL_LLM_BASE_URL") and env.get("EXTERNAL_LLM_API_KEY")))
     usable = route == "school" and school_ok or route == "external" and (ext_ok if external is not None else True)
     print(f"LLM_PROVIDER={provider}  ->  route now: {route}" + ("" if usable else "   (NOT working)"))

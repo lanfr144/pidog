@@ -4,7 +4,7 @@
     python3 scripts/check_env_sync.py            # compares .env with .env.example
     python3 scripts/check_env_sync.py A B        # compares two other files
 
-Exit 0 = in sync, 1 = names differ or a forbidden name (anything containing PASSWORD) is present, 2 = file missing.
+Exit 0 = in sync, 1 = names differ or a forbidden name (anything containing PASSWORD or PASSWD) is present, 2 = file missing.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def names(path: Path) -> list[str]:
 def compare(real: Path, example: Path) -> tuple[list[str], list[str], list[str]]:
     """Return (missing in .env, unknown in .env, forbidden names)."""
     a, b = set(names(real)), set(names(example))
-    forbidden = sorted(n for n in a | b if "PASSWORD" in n.upper())
+    forbidden = sorted(n for n in a | b if "PASSWORD" in n.upper() or "PASSWD" in n.upper())
     return sorted(b - a), sorted(a - b), forbidden
 
 

@@ -15,14 +15,18 @@ from .mock_pidog import VALID_ACTIONS, MockPidog
 from .mock_vilib import MockVilib
 
 
-def _read_int_env(name: str, default: int) -> int:
+def _read_int_env(name: str, default: int, hard: int | None = None) -> int:
+    """Whole number of the environment variable; `hard` is the safety limit that .env can only lower (never raise)."""
     raw = os.environ.get(name)
     if raw is None:
         return default
     try:
-        return int(raw)
+        value = int(raw)
     except ValueError:
         return default
+    if hard is not None and not 1 <= value <= hard:
+        return default
+    return value
 
 
 def _discover_actions(dog: Any) -> dict[str, list[str]]:
@@ -88,9 +92,9 @@ def discover_capabilities(dog: Any, vilib: Any = None) -> dict[str, Any]:
     actions_by_part = _discover_actions(dog)
     all_actions = sorted({name for names in actions_by_part.values() for name in names})
 
-    max_speed = _read_int_env("PIDOG_MAX_SPEED", 60)
-    yaw_limit = _read_int_env("PIDOG_HEAD_YAW_LIMIT", 35)
-    pitch_limit = _read_int_env("PIDOG_HEAD_PITCH_LIMIT", 20)
+    max_speed = _read_int_env("PIDOG_MAX_SPEED", 60, 60)
+    yaw_limit = _read_int_env("PIDOG_HEAD_YAW_LIMIT", 35, 35)
+    pitch_limit = _read_int_env("PIDOG_HEAD_PITCH_LIMIT", 20, 20)
 
     rgb = getattr(dog, "rgb_strip", None)
     rgb_styles = list(getattr(rgb, "STYLES", [])) if rgb is not None else []

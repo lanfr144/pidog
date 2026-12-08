@@ -188,7 +188,7 @@ step_camera_photo() {  # [READ-ONLY, uses the camera, no movement] one photo of 
 step_prereqs() {  # [READ-ONLY]
   hr "prereqs: scripts/check_prereqs.py (no Docker here)"
   if [ -f scripts/check_prereqs.py ]; then
-    : "${CAMERA:=dog}"; : "${GESTURE:=dog}"; : "${PORT:=8101}"; : "${CONF_THRESHOLD:=0.7}"   # test defaults, not secrets
+    : "${CAMERA:=dog}"; : "${GESTURE:=dog}"; : "${PORT:=8101}"; : "${CONF_THRESHOLD:=0.80}"   # test defaults, not secrets
     export CAMERA GESTURE PORT CONF_THRESHOLD
     $PY scripts/check_prereqs.py
   else echo "scripts/check_prereqs.py not copied yet (todo_wsl.sh copy)"; fi

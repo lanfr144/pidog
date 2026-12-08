@@ -26,8 +26,10 @@ Points planned: 39 (stories of sprint 1). Points done: <owner, 2026-12-09>.
 
 | Part | PC | Dog | Remark |
 |---|---|---|---|
-| config.py, pidog_status.sh, split, export (unit tests) | pass in the authoring environment (`python3 -m unittest discover -s tests -t .`); owner re-runs in WSL | not applicable | |
-| check_prereqs.py | ran once, 0 missing | not yet | owner runs it in WSL and in Docker |
+| config.py, pidog_status.sh, split, export (unit tests) | pass in WSL (`python3 -m unittest discover -s tests -t .`, 83 tests OK on 2026-12-08) | not applicable | |
+| check_prereqs.py | ran once, 0 missing | pass (Monday 2026-12-07, steps D1 to D7b of `scripts/monday.sh dog`) | Docker run still to do |
+| Dog: SSH, camera, speaker, microphone, sound direction | not applicable | pass (2026-12-07/08; WAV chosen; photo size 640x480; two finger snaps heard by the microphone) | logs in `logs/`, not in Git |
+| LLM: school and external (Claude) | `check_llm.py` pass (external models OK, route school) | not applicable | key refused earlier = wrong request format, fixed |
 | check_no_people.py | negative case only (positive detection needs OpenCV 4.x) | not applicable | |
 | Taiga export script | tested on a small data set; first real export still to run | not applicable | needs `TAIGA_TOKEN` in `.env` (or the token typed at the terminal) |
 

@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "test_ratio": 0.2,
+  "labels": {
+    "paper_cardboard": {
+      "train": 0,
+      "test": 0,
+      "objects": 0
+    },
+    "glass": {
+      "train": 3,
+      "test": 0,
+      "objects": 1,
+      "test_objects": []
+    },
+    "pmc": {
+      "train": 0,
+      "test": 0,
+      "objects": 0
+    }
+  }
+}

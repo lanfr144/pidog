@@ -104,7 +104,7 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
 - [x] TG-49 [PC] Ask which bins exist at school - DONE: PMC (yellow), Paper (blue), Glass (green), black bin added 2026-12-05; teacher's 3 printed bins: blue, yellow, white (2026-12-08), so glass is white by default
   Check: school bin list written in spec section 4
 - [ ] TG-50 [PC] Write labels.json (catalogue of 13 labels, presets, colours) and the settings LABELS, BIN_COLORS, BIN_YAWS, CONF_THRESHOLDS: default 3 bins paper_cardboard/blue, glass/green, pmc/yellow; 3 to 11 labels (done, spec 4)
-  Check: `labels.json` loads in `config.py` (test passes); 4 labels
+  Check: `labels.json` loads in `config.py` (test passes); catalogue of 13 labels, 3 active by default
 - [ ] TG-51 [PC] Propose one yaw angle per bin (within -35..35) as a first estimate
   Check: every yaw in `labels.json` is inside -35..35 (test passes)
 

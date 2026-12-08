@@ -49,6 +49,9 @@ class StatusTests(unittest.TestCase):
             config.load_settings({"GESTURE": "dog"}, self.root, pi=False, has_webcam=True)  # not on the Pi
         s = config.load_settings({"GESTURE": "dog", "CAMERA": "dog"}, self.root, pi=True)
         self.assertEqual((s.camera, s.gesture), ("dog", "dog"))
+        (self.root / "PIDOG_STATUS").write_text("unavailable")
+        with self.assertRaises(config.ConfigError):    # the camera is refused too while the dog is locked
+            config.load_settings({"CAMERA": "dog"}, self.root, pi=True)
 
     def test_threshold_per_bin(self):
         s = config.load_settings({"CONF_THRESHOLD": "0.7", "CONF_THRESHOLDS": "glass=0.95"}, self.root, pi=False, has_webcam=False)
@@ -57,13 +60,14 @@ class StatusTests(unittest.TestCase):
 
     def test_bad_values(self):
         for env in ({"CONF_THRESHOLD": "1.5"}, {"CONF_THRESHOLD": "abc"}, {"CONF_THRESHOLDS": "glass=-0.1"}, {"CONF_THRESHOLDS": "residual=0.9"}, {"CONF_THRESHOLDS": "glass"},
-                    {"CAMERA": "tv"}, {"GESTURE": "arm"}, {"UNSURE_POLICY": "guess"}, {"PORT": "x"}):
+                    {"CAMERA": "tv"}, {"GESTURE": "arm"}, {"UNSURE_POLICY": "guess"}, {"PORT": "x"},
+                    {"PORT": "0"}, {"PORT": "70000"}, {"PORT": "-5"}):
             with self.assertRaises(config.ConfigError, msg=str(env)):
                 config.load_settings(env, self.root, pi=False, has_webcam=True)
 
     def test_safety_limits_can_only_be_lowered(self):
         for env in ({"PIDOG_MAX_SPEED": "61"}, {"PIDOG_HEAD_YAW_LIMIT": "36"}, {"PIDOG_HEAD_PITCH_LIMIT": "21"},
-                    {"PIDOG_MAX_SPEED": "0"}, {"PIDOG_HEAD_YAW_LIMIT": "abc"},
+                    {"PIDOG_MAX_SPEED": "0"}, {"PIDOG_MAX_SPEED": "40.5"}, {"PIDOG_HEAD_YAW_LIMIT": "abc"},
                     {"PIDOG_HEAD_YAW_LIMIT": "20", "BIN_YAWS": "pmc=27"}):  # an explicit angle beyond the limit
             with self.assertRaises(config.ConfigError, msg=str(env)):
                 config.load_settings(env, self.root, pi=False, has_webcam=True)
@@ -187,7 +191,11 @@ class LlmTests(unittest.TestCase):
         self.assertEqual(s.llm_route(env), "external")                      # LLM_STATUS missing = unavailable
         (self.root / "LLM_STATUS").write_text("available")
         s = config.load_settings(env, self.root, pi=False, has_webcam=True)
+        self.assertEqual(s.llm_route(env), "external")                      # school server without key: not usable
+        env["SCHOOL_API_KEY"] = "school-secret"
         self.assertEqual(s.llm_route(env), "school")
+        self.assertEqual(config.load_settings({"SCHOOL_BASE_URL": "http://school.invalid/v1/"}, self.root, pi=False,
+                                              has_webcam=True).school_base_url, "http://school.invalid/v1")
         self.assertNotIn("ext-secret", repr(s))
         self.assertEqual(config.external_api_key(env), "ext-secret")
         with self.assertRaises(config.ConfigError):

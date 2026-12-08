@@ -80,3 +80,13 @@ def test_inspect_pidog_cli_json_output() -> None:
     payload = json.loads(result.stdout)
     assert payload["mode"] == "simulation"
     assert payload["actions"]["count"] >= 20
+
+
+def test_environment_can_only_lower_the_safety_limits(monkeypatch) -> None:
+    from pidog_app.capabilities import _read_int_env
+
+    monkeypatch.setenv("PIDOG_MAX_SPEED", "40")
+    assert _read_int_env("PIDOG_MAX_SPEED", 60, 60) == 40
+    for bad in ("999", "0", "-3", "abc"):
+        monkeypatch.setenv("PIDOG_MAX_SPEED", bad)
+        assert _read_int_env("PIDOG_MAX_SPEED", 60, 60) == 60, bad

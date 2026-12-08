@@ -33,11 +33,11 @@ Layout asked by the Student Guide (first prompt of the AI assistant), adapted: `
 
 | Topic | Choice | Why / alternative |
 |---|---|---|
-| Language | Python 3.12 (system `/usr/bin/python3`) | same on PC and Pi; no conda |
+| Language | Python 3.12 on the PC and in WSL (system `/usr/bin/python3`), 3.13 on the Pi (Debian 13) | code written for both; no conda; the tests run on both |
 | Web | Flask | small, didactic |
 | Images | OpenCV (headless 4.x) | camera, crop, plain-background locator |
 | Classifier | small pre-trained CNN fine-tuned on the PC, exported to ONNX | CPU only on the Pi; alternative: classic features + SVM if data is too small |
-| Docker | PC only (`python:3.12-slim`) | the Pi has no Docker; one command checks prerequisites |
+| Docker | PC only (`python:3.12-slim`, same minor version as the PC) | the Pi has no Docker; one command checks prerequisites |
 | Packages | `requirements.txt` = what the Pi lacks (flask, requests); `requirements-pc.txt` adds numpy, OpenCV, onnxruntime, Pillow, openai (PC and Docker) | the Pi already has OpenCV, onnxruntime, picamera2, pidog from the system; `pip install -r requirements.txt` in the Pi venv must not replace them |
 | Voice | one file per active label, WAV (`aplay -q`) or MP3 (`mpg123 -q`) according to `VOICE_AUDIO_FORMAT`, decided by the Monday test | `speak()` needs `sudo` |
 | Labels | catalogue in `labels.json`; active set, colours, yaws and limits in `.env` (3 to 11 labels, at most 6 on the dog) | the teacher prints 3 bins; the Student Guide allows 3 to 6 categories |

@@ -12,11 +12,26 @@ Goal: training data and a test set the model never saw, taken like the demo. Obj
 - The active labels of `.env` (default 3: `paper_cardboard`, `glass`, `pmc`; `python3 scripts/check_prereqs.py` lists them).
 - About 50 photos per label (more for a very varied category). Count different OBJECTS, not only angles: at least 10 objects per label, 3 to 5 photos each (different side, rotation, position).
 - Ambiguous objects (greasy pizza box, drink carton, dirty paper): label them by the bin they belong to in the sorting guide the teacher gives; if you cannot decide, do not photograph them. The dog only reports a bin and a probability, so no further rule is needed.
-- The test set (`test_photos/`) is made only of your own webcam photos. Photos from the sorting company (`data/raw_external/`, with their licence text) are extra training data, like RealWaste and TrashNet (`scripts/fetch_datasets.py`, prefixes `rw-`, `tn-`). Own photos get the prefix `own-` in the object name if they ever mix with those.
+- The test set (`test_photos/`) is made only of your own photos taken with the dog camera (`scripts/dog_photos.sh`, 640x480). Photos from the sorting company (`data/raw_external/`, with their licence text) are extra training data, like RealWaste and TrashNet (`scripts/fetch_datasets.py`, prefixes `rw-`, `tn-`). Own photos get the prefix `own-` in the object name if they ever mix with those.
 
 ## File names
-`data/raw/<label>/<label>_<object>_<nnn>.jpg` - for example `vert_bottle-green_003.jpg`. Resolution 640x480 or more, JPEG.
+`data/raw/<label>/<label>_<object>_<nnn>.jpg` - for example `glass_bottle-green_003.jpg`. Resolution 640x480 or more, JPEG.
 The `<object>` part is how the split knows two photos show the same object.
+
+## Taking the photos with the dog camera (640 x 480)
+For one object at a time, the dog only uses its camera (no movement):
+
+```bash
+scripts/pidog_status.sh set available                 # the dog can be reached; ssh key loaded (ssh-add)
+./todo_wsl.sh copy                                    # once: todo_pidog.sh goes to the dog
+./scripts/dog_photos.sh glass bottle-green 4          # 4 photos of ONE object: label, object name, count
+./scripts/dog_photos.sh pmc can-cola 4 --dry-run      # only shows the file names
+scripts/pidog_status.sh set unavailable
+```
+
+Between two photos, turn the object (another side, another position); press Enter to take a photo, `q` to stop. The photos are
+saved as `data/raw/<label>/<label>_<object>_<nnn>.jpg` (numbering continues if the object already has photos). Look at each photo,
+then follow "After the session".
 
 ## After the session
 1. `python3 scripts/check_no_people.py data/raw`, then look at every flagged photo and at a contact sheet of the others (TG-56).

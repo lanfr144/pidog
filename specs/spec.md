@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: DRAFT v2.4 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
+Status: DRAFT v2.5 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -203,7 +203,7 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 | Start / end | lying down; the dog MAY sit during an exercise; ends lying down (`close()` of the library) |
 | Gestures | head turn (also for centring, section 5.4), tilt, tail wag only; no walking |
 | Voice | files made once on the laptop with the school model `school-tts` (voice such as `male-french`), one per active label; the school TTS answered WAV and refused MP3 in the teacher's test, so the format is `VOICE_AUDIO_FORMAT=wav` or `mp3`, decided by the Monday test (`scripts/check_tts.py` on the PC; `aplay` and `mpg123` on the Pi, `command -v`); played with `aplay -q` (WAV) or `mpg123 -q` (MP3), no key and no `sudo` on the Pi; the library `speak()` needs `sudo` and is not used |
-| Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly |
+| Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly; the library `close()` and `stop_and_lie()` lie down at speed 85, above our limit of 60, so the code lies the dog down itself at speed 60 or less before calling `close()` |
 | Number of bins | at most 6 labels on the dog |
 | Camera | OV5647 (5 Mpixel, fixed focus), read with `picamera2`; the photo is asked at **640 x 480** (native mode, 4:3, whole field of view) and resized or centre-cropped to the model input; the default 2592 x 1944 photo (640 KB) is too big and too slow; about 35 cm from the object, objects only, never people |
 | Software on the dog (measured 2026-12-07) | Raspberry Pi 5, 15 GB RAM, Debian 13, Python 3.13.5, `pidog` 1.3.13, `robot_hat`, `vilib`, `picamera2`, `onnxruntime` 1.24.4, OpenCV 4.10, numpy, Flask and Pillow already installed; no Docker; internet reachable; no other program holds camera, motors or sound; port 8101 is free |
@@ -271,8 +271,9 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 5. Real yaw angles: measure on the dog and write them in `BIN_YAWS`.
 6. Dog access: the dog is in the classroom and the owner can have a time slot every school day (owner, 2026-12-05); the school is closed from 2026-12-19 to 2027-01-03, so no dog work then. The teacher agreed.
 7. Demo date: Thursday 2027-01-07 (week 4 of the guide), decided by the owner on 2026-12-05; the teacher's agreement is still to be noted.
-8. Port: the guide gives 8101 to the first student and 8102 to the second; `PORT` in `.env` holds the one the teacher assigns.
+8. Port: the guide gives 8101 to the first student and 8102 to the second; the owner reports that 8081 was agreed with the teacher in a talk (2026-12-08). `PORT` in `.env` holds the one in use (1 to 65535, else `ConfigError`); the teacher confirms it in writing in the answer to the mail.
 9. Voice file format: decided on 2026-12-07: **WAV** (the school TTS refuses MP3; `aplay` is on the dog). `VOICE_AUDIO_FORMAT=wav`. Still to check: one WAV played on the dog speaker, with the owner's "go".
+11. External LLM: the guide names the school server. The external LLM (Claude API) is only a fallback when the school server is unreachable (flag `LLM_STATUS`), receives photos of objects only, never people, and is not used for the demo decision. The demo runs with `LLM_PROVIDER=school`. The teacher is asked to accept this fallback.
 10. Is the school LLM reachable from the classroom? (`scripts/llm_status.sh check`).
 
 ## 16. Change log
@@ -285,3 +286,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-08 | v2.2 finger snaps are detected with the microphone (measured); the direction sensor hears them too and is optional (sections 11, 15) |
 | 2026-12-08 | v2.3 the teacher's 3 bins are blue, yellow, white: default colours blue, white (glass), yellow instead of green (sections 4, 15) |
 | 2026-12-08 | v2.4 the external LLM can be the Claude API (own request format, chosen from the address) or an OpenAI-compatible server (section 6) |
+| 2026-12-08 | v2.5 `PORT`, `PIDOG_MAX_SPEED`, `CAMERA=dog` and the LLM route are validated more strictly (school route needs its key; dog camera needs the dog available); lie-down speed before `close()`; open points 8 and 10 (port, external LLM acceptance) |

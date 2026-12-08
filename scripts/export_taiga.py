@@ -174,8 +174,8 @@ def missing_checks(data: dict, checks: dict, up_to_sprint: str | None = None) ->
 def write_markdown(data: dict, root: Path = ROOT) -> None:
     (root / "docs" / "taiga").mkdir(parents=True, exist_ok=True)
     (root / "specs").mkdir(exist_ok=True)
-    (root / "docs" / "taiga" / "backlog.md").write_text(render_backlog(data), encoding="utf-8")
-    (root / "specs" / "tasks.md").write_text(render_tasks_md(data, load_checks(root)), encoding="utf-8")
+    (root / "docs" / "taiga" / "backlog.md").write_text(render_backlog(data), encoding="utf-8", newline="\n")
+    (root / "specs" / "tasks.md").write_text(render_tasks_md(data, load_checks(root)), encoding="utf-8", newline="\n")
 
 
 def main() -> None:
