@@ -2,8 +2,10 @@ import contextlib
 import importlib.util
 import io
 import tempfile
+import os
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("split_dataset", ROOT / "scripts" / "split_dataset.py")
@@ -21,7 +23,8 @@ def make_raw(folder: Path, per_object=5, objects=10):
 
 
 def run(argv):
-    with contextlib.redirect_stdout(io.StringIO()):
+    clean = {k: v for k, v in os.environ.items() if k not in ("BINS", "LABELS", "BIN_COLORS", "BIN_YAWS")}   # not the owner's .env
+    with contextlib.redirect_stdout(io.StringIO()), mock.patch.dict(os.environ, clean, clear=True):
         return sd.main(argv)
 
 

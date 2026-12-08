@@ -114,29 +114,36 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(s.bins[1].speech("fr"), "Bac blanc, Verre")
 
     def test_bins_setting_groups_classes(self):
-        env = {"BINS": "red=paper,cardboard,glass;blue=pmc;white=metal", "BIN_YAWS": "blue=5"}
+        env = {"BINS": "red=paper+cardboard+glass,blue=pmc,white=metal", "BIN_YAWS": "blue=5"}
         s = config.load_settings(env, self.root, pi=False, has_webcam=True)
         self.assertEqual([b.colour for b in s.bins], ["red", "blue", "white"])
         self.assertEqual(s.bins[1].yaw, 5.0)
         self.assertEqual(s.bin_for("glass").colour, "red")
         self.assertEqual(s.bins[0].speech("en"), "Red bin, paper, cardboard and glass")
-        for bad in ("blue=paper;blue=glass;white=metal",            # same colour twice
-                    "blue=paper;yellow=paper;white=glass",          # a class in two bins
-                    "blue=paper;yellow=nothing;white=glass",        # unknown class
-                    "turquoise=paper;yellow=glass;white=metal",     # unknown colour
-                    "blue=paper;yellow=glass",                      # only two bins
-                    "blue=paper;yellow",                            # no '='
+        for bad in ("blue=paper,blue=glass,white=metal",            # same colour twice
+                    "blue=paper,yellow=paper,white=glass",          # a class in two bins
+                    "blue=paper,yellow=nothing,white=glass",        # unknown class
+                    "turquoise=paper,yellow=glass,white=metal",     # unknown colour
+                    "blue=paper,yellow=glass",                      # only two bins
+                    "blue=paper,yellow",                            # no '='
                     ):
             with self.assertRaises(config.ConfigError, msg=bad):
                 config.load_settings({"BINS": bad}, self.root, pi=False, has_webcam=True)
-        for both in ({"BINS": "blue=paper;yellow=glass;white=metal", "LABELS": "bins3"},
-                     {"BINS": "blue=paper;yellow=glass;white=metal", "BIN_COLORS": "glass=red"},
+        for both in ({"BINS": "blue=paper,yellow=glass,white=metal", "LABELS": "bins3"},
+                     {"BINS": "blue=paper,yellow=glass,white=metal", "BIN_COLORS": "glass=red"},
                      {"BIN_YAWS": "paper=3"}):      # yaws are named by colour with BINS (the default)
             with self.assertRaises(config.ConfigError, msg=str(both)):
                 config.load_settings(both, self.root, pi=False, has_webcam=True)
 
+    def test_bins_line_survives_the_shell_reading_env(self):
+        import subprocess
+        line = next(x for x in (ROOT / ".env.example").read_text().splitlines() if x.startswith("BINS="))
+        out = subprocess.run(["bash", "-c", f"set -a; {line}; set +a; printf %s \"$BINS\""], capture_output=True, text=True).stdout
+        self.assertEqual(out, line[len("BINS="):])
+        self.assertEqual(len(config.parse_bins(out, config.load_labels(ROOT))), 3)
+
     def test_class_without_bin_folds_or_is_not_sure(self):
-        s = config.load_settings({"BINS": "blue=paper;yellow=plastic,metal;white=glass"}, self.root, pi=False, has_webcam=True)
+        s = config.load_settings({"BINS": "blue=paper,yellow=plastic+metal,white=glass"}, self.root, pi=False, has_webcam=True)
         self.assertEqual(s.bin_for("cardboard").colour, "blue")      # no cardboard bin: cardboard goes with paper
         self.assertEqual(s.bin_for("paper").colour, "blue")
         self.assertIsNone(s.bin_for("food"))                         # not a treated waste: "I am not sure"

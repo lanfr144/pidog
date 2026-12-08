@@ -37,7 +37,7 @@ the Pi and the flag is `available` (implemented in `src/pidog_recycling/config.p
 
 ## 4. Categories and bins
 
-The bins and the classes are settings, not code: `BINS` in `.env` (`BINS=blue=paper,cardboard;white=glass;yellow=plastic,metal`), `BIN_YAWS`, `CONF_THRESHOLDS`; the catalogue of the classes is `labels.json`. A **bin** has a colour and one or several **classes** (kinds of waste). The classifier learns the **classes** (finer than the bins); the dog says and points at the **bin** of the recognised class. Default: 3 bins, left to right as seen from the dog.
+The bins and the classes are settings, not code: `BINS` in `.env` (`BINS=blue=paper+cardboard,white=glass,yellow=plastic+metal`), `BIN_YAWS`, `CONF_THRESHOLDS`; the catalogue of the classes is `labels.json`. A **bin** has a colour and one or several **classes** (kinds of waste). The classifier learns the **classes** (finer than the bins); the dog says and points at the **bin** of the recognised class. Default: 3 bins, left to right as seen from the dog.
 
 | Bin (colour) | Classes in this bin | Spoken name | Yaw (computed, 12 cm bins at 35 cm) |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Every setting is an environment variable (names in `.env.example`). Order of pri
 | `GESTURE` | `sim`, `dog`, `arm` | `dog` on the Pi when available, else `sim` |
 | `PORT` | number | 8101 |
 | `CONF_THRESHOLD` | 0..1 | 0.80 (starting value, tuned on validation photos) |
-| `BINS` | `colour=class,class;colour=class...`, 3 to 11 bins (at most 6 on the dog), each class in one bin, no duplicate colour | `blue=paper,cardboard;white=glass;yellow=plastic,metal` |
+| `BINS` | `colour=class+class,colour=class...` (bins separated by a comma, classes of a bin by a plus: safe when the shell reads `.env`), 3 to 11 bins (at most 6 on the dog), each class in one bin, no duplicate colour | `blue=paper+cardboard,white=glass,yellow=plastic+metal` |
 | `LABELS`, `BIN_COLORS` | the old way, one bin per class (preset or list of class ids, `class=colour` pairs); empty when `BINS` is used | empty |
 | `BIN_YAWS` | `colour=degrees` pairs (`class=degrees` with `LABELS`), within `PIDOG_HEAD_YAW_LIMIT` | empty = computed from the number of bins |
 | `CONF_THRESHOLDS` | `class=limit` pairs, 0..1 | empty = `CONF_THRESHOLD` for every class |

@@ -141,18 +141,19 @@ class Bin:
 
 
 def parse_bins(text: str, cat: dict) -> list:
-    """'blue=paper,cardboard;yellow=plastic,metal' -> [('blue', ['paper', 'cardboard']), ('yellow', ['plastic', 'metal'])]."""
+    """'blue=paper+cardboard,yellow=plastic+metal' -> [('blue', ['paper', 'cardboard']), ('yellow', ['plastic', 'metal'])].
+    Bins are separated by a comma, the classes of a bin by a plus: no character the shell treats specially, so `. ./.env` keeps the line whole."""
     known = {x["id"] for x in cat["labels"]}
     out = []
-    for item in (text or "").split(";"):
+    for item in (text or "").split(","):
         item = item.strip()
         if not item:
             continue
         colour, sep, classes = item.partition("=")
         colour = colour.strip()
-        ids = [c.strip() for c in classes.split(",") if c.strip()]
+        ids = [c.strip() for c in classes.split("+") if c.strip()]
         if not sep or not colour or not ids:
-            raise ConfigError(f"BINS: {item!r} is not of the form colour=class,class")
+            raise ConfigError(f"BINS: {item!r} is not of the form colour=class+class")
         if colour not in cat["colours"]:
             raise ConfigError(f"BINS: colour {colour!r} unknown; known: {sorted(cat['colours'])}")
         unknown = [c for c in ids if c not in known]
@@ -165,7 +166,7 @@ def parse_bins(text: str, cat: dict) -> list:
 def build_bins_and_labels(env, yaw_limit: float, root: Path = ROOT, dog: bool = False) -> tuple:
     """(bins, labels): the bins from left to right and the active classes.
 
-    BINS=blue=paper,cardboard;yellow=plastic,metal;white=glass  (a bin has a colour and one or several classes), or the old way
+    BINS=blue=paper+cardboard,yellow=plastic+metal,white=glass  (a bin has a colour and one or several classes), or the old way
     LABELS (+ BIN_COLORS): one bin per class. Neither set: labels.json "default_bins". BIN_YAWS: colour=degrees (BINS) or class=degrees (LABELS).
     """
     cat = load_labels(root)

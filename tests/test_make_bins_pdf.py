@@ -42,7 +42,8 @@ class BinsPdf(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "x.pdf"
             old = dict(os.environ)
-            os.environ.pop("LABELS", None)
+            for name in ("LABELS", "BINS", "BIN_COLORS", "BIN_YAWS"):
+                os.environ.pop(name, None)
             try:
                 self.assertEqual(mb.main(["--out", str(out)]), 0)
             finally:

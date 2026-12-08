@@ -96,7 +96,7 @@ class FetchTests(unittest.TestCase):
         self.assertIn("trashnet,trash,trashnet/trash/tn-trash1.jpg,,MIT", (ext / "manifest.csv").read_text())  # trash is not in realwaste9
 
     def test_no_cardboard_bin_cardboard_goes_with_paper(self):
-        os.environ["BINS"] = "blue=paper;yellow=plastic,metal;white=glass"
+        os.environ["BINS"] = "blue=paper,yellow=plastic+metal,white=glass"
         code, out = self.run_main()
         self.assertEqual(code, 0, out)
         rows = (self.dir / "data" / "external" / "manifest.csv").read_text()

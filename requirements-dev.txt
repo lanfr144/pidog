@@ -1,0 +1,3 @@
+# Tests and development on the PC: the application plus pytest (some tests use it).
+-r requirements-pc.txt
+pytest
