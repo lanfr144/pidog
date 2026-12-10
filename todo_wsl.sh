@@ -40,7 +40,7 @@ step_check() {
 step_copy() {
   hr "copy: project files to the dog ($R)"
   pi_ssh "mkdir -p '$R/scripts' '$R/dog_photos'"
-  for f in todo_pidog.sh scripts/dog_hello.py scripts/dog_head.py; do
+  for f in todo_pidog.sh scripts/dog_parts.py scripts/dog_hello.py scripts/dog_head.py; do
     if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/"; else echo "skip (not found): $f"; fi
   done
   [ -f scripts/check_prereqs.py ] && pi_scp scripts/check_prereqs.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_prereqs.py"

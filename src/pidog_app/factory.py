@@ -36,9 +36,19 @@ def create_pidog(force_mock: bool | None = None, verbose: bool = True, **kwargs:
     Variables d'environnement supportées :
     - `PIDOG_MOCK=1` : force le mode simulation même sur Raspberry Pi.
     - `PIDOG_MOCK=0` : force le vrai `Pidog` (échoue si le matériel est absent).
+
+    SÉCURITÉ (2026-12-10) : un servo d'une patte est grillé. `Pidog()` envoie des angles aux 8 servos des pattes
+    à son démarrage et `close()` couche le chien : le vrai `Pidog` est donc REFUSÉ tant que `PIDOG_LEGS_OK=1`
+    n'est pas posé. Pour la tête et la queue seules, utiliser `scripts/dog_parts.py`.
     """
     if _should_use_mock(force_mock):
         return MockPidog(verbose=verbose, **kwargs)
+
+    if os.environ.get("PIDOG_LEGS_OK", "").strip() != "1":
+        raise RuntimeError(
+            "Vrai Pidog() refusé : un servo de patte est grillé et Pidog() commande les pattes. "
+            "Tête/queue : scripts/dog_parts.py. Si le servo est remplacé : PIDOG_LEGS_OK=1 (accord du propriétaire)."
+        )
 
     from pidog import Pidog  # Import tardif pour ne pas bloquer hors Raspberry Pi
 

@@ -89,3 +89,9 @@ def test_sound_direction_simulation(dog: MockPidog) -> None:
     dog.set_simulated_sound_direction(90)
     assert dog.ears.isdetected()
     assert dog.ears.read() == 90
+
+
+def test_real_pidog_is_refused_while_a_leg_servo_is_burnt(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("PIDOG_LEGS_OK", raising=False)
+    with pytest.raises(RuntimeError, match="refusé"):
+        create_pidog(force_mock=False, verbose=False)

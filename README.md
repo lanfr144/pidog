@@ -47,4 +47,4 @@ UVC/V4L2 drivers: use `CAMERA=folder` meanwhile.
 - Commits: `TG-<ref> short text` (ref = Taiga number). Version tags `X.Y.Z` (1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2.0.0 demo).
 - All text files use LF, no CR (`.gitattributes`). Develop in WSL, in the Linux file system (not `/mnt/c`).
 - No secret in Git. Everything configurable is in `.env`.
-- The dog: ask the owner first; `scripts/pidog_status.sh get`; no movement without an explicit "go". Speed <= 60, yaw -35..35, pitch -20..20, dog ends lying down.
+- The dog: ask the owner first; `scripts/pidog_status.sh get`; no movement without an explicit "go". Speed <= 60, yaw -35..35, pitch -20..20; the legs never move (one leg servo is burnt): head and tail only, through `scripts/dog_parts.py`, never `Pidog()`.

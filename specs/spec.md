@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: v2.7 2026-12-10. v2.6 was accepted by the teacher on 2026-12-10 (mail: the five points of his first review are fixed, the printed bins blue, yellow and white are taken, grading 3.5/4); v2.7 adds the demo-day rule for the LLM (setting `DEMO`, AC-21) (TG-42). Taiga: story #37 and the stories it points to.
+Status: v2.8 2026-12-10. v2.8: one leg servo of the dog is burnt (owner, 2026-12-10): the legs never move, the dog is put in place by hand, head and tail only (sections 3, 5, 14, AC-04, AC-07). Before: v2.7 2026-12-10. v2.6 was accepted by the teacher on 2026-12-10 (mail: the five points of his first review are fixed, the printed bins blue, yellow and white are taken, grading 3.5/4); v2.7 adds the demo-day rule for the LLM (setting `DEMO`, AC-21) (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -19,7 +19,7 @@ human give the right answer. Objects only, never people.
 | `aucun` | state of the locator when the background is empty: it is NOT a label and NOT a decision, nothing is logged for it |
 | probability | the classifier's score for a label, 0..1, shown as a percentage |
 | limit (threshold) | the minimum probability for a bin; one per bin, in `.env` |
-| start position | the dog lying down, head straight (the dog MAY sit during an exercise so the camera is higher) |
+| start position | the dog placed by hand (lying down or sitting), head straight; the legs never move (one leg servo is burnt) |
 | reset | go back to the start position |
 | actuator | what carries out a decision: the dog (the real dog, or a mock dog in simulation) or the robot arm (web call) |
 | a named pipe | `.lgd-nfy*` file that `lgpio` creates in the current folder (French: un fichier pipe nommé) |
@@ -64,7 +64,7 @@ Then the dog turns its head to the yaw of B, says the bin name (e.g. "Bac jaune,
 ### 5.2 Not sure
 Given an object is centred and the best label L has p < limit(L),
 When the decision is taken,
-Then the dog tilts its head (`tilting_head_left`, as Buddy does) and says it is not sure, nothing is pointed at, the page shows the best label and p, and the log entry has decision `inconnu`.
+Then the dog tilts its head (a roll of the head servo, angle to calibrate on the dog; the library action `tilting_head_left` also moves the legs and is not used) and says it is not sure, nothing is pointed at, the page shows the best label and p, and the log entry has decision `inconnu`.
 (With `UNSURE_POLICY=residual` the doubt goes to the black bin instead; default `ask`.)
 
 ### 5.3 No object
@@ -82,7 +82,7 @@ The centring is done by head movement only, in simulation too: the mock dog rece
 ### 5.5 Reset to the start position
 Given any state,
 When the owner snaps fingers twice, or presses `Esc`, or presses the web button,
-Then the same function `reset_position()` runs: current gesture stops, head straight, dog lying down.
+Then the same function `reset_position()` runs: current gesture stops, head straight, tail centred (the legs are not commanded).
 Fallback if finger snaps cannot be detected: `Esc` and the web button are enough for the demo.
 
 ### 5.6 Log
@@ -202,11 +202,11 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 |---|---|
 | Speed | never above 60 (`clamp_speed`) |
 | Head yaw / pitch | -35..35 / -20..20 |
-| Tilt for "not sure" | library action `tilting_head_left` (as Buddy); no free roll angle |
-| Start / end | lying down; the dog MAY sit during an exercise; ends lying down (`close()` of the library) |
+| Tilt for "not sure" | roll of the head servo through `scripts/dog_parts.py` (angle to calibrate); the library action `tilting_head_left` is not used |
+| Start / end | placed by hand; the legs never move; the program ends with head and tail centred |
 | Gestures | head turn (also for centring, section 5.4), tilt, tail wag only; no walking |
 | Voice | files made once on the laptop with the school model `school-tts` (voice such as `male-french`), one per active label; the school TTS answered WAV and refused MP3 in the teacher's test, so the format is `VOICE_AUDIO_FORMAT=wav` or `mp3`, decided by the Monday test (`scripts/check_tts.py` on the PC; `aplay` and `mpg123` on the Pi, `command -v`); played with `aplay -q` (WAV) or `mpg123 -q` (MP3), no key and no `sudo` on the Pi; the library `speak()` needs `sudo` and is not used |
-| Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly; the library `close()` and `stop_and_lie()` lie down at speed 85, above our limit of 60, so the code lies the dog down itself at speed 60 or less before calling `close()` |
+| Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly; `Pidog()`, `close()` and `stop_and_lie()` command the legs (and lie down at speed 85, above our limit of 60): they are not used on the real dog; head and tail are driven with `robot_hat.Robot` (`scripts/dog_parts.py`) and the real `Pidog()` is refused by `create_pidog()` unless `PIDOG_LEGS_OK=1` (servo replaced, owner agrees) |
 | Number of bins | at most 6 bins on the dog |
 | Camera | OV5647 (5 Mpixel, fixed focus), read with `picamera2`; the photo is asked at **640 x 480** (native mode, 4:3, whole field of view) and resized or centre-cropped to the model input; the default 2592 x 1944 photo (640 KB) is too big and too slow; about 35 cm from the object, objects only, never people |
 | Software on the dog (measured 2026-12-07) | Raspberry Pi 5, 15 GB RAM, Debian 13, Python 3.13.5, `pidog` 1.3.13, `robot_hat`, `vilib`, `picamera2`, `onnxruntime` 1.24.4, OpenCV 4.10, numpy, Flask and Pillow already installed; no Docker; internet reachable; no other program holds camera, motors or sound; port 8101 is free |
@@ -241,10 +241,10 @@ A story is accepted when its criteria below are met on the PC and, for the dog c
 | AC-01 | With `p >= limit(L)` the decision is L; with `p < limit(L)` it is `inconnu`; the page shows the label and p as a percentage | 5.1, 5.2 | unit tests on the decision function | same code, dog tilts head |
 | AC-02 | Each class can have its own limit (`CONF_THRESHOLDS`); an empty limit falls back to `CONF_THRESHOLD`; a value outside 0..1 stops the start with `ConfigError` | 5.10 | unit tests (`test_config`) | `check_prereqs.py` on the Pi |
 | AC-03 | A sure decision turns the head to the yaw of the bin (default 3 bins: -19, 0, +19; computed from the number of bins), says the bin name, wags the tail and returns to the start position within 10 s | 5.1 | console line `[SIM]` and head drawn on the page | owner "go", head, voice, tail |
-| AC-04 | Not sure: head tilt (`tilting_head_left`) and "not sure" said; nothing pointed at; log decision `inconnu` | 5.2 | unit test and `[SIM]` line | owner "go" |
+| AC-04 | Not sure: head tilt (roll of the head) and "not sure" said; nothing pointed at; log decision `inconnu` | 5.2 | unit test and `[SIM]` line | owner "go" |
 | AC-05 | No object (`aucun`): no gesture, no sound, and no log entry and no photo saved | 5.3 | test with an empty-background photo: `log.jsonl` unchanged | same |
 | AC-06 | Safety limits: speed <= 60, yaw -35..35, pitch -20..20; `.env` can only lower them (above gives `ConfigError`); a pose beyond a limit is refused, not clipped silently | 11 | unit tests `test_safety_limits_can_only_be_lowered` | read the limits in the start log line |
-| AC-07 | `Esc` or the reset button brings the head back to the start position; the dog ends lying down, also after Ctrl+C | 5.5, 11 | simulation test | owner "go", dog lies down |
+| AC-07 | `Esc` or the reset button brings the head back to the start position; head and tail end centred, also after Ctrl+C; no leg command is ever sent | 5.5, 11 | simulation test and `tests/test_no_legs.py` | owner "go", head and tail centre |
 | AC-08 | Each decision adds one line to `logs/log.jsonl` with photo, date, dog decision, label and p; the page shows the log with the photo | 5.6, 8 | unit test on the format, page check | same, photo from the dog camera |
 | AC-09 | A human answer writes `human_label` and `corrected_at` in the log and saves the photo under `data/corrections/<label>/` | 5.7 | unit test and page check | same |
 | AC-10 | `scripts/export_dataset.py` (sprint 4) writes `dataset_export/<label>/<id>.jpg` and `manifest.csv` from entries with a `human_label` only; running it twice gives the same result | 5.8 | unit test on a temporary folder | not applicable |
@@ -293,3 +293,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-08 | v2.5 `PORT`, `PIDOG_MAX_SPEED`, `CAMERA=dog` and the LLM route are validated more strictly (school route needs its key; dog camera needs the dog available); lie-down speed before `close()`; open points 8 and 11 (port 8101, external LLM acceptance) |
 | 2026-12-08 | v2.6 a bin has a colour and one or several classes (`BINS`); the classifier learns the classes; no cardboard bin: cardboard goes with paper; a class in no bin is "not sure"; `inconnu` is trained with the other public photos (sections 4, 5, 6, 12, AC-18) |
 | 2026-12-10 | v2.7 the teacher accepted v2.6 (3.5/4) and the external LLM for tests only; demo day uses the school servers only: setting `DEMO`, AC-21, open point 11 closed (sections 6, 15) |
+| 2026-12-10 | v2.8 one leg servo is burnt: the legs never move; the dog is placed by hand; head and tail only through `robot_hat.Robot` (`scripts/dog_parts.py`); the real `Pidog()` is refused (`PIDOG_LEGS_OK`); tilt for "not sure" by the head roll servo; AC-04 and AC-07 reworded (sections 3, 5, 14) |

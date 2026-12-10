@@ -1,76 +1,55 @@
 #!/usr/bin/env python3
-"""PiDog hardware smoke test: wag the tail, then bark 3 times.
+"""PiDog hardware smoke test: wag the tail, then bark 3 times with a small nod. The legs never move.
 
-Run it ON THE PI, in a normal ssh session (not as a one-line `ssh host "python ..."`),
-with the dog on the floor and Buddy stopped:
+Run it ON THE PI, in a normal ssh session (not as a one-line `ssh host "python ..."`), with Buddy stopped:
 
     python3 dog_hello.py            # dry run: prints what it would do, nothing moves
-    python3 dog_hello.py --go       # really moves the dog
+    python3 dog_hello.py --go       # really moves the tail and the head
 
-Safety (rules of the Student Guide):
+Safety: one servo of a leg is burnt (2026-12-10), so this script does not create `Pidog()` (it would send angles to the legs when it
+starts and `close()` would lie the dog down). Head and tail only, through `dog_parts.py`:
   - speed never above 60, head yaw -35..35, head pitch -20..20
-  - no leg walking, only tail and head; the dog stays in its start pose
   - refuses to start if Buddy (main.py) or another app.py is running
-  - always closes the dog cleanly, also on Ctrl+C
+  - head and tail go back to the centre at the end, also on Ctrl+C
+The bark is the sound file of the SunFounder library played with `mpg123 -q`.
 """
-import subprocess
 import sys
 import time
 
-SPEED_MAX = 60
-YAW_LIMIT, PITCH_LIMIT = 35, 20
+import dog_parts as dp
+
 WAG_STEPS, WAG_SPEED = 6, 55
-BARKS, BARK_SOUND = 3, "single_bark_1"
+BARKS = 3
 HEAD_SPEED = 55
-
-
-def clamp_speed(speed):
-    return min(int(speed), SPEED_MAX)
-
-
-def clamp_head(yaw, roll, pitch):
-    return [max(-YAW_LIMIT, min(YAW_LIMIT, yaw)), roll, max(-PITCH_LIMIT, min(PITCH_LIMIT, pitch))]
-
-
-def other_programs_running():
-    """Return the command lines of Buddy / other apps that would use the motors."""
-    out = subprocess.run(["pgrep", "-af", r"main\.py|app\.py"], capture_output=True, text=True).stdout
-    return [l for l in out.splitlines() if "dog_hello" not in l and "pgrep" not in l]
 
 
 def main(go):
     if go:
-        busy = other_programs_running()
+        busy = dp.other_programs_running("dog_hello")
         if busy:
             print("STOP: another program seems to use the dog:")
             for line in busy:
                 print("  ", line)
             print("Stop Buddy first (button 'Send Buddy to sleep') and check nobody else uses the dog.")
             return 2
-        from pidog import Pidog
-        dog = Pidog()
+        dog = dp.HeadTail()
     else:
         dog = None
 
     def act(msg, fn=None):
-        print(("[GO] " if go else "[DRY] ") + msg)
+        print(("[GO] " if go else "[DRY] ") + msg + " (legs not used)")
         if go and fn:
             fn()
 
     try:
         time.sleep(0.5)
-        act("wag tail x%d, speed %d" % (WAG_STEPS, WAG_SPEED),
-            lambda: (dog.do_action("wag_tail", step_count=WAG_STEPS, speed=clamp_speed(WAG_SPEED)),
-                     dog.wait_all_done()))
+        act("wag tail x%d, speed %d" % (WAG_STEPS, dp.clamp_speed(WAG_SPEED)),
+            lambda: dog.wag(WAG_STEPS, WAG_SPEED))
         for i in range(1, BARKS + 1):
-            up = clamp_head(0, 0, PITCH_LIMIT)
-            act("bark %d/%d: head up %s + sound '%s'" % (i, BARKS, up, BARK_SOUND),
-                lambda up=up: (dog.head_move([up], immediately=True, speed=clamp_speed(HEAD_SPEED)),
-                               dog.speak(BARK_SOUND), dog.wait_head_done()))
+            act("bark %d/%d: head up %d degrees + bark sound" % (i, BARKS, dp.PITCH_LIMIT),
+                lambda: (dog.head_to(0, dp.PITCH_LIMIT, HEAD_SPEED), print("  sound played" if dp.bark() else "  no sound: file or mpg123 missing")))
             time.sleep(0.15)
-            act("bark %d/%d: head back to centre" % (i, BARKS),
-                lambda: (dog.head_move([clamp_head(0, 0, 0)], immediately=True, speed=clamp_speed(HEAD_SPEED)),
-                         dog.wait_head_done()))
+            act("bark %d/%d: head back to centre" % (i, BARKS), lambda: dog.head_to(0, 0, HEAD_SPEED))
             time.sleep(0.6)
         print("Done.")
         return 0
@@ -79,12 +58,7 @@ def main(go):
         return 130
     finally:
         if dog is not None:
-            try:
-                dog.tail_stop()
-                dog.head_move([[0, 0, 0]], immediately=True, speed=clamp_speed(HEAD_SPEED))
-                dog.wait_all_done()
-            finally:
-                dog.close()
+            dog.centre(HEAD_SPEED)
 
 
 if __name__ == "__main__":

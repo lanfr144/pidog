@@ -7,7 +7,7 @@
 #   - Only when the dog is available (PIDOG_STATUS = available on the PC) and the owner is present.
 #   - Steps marked [READ-ONLY] change nothing and move nothing.
 #   - Steps marked [MOVES] move the dog: owner present, dog on the floor, free space, hand ready.
-#   - Speed never above 60; head yaw -35..35, pitch -20..20; clean stop (dog lying down).
+#   - Speed never above 60; head yaw -35..35, pitch -20..20; legs never commanded (one servo burnt): head and tail only, head and tail centred at the end.
 #   - No password in a command or a file. sudo asks for the password in the terminal: type it by hand.
 #   - Nothing is installed here: if something is missing, write it in the report and ask the teacher.
 # If you get "\r: command not found", the file has Windows line endings:  sed -i 's/\r$//' todo_pidog.sh
@@ -201,13 +201,14 @@ step_hello_dry() {  # [READ-ONLY] simulation only
 }
 
 step_hello_go() {  # [MOVES]
-  hr "hello-go: REAL movement (tail x6, 3 barks)"
+  hr "hello-go: REAL movement of head and tail (tail x6, 3 barks); the legs are not commanded"
   echo "Owner present? Dog on the floor, free space, hand ready? Type 'go' to continue:"
   read -r a; [ "$a" = "go" ] || { echo "cancelled"; return 1; }
   f=./dog_hello.py; [ -f "$f" ] || f=scripts/dog_hello.py
-  # sudo is needed for the library sound (speak). The password is typed here, never written anywhere.
-  sudo "$PY" "$f" --go
-  echo "Questions: did you HEAR the barks? Did the tail wag? Did the dog lie down at the end? (write the answers in the report)"
+  # No sudo: the bark is played with mpg123, and the script never creates Pidog() (legs). If the servos say
+  # "Permission denied" (I2C), stop and tell the project owner instead of adding sudo by guess.
+  "$PY" "$f" --go
+  echo "Questions: did you HEAR the barks? Did the tail wag? Did head and tail go back to the centre? (write the answers in the report)"
 }
 
 step_all_readonly() { step_info; step_procs; step_packages; step_versions; step_audio; step_api; step_camera; step_prereqs; }

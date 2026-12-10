@@ -72,7 +72,7 @@ Versions (tags): 1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2
 | centring | fake locator, `[SIM]` head moves (AC-17) | head moves with owner "go", photo after centring |
 | labels and flags | unit tests `test_config`, `test_check_llm` (AC-18, AC-19) | `scripts/monday.sh` read-only tests |
 | datasets | `test_fetch_datasets` with fake zips (AC-20) | not applicable |
-| reset | `Esc`, button | snaps (if possible), `Esc`, button; dog ends lying down |
+| reset | `Esc`, button | snaps (if possible), `Esc`, button; head and tail centred, legs not commanded |
 | log and correction | corrected photo appears under its label | same |
 
 Acceptance criteria AC-01 to AC-20 (spec section 13) are the checklist of these tests; the weekly review ticks them.
@@ -87,10 +87,10 @@ Before the specs existed, a first WSL simulator of the PiDog API was written: `M
 
 The guide asks for: items the dog has never seen, 1 minute on how the classifier was trained and what to improve, and the comparison of the two students' accuracies.
 
-1. Start: dog lying down, page open on the PC (30 s).
+1. Start: dog placed by hand, page open on the PC (30 s).
 2. Items never seen, chosen by the teacher: the dog turns, says the bin, wags (1 min 30).
 3. An unclear item: the dog tilts its head and says it is not sure; correct it in the page (45 s).
-4. Press reset (snaps or `Esc`); the dog lies down (15 s).
+4. Press reset (snaps or `Esc`); head and tail go back to the centre (15 s).
 5. How it was trained (1 min): data, split by object, precision/recall per bin, limit per bin, what I would improve.
 6. Comparison with the other student's accuracy and with the school model (45 s).
 7. Questions: the teacher picks any part of the code; every line that moves a motor can be explained.
