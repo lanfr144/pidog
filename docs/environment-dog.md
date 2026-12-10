@@ -44,6 +44,14 @@ scp -i "$PIDOG_SSH_KEY" scripts/pidog_status.sh PIDOG_STATUS "$PIDOG_SSH_USER@$P
 ssh -i "$PIDOG_SSH_KEY" "$PIDOG_SSH_USER@$PIDOG_HOST" "cd '$R' && mv scripts/PIDOG_STATUS . && bash scripts/pidog_status.sh get"
 ```
 
+## Hardware fault (owner, 2026-12-10)
+
+One servo motor of the dog is burnt: **the legs must not move** (no walking, no lying down by script). Only the head, the tail, the
+voice (`mpg123`) and the camera are used. Which servo is burnt is not recorded yet (owner to say). Open points:
+- does `Pidog()` send angles to the leg servos when it starts? (read `pidog.py` on the dog); until it is known, `dog_hello.py --go` and `dog_head.py --go` are not run;
+- `dog_hello.py` ends with the dog lying down and the spec asks to lie down at a speed of 60 or less before `close()`: both must change if the legs may not move (spec and TG-159 check to review);
+- the demo only needs the head, the tail and the voice (spec 3): no leg movement is required.
+
 Everything above can be run from the PC with `todo_wsl.sh` (steps `check`, `readonly`, `audio`, `camera`, `remote <step>`).
 
 SunFounder pidog upstream commit used: cee4bff0874641143c1dad101a40ba88897a4c20 (2026-09-11)
