@@ -1,0 +1,3973 @@
+[
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307607265824,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:07.300Z",
+    "description": "**Goal:** a reproducible PC environment (WSL Ubuntu 24.04) for developing and simulating the recycling helper.\n\n**Acceptance criteria**\n- `/usr/bin/python3` imports `robot_hat` and `pidog` (needs `python3-smbus`, `python3-lgpio`).\n- `vilib` failing on `picamera2` is documented as expected on the PC.\n- All work runs from a Linux folder (`~/pidog`), never from `/mnt/c` (lgpio creates a named pipe).\n- `scripts/check_pidog.sh` reports no missing requirement except the documented Pi-only ones.\n\n**Validation:** PC only.",
+    "description_html": "<p><strong>Goal:</strong> a reproducible PC environment (WSL Ubuntu 24.04) for developing and simulating the recycling helper.</p>\n<p><strong>Acceptance criteria</strong><br>\n- <code>/usr/bin/python3</code> imports <code>robot_hat</code> and <code>pidog</code> (needs <code>python3-smbus</code>, <code>python3-lgpio</code>).<br>\n- <code>vilib</code> failing on <code>picamera2</code> is documented as expected on the PC.<br>\n- All work runs from a Linux folder (<code>~/pidog</code>), never from <code>/mnt/c</code> (lgpio creates a named pipe).<br>\n- <code>scripts/check_pidog.sh</code> reports no missing requirement except the documented Pi-only ones.</p>\n<p><strong>Validation:</strong> PC only.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#5E81AC",
+        "id": 15,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 1,
+        "subject": "[EP1] Environment setup (PC and PiDog)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 127,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307607300756,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:37.029Z",
+    "neighbors": {
+      "next": {
+        "id": 128,
+        "ref": 15,
+        "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
+      },
+      "previous": null
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 9,
+    "sprint_order": 1796307607265882,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can set up the development environment on my PC (WSL) so that I can build and test without the dog",
+    "swimlane": null,
+    "tags": [
+      [
+        "env",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "sdd",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307609882767,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:09.907Z",
+    "description": "**Goal:** my own folder and virtual environment on the Pi, without touching the other student's files.\n\n**Acceptance criteria**\n- Nobody is using the dog before I start (`ps aux | grep -E \"main.py|app.py\"`).\n- `~/projects/lanfr144` exists; venv created with `--system-site-packages`.\n- `pip install -r requirements-dog.txt` succeeds.\n- `pidog`, `cv2`, `onnxruntime`, `picamera2` import on the Pi.\n- The school AI server is reachable from the Pi (or the teacher is told).\n- Result recorded in `docs/environment-dog.md`.\n\n**Validation:** dog (read-only checks first).\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Goal:</strong> my own folder and virtual environment on the Pi, without touching the other student's files.</p>\n<p><strong>Acceptance criteria</strong><br>\n- Nobody is using the dog before I start (<code>ps aux | grep -E \"main.py|app.py\"</code>).<br>\n- <code>~/projects/lanfr144</code> exists; venv created with <code>--system-site-packages</code>.<br>\n- <code>pip install -r requirements-dog.txt</code> succeeds.<br>\n- <code>pidog</code>, <code>cv2</code>, <code>onnxruntime</code>, <code>picamera2</code> import on the Pi.<br>\n- The school AI server is reachable from the Pi (or the teacher is told).<br>\n- Result recorded in <code>docs/environment-dog.md</code>.</p>\n<p><strong>Validation:</strong> dog (read-only checks first).</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#5E81AC",
+        "id": 15,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 1,
+        "subject": "[EP1] Environment setup (PC and PiDog)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 128,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307609907470,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:37.658Z",
+    "neighbors": {
+      "next": {
+        "id": 129,
+        "ref": 22,
+        "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync"
+      },
+      "previous": {
+        "id": 127,
+        "ref": 9,
+        "subject": "As a student, I can set up the development environment on my PC (WSL) so that I can build and test without the dog"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 15,
+    "sprint_order": 1796307609882821,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there",
+    "swimlane": null,
+    "tags": [
+      [
+        "env",
+        null
+      ],
+      [
+        "dog",
+        null
+      ],
+      [
+        "sdd",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307612614938,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:12.638Z",
+    "description": "**Acceptance criteria**\n- Remote `https://github.com/lanfr144/pidog.git` configured; `.gitignore` covers `.env`, `.venv`, lgpio `.lgd-nfy*`, caches.\n- The cloned SunFounder library lives outside the repo (`~/sunfounder-pidog`).\n- `scripts/export_taiga.py` exports epics, user stories and tasks to `docs/taiga/` (JSON + Markdown).\n- A Taiga export is committed after every change of scope.\n- Commit messages reference the Taiga task (`#ref`).\n- `.gitattributes` forces LF line endings (no CR) for all text files: development is done in WSL.\n\n**Validation:** PC.\n\n**Commit rule:** every commit message starts with `TG-<taiga ref>` (example: `TG-123 PiDog Prerequisite Setup.`). Taiga has no hook here, so the task is updated **by hand** at each commit (status + comment with the commit hash).\n**Version tags:** `MAJOR.MINOR.PATCH`, e.g. `1.0.0` (annotated tags). See the wiki page \"home\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Remote <code>https://github.com/lanfr144/pidog.git</code> configured; <code>.gitignore</code> covers <code>.env</code>, <code>.venv</code>, lgpio <code>.lgd-nfy*</code>, caches.<br>\n- The cloned SunFounder library lives outside the repo (<code>~/sunfounder-pidog</code>).<br>\n- <code>scripts/export_taiga.py</code> exports epics, user stories and tasks to <code>docs/taiga/</code> (JSON + Markdown).<br>\n- A Taiga export is committed after every change of scope.<br>\n- Commit messages reference the Taiga task (<code>#ref</code>).<br>\n- <code>.gitattributes</code> forces LF line endings (no CR) for all text files: development is done in WSL.</p>\n<p><strong>Validation:</strong> PC.</p>\n<p><strong>Commit rule:</strong> every commit message starts with <code>TG-&lt;taiga ref&gt;</code> (example: <code>TG-123 PiDog Prerequisite Setup.</code>). Taiga has no hook here, so the task is updated <strong>by hand</strong> at each commit (status + comment with the commit hash).<br>\n<strong>Version tags:</strong> <code>MAJOR.MINOR.PATCH</code>, e.g. <code>1.0.0</code> (annotated tags). See the wiki page \"home\".</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#5E81AC",
+        "id": 15,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 1,
+        "subject": "[EP1] Environment setup (PC and PiDog)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 129,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307612638927,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-05T08:19:42.241Z",
+    "neighbors": {
+      "next": {
+        "id": 130,
+        "ref": 28,
+        "subject": "As a student, I can see whether the PiDog is available via a flag file so that the app picks PC or dog mode and we do not collide"
+      },
+      "previous": {
+        "id": 128,
+        "ref": 15,
+        "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 22,
+    "sprint_order": 1796307612614993,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync",
+    "swimlane": null,
+    "tags": [
+      [
+        "git",
+        null
+      ],
+      [
+        "taiga",
+        null
+      ],
+      [
+        "sdd",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 4,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307621431918,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:21.457Z",
+    "description": "**Goal:** a simple witness file: PiDog available / not available. Two students share one dog and only one program may use camera and motors at a time.\n\n**Acceptance criteria**\n- One flag file named `PIDOG_STATUS` at the root of the Git repository (the \"home\" of the repo), with the value `available` or `unavailable`; missing or unreadable means `unavailable` (safe default).\n- The file name is listed in `.gitignore`: the status is local to each machine (PC and Pi) and never committed.\n- The app logs which mode it chose (PC simulation or dog) at startup.\n- The flag never moves the dog by itself: real movement still needs `CAMERA=dog GESTURE=dog` and the owner's approval.\n- On the Pi the same file lives at the root of my own copy of the repo (`~/projects/lanfr144/...`), never in the other student's folder.\n\n**Decision (owner, 2026-12-03):** the flag file is in the root of the Git repository and its name is in `.gitignore`.\n\n**Validation:** PC and dog.",
+    "description_html": "<p><strong>Goal:</strong> a simple witness file: PiDog available / not available. Two students share one dog and only one program may use camera and motors at a time.</p>\n<p><strong>Acceptance criteria</strong><br>\n- One flag file named <code>PIDOG_STATUS</code> at the root of the Git repository (the \"home\" of the repo), with the value <code>available</code> or <code>unavailable</code>; missing or unreadable means <code>unavailable</code> (safe default).<br>\n- The file name is listed in <code>.gitignore</code>: the status is local to each machine (PC and Pi) and never committed.<br>\n- The app logs which mode it chose (PC simulation or dog) at startup.<br>\n- The flag never moves the dog by itself: real movement still needs <code>CAMERA=dog GESTURE=dog</code> and the owner's approval.<br>\n- On the Pi the same file lives at the root of my own copy of the repo (<code>~/projects/lanfr144/...</code>), never in the other student's folder.</p>\n<p><strong>Decision (owner, 2026-12-03):</strong> the flag file is in the root of the Git repository and its name is in <code>.gitignore</code>.</p>\n<p><strong>Validation:</strong> PC and dog.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#BF616A",
+        "id": 21,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 7,
+        "subject": "[EP7] Deployment and validation on the PiDog"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 130,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307621457431,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:38.941Z",
+    "neighbors": {
+      "next": {
+        "id": 131,
+        "ref": 33,
+        "subject": "As a student, I write specs/principles.md so that the project rules are fixed before any code"
+      },
+      "previous": {
+        "id": 129,
+        "ref": 22,
+        "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 28,
+    "sprint_order": 1796307621431974,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can see whether the PiDog is available via a flag file so that the app picks PC or dog mode and we do not collide",
+    "swimlane": null,
+    "tags": [
+      [
+        "dog",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "safety",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307623300155,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:23.324Z",
+    "description": "**Acceptance criteria**\n- States the SDD rule: change the spec, then plan and tasks, then the code.\n- Lists the principles: three layers (camera, classifier, gesture), real and simulated versions chosen by settings, same code on PC and dog, gesture described by what a person sees, safety limits, no secrets in Git, objects only (no people), school AI server only.\n- Approved by the teacher before any application code is generated (graded).\n- Format not imposed by the teacher: keep the four documents simple, robust and didactic.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- States the SDD rule: change the spec, then plan and tasks, then the code.<br>\n- Lists the principles: three layers (camera, classifier, gesture), real and simulated versions chosen by settings, same code on PC and dog, gesture described by what a person sees, safety limits, no secrets in Git, objects only (no people), school AI server only.<br>\n- Approved by the teacher before any application code is generated (graded).<br>\n- Format not imposed by the teacher: keep the four documents simple, robust and didactic.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#B48EAD",
+        "id": 16,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 2,
+        "subject": "[EP2] Spec-driven development (SDD) process"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 131,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307623324661,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:39.566Z",
+    "neighbors": {
+      "next": {
+        "id": 132,
+        "ref": 37,
+        "subject": "As a student, I write specs/spec.md so that the behaviour of the recycling helper is unambiguous"
+      },
+      "previous": {
+        "id": 130,
+        "ref": 28,
+        "subject": "As a student, I can see whether the PiDog is available via a flag file so that the app picks PC or dog mode and we do not collide"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 33,
+    "sprint_order": 1796307623300209,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I write specs/principles.md so that the project rules are fixed before any code",
+    "swimlane": null,
+    "tags": [
+      [
+        "sdd",
+        null
+      ],
+      [
+        "spec",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307624891960,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:24.916Z",
+    "description": "**Acceptance criteria**\n- The 5 behaviours of the guide as Given/When/Then scenarios: (1) camera shows an item, (2) classifier gives category and confidence, (3) sure enough: head to the right bin + bin name + wag, (4) not sure: tilt head and say so, (5) web page with video, decision, log and correction.\n- Confidence limit defined and configurable.\n- Gesture described by what a person sees; the dog's exact moves are in a separate appendix (only the appendix changes for a robot arm).\n- On the PC the head turn is shown on screen when the dog is unavailable.\n- Sequence described: frame -> centre the object -> photo -> head back to the start position -> classify -> decide -> gesture (see the centring story).\n- Reset to the start position (two finger snaps, Esc key, web button) described by what a person sees.\n- Log entry described: photo, date, dog information, bin chosen.\n- Docker (PC only) and the webcam in WSL/Docker are recorded in plan.md; the Pi does not use Docker.\n- Bins are in front of the dog, inside the head rotation range; the body never turns. Start position: lying down (the dog may sit up at the beginning of an exercise).",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- The 5 behaviours of the guide as Given/When/Then scenarios: (1) camera shows an item, (2) classifier gives category and confidence, (3) sure enough: head to the right bin + bin name + wag, (4) not sure: tilt head and say so, (5) web page with video, decision, log and correction.<br>\n- Confidence limit defined and configurable.<br>\n- Gesture described by what a person sees; the dog's exact moves are in a separate appendix (only the appendix changes for a robot arm).<br>\n- On the PC the head turn is shown on screen when the dog is unavailable.<br>\n- Sequence described: frame -&gt; centre the object -&gt; photo -&gt; head back to the start position -&gt; classify -&gt; decide -&gt; gesture (see the centring story).<br>\n- Reset to the start position (two finger snaps, Esc key, web button) described by what a person sees.<br>\n- Log entry described: photo, date, dog information, bin chosen.<br>\n- Docker (PC only) and the webcam in WSL/Docker are recorded in plan.md; the Pi does not use Docker.<br>\n- Bins are in front of the dog, inside the head rotation range; the body never turns. Start position: lying down (the dog may sit up at the beginning of an exercise).</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#B48EAD",
+        "id": 16,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 2,
+        "subject": "[EP2] Spec-driven development (SDD) process"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": "2026-12-10T12:33:35.496Z",
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 132,
+    "is_blocked": false,
+    "is_closed": true,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307624916866,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:40.181Z",
+    "neighbors": {
+      "next": {
+        "id": 133,
+        "ref": 43,
+        "subject": "As a student, I write specs/plan.md and specs/tasks.md and keep them in sync with Taiga"
+      },
+      "previous": {
+        "id": 131,
+        "ref": 33,
+        "subject": "As a student, I write specs/principles.md so that the project rules are fixed before any code"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 37,
+    "sprint_order": 1796307624892016,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I write specs/spec.md so that the behaviour of the recycling helper is unambiguous",
+    "swimlane": null,
+    "tags": [
+      [
+        "sdd",
+        null
+      ],
+      [
+        "spec",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 5,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307627047065,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:27.060Z",
+    "description": "**Acceptance criteria**\n- plan.md describes the layout (`app.py`, `camera.py`, `classifier.py`, `gesture.py`, `specs/`, `data/`, `test_photos/`, `models/`), interfaces and test strategy (PC first, then dog).\n- tasks.md is generated from the Taiga export; every task has a check and a commit.\n- A written pass/fail review at the end of each week.\n- Every task has a check (`specs/checks.json`, shown in `specs/tasks.md`) and a commit `TG-<ref>`: the guide grades this.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- plan.md describes the layout (<code>app.py</code>, <code>camera.py</code>, <code>classifier.py</code>, <code>gesture.py</code>, <code>specs/</code>, <code>data/</code>, <code>test_photos/</code>, <code>models/</code>), interfaces and test strategy (PC first, then dog).<br>\n- tasks.md is generated from the Taiga export; every task has a check and a commit.<br>\n- A written pass/fail review at the end of each week.<br>\n- Every task has a check (<code>specs/checks.json</code>, shown in <code>specs/tasks.md</code>) and a commit <code>TG-&lt;ref&gt;</code>: the guide grades this.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#B48EAD",
+        "id": 16,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 2,
+        "subject": "[EP2] Spec-driven development (SDD) process"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 133,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307627060879,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-05T10:21:08.628Z",
+    "neighbors": {
+      "next": {
+        "id": 134,
+        "ref": 48,
+        "subject": "As a student, I choose 3 to 11 bins (a colour plus one or several waste classes) matching the school bins so that the dog points to real bins"
+      },
+      "previous": {
+        "id": 132,
+        "ref": 37,
+        "subject": "As a student, I write specs/spec.md so that the behaviour of the recycling helper is unambiguous"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 43,
+    "sprint_order": 1796307627047096,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I write specs/plan.md and specs/tasks.md and keep them in sync with Taiga",
+    "swimlane": null,
+    "tags": [
+      [
+        "sdd",
+        null
+      ],
+      [
+        "spec",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307628679974,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:28.699Z",
+    "description": "**Acceptance criteria**\n\n*   3 to 6 categories confirmed against the bins at school (name and colour).\n*   `labels.json` and a bin-to-yaw table (one yaw angle per bin, to be calibrated where the bins stand).\n*   Objects only, never people.\n\n**Decision (owner, 2026-12-03) - bins available now**\n\n*   **PMC**: yellow bin / PMC packaging.\n*   **Paper**: blue bin (paper and cardboard).\n*   **Glass**: green bin / glass collection points.\n*   **Residual**: black bin (residual waste), added 2026-12-05 (black = Residual, to confirm with the teacher).\n\n**Decision (owner, 2026-12-05):** 4 classes for 4 bins: blue = Paper, green = Glass, yellow = PMC, black = Residual. The residual bin is the black bin.\n\n*   The teacher 3D-prints the bins (owner, 2026-12-05). Blue bin model: 14.5 cm high with the lid closed; photos in `docs/bins/`. Number and colours of the printed bins: to confirm with the teacher\n*   Teacher's 3 printed bins: blue, yellow, white (2026-12-08), so glass is white by default",
+    "description_html": "<p><strong>Acceptance criteria</strong></p>\n<ul>\n<li>3 to 6 categories confirmed against the bins at school (name and colour).</li>\n<li><code>labels.json</code> and a bin-to-yaw table (one yaw angle per bin, to be calibrated where the bins stand).</li>\n<li>Objects only, never people.</li>\n</ul>\n<p><strong>Decision (owner, 2026-12-03) - bins available now</strong></p>\n<ul>\n<li><strong>PMC</strong>: yellow bin / PMC packaging.</li>\n<li><strong>Paper</strong>: blue bin (paper and cardboard).</li>\n<li><strong>Glass</strong>: green bin / glass collection points.</li>\n<li><strong>Residual</strong>: black bin (residual waste), added 2026-12-05 (black = Residual, to confirm with the teacher).</li>\n</ul>\n<p><strong>Decision (owner, 2026-12-05):</strong> 4 classes for 4 bins: blue = Paper, green = Glass, yellow = PMC, black = Residual. The residual bin is the black bin.</p>\n<ul>\n<li>The teacher 3D-prints the bins (owner, 2026-12-05). Blue bin model: 14.5 cm high with the lid closed; photos in <code>docs/bins/</code>. Number and colours of the printed bins: to confirm with the teacher</li>\n<li>Teacher's 3 printed bins: blue, yellow, white (2026-12-08), so glass is white by default</li>\n</ul>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": "2026-12-10T12:33:58.104Z",
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 134,
+    "is_blocked": false,
+    "is_closed": true,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307628699580,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-10T13:23:21.528Z",
+    "neighbors": {
+      "next": {
+        "id": 135,
+        "ref": 52,
+        "subject": "As a student, I collect and split my own photos so that I have training data and a test set the model never saw"
+      },
+      "previous": {
+        "id": 133,
+        "ref": 43,
+        "subject": "As a student, I write specs/plan.md and specs/tasks.md and keep them in sync with Taiga"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 48,
+    "sprint_order": 1796307628680018,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I choose 3 to 11 bins (a colour plus one or several waste classes) matching the school bins so that the dog points to real bins",
+    "swimlane": null,
+    "tags": [
+      [
+        "data",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 8,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307630035299,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:30.048Z",
+    "description": "**Acceptance criteria**\n- Enough varied photos per category (different backgrounds, light, angles); target 60-100 per category.\n- About one fifth kept aside in `test_photos/`, never used for training.\n- No people in any photo.\n- Dataset counts per category written in the README.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Enough varied photos per category (different backgrounds, light, angles); target 60-100 per category.<br>\n- About one fifth kept aside in <code>test_photos/</code>, never used for training.<br>\n- No people in any photo.<br>\n- Dataset counts per category written in the README.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 135,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307630048292,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:42.073Z",
+    "neighbors": {
+      "next": {
+        "id": 136,
+        "ref": 57,
+        "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
+      },
+      "previous": {
+        "id": 134,
+        "ref": 48,
+        "subject": "As a student, I choose 3 to 11 bins (a colour plus one or several waste classes) matching the school bins so that the dog points to real bins"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 177
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 52,
+    "sprint_order": 1796307630035330,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I collect and split my own photos so that I have training data and a test set the model never saw",
+    "swimlane": null,
+    "tags": [
+      [
+        "data",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 8.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307631417958,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:20:31.460Z",
+    "description": "**Acceptance criteria**\n- Buddy page loads and the owner confirms it works.\n- One SunFounder example (e.g. `1_wake_up.py`) is read and understood; run only with the owner present.\n- I can explain every line that moves a motor; speed never above 60.\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Buddy page loads and the owner confirms it works.<br>\n- One SunFounder example (e.g. <code>1_wake_up.py</code>) is read and understood; run only with the owner present.<br>\n- I can explain every line that moves a motor; speed never above 60.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#BF616A",
+        "id": 21,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 7,
+        "subject": "[EP7] Deployment and validation on the PiDog"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 136,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307631460938,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:42.697Z",
+    "neighbors": {
+      "next": {
+        "id": 137,
+        "ref": 61,
+        "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
+      },
+      "previous": {
+        "id": 135,
+        "ref": 52,
+        "subject": "As a student, I collect and split my own photos so that I have training data and a test set the model never saw"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 57,
+    "sprint_order": 1796307631418027,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)",
+    "swimlane": null,
+    "tags": [
+      [
+        "dog",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307668063080,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:08.087Z",
+    "description": "**Acceptance criteria**\n- Pretrained small network (e.g. MobileNet) fine-tuned on `data/`; exported to `models/recycling.onnx` with `classes.json`.\n- Training is reproducible (seed, script, versions noted).\n- At runtime only `onnxruntime` and OpenCV are needed (the Pi has no PyTorch or scikit-learn).\n\n**Validation:** PC.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Pretrained small network (e.g. MobileNet) fine-tuned on <code>data/</code>; exported to <code>models/recycling.onnx</code> with <code>classes.json</code>.<br>\n- Training is reproducible (seed, script, versions noted).<br>\n- At runtime only <code>onnxruntime</code> and OpenCV are needed (the Pi has no PyTorch or scikit-learn).</p>\n<p><strong>Validation:</strong> PC.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 137,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307668087954,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:43.320Z",
+    "neighbors": {
+      "next": {
+        "id": 138,
+        "ref": 66,
+        "subject": "As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions"
+      },
+      "previous": {
+        "id": 136,
+        "ref": 57,
+        "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 177
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 61,
+    "sprint_order": 1796307668063137,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi",
+    "swimlane": null,
+    "tags": [
+      [
+        "ml",
+        null
+      ],
+      [
+        "pc",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 8.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307669922621,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:09.946Z",
+    "description": "**Acceptance criteria**\n- Accuracy per category and global accuracy on `test_photos/`.\n- Confusion matrix and the main mix-ups explained (which items, why).\n- Report in the README (graded: Data and classifier, 4 points).\n- Week 2 checkpoint: model tested on laptop.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Accuracy per category and global accuracy on <code>test_photos/</code>.<br>\n- Confusion matrix and the main mix-ups explained (which items, why).<br>\n- Report in the README (graded: Data and classifier, 4 points).<br>\n- Week 2 checkpoint: model tested on laptop.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 138,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307669946851,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:43.929Z",
+    "neighbors": {
+      "next": {
+        "id": 139,
+        "ref": 71,
+        "subject": "As a developer, I use classifier.py (photo in, category and confidence out) so that the classifier knows nothing about the dog"
+      },
+      "previous": {
+        "id": 137,
+        "ref": 61,
+        "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 66,
+    "sprint_order": 1796307669922675,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions",
+    "swimlane": null,
+    "tags": [
+      [
+        "ml",
+        null
+      ],
+      [
+        "pc",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307671835091,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:11.858Z",
+    "description": "**Acceptance criteria**\n- `classify(image) -> (category, confidence)` using `onnxruntime`.\n- Same file on PC and Pi, unchanged.\n- Unit tests with known photos; confidence between 0 and 1; unknown input handled.\n- The Pi has no GPU: CPU inference with `onnxruntime` and a small network.\n\n**Validation:** PC, then dog (same tests).",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- <code>classify(image) -&gt; (category, confidence)</code> using <code>onnxruntime</code>.<br>\n- Same file on PC and Pi, unchanged.<br>\n- Unit tests with known photos; confidence between 0 and 1; unknown input handled.<br>\n- The Pi has no GPU: CPU inference with <code>onnxruntime</code> and a small network.</p>\n<p><strong>Validation:</strong> PC, then dog (same tests).</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 139,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307671858968,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:44.550Z",
+    "neighbors": {
+      "next": {
+        "id": 140,
+        "ref": 76,
+        "subject": "As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog"
+      },
+      "previous": {
+        "id": 138,
+        "ref": 66,
+        "subject": "As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 71,
+    "sprint_order": 1796307671835143,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a developer, I use classifier.py (photo in, category and confidence out) so that the classifier knows nothing about the dog",
+    "swimlane": null,
+    "tags": [
+      [
+        "ml",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "pi",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307673747697,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:13.772Z",
+    "description": "**Acceptance criteria**\n- `camera.py` gives the next picture through one simple interface.\n- `CAMERA=webcam`: laptop camera. `CAMERA=folder`: walks `test_photos/`.\n- Switching needs no code change (setting only).\n- The webcam works in WSL (Ubuntu) and in Docker on the PC, not with native Windows Python: the USB camera is attached to WSL with usbipd-win and appears as `/dev/video0`; Docker receives it with `--device /dev/video0` through a separate `docker-compose.webcam.yml`.\n- `CAMERA=folder` stays as the fallback when no camera is attached.\n\n**Validation:** PC (WSL and Docker).\n\n**Decision (owner, 2026-12-04, replaces the decision of 2026-12-03):** the PC webcam is used in WSL and in Docker, not on native Windows. Same code, only the setting changes. Prerequisites to verify: usbipd-win on Windows and a WSL kernel with UVC/V4L2 camera drivers (the stock WSL kernel may not have them).",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- <code>camera.py</code> gives the next picture through one simple interface.<br>\n- <code>CAMERA=webcam</code>: laptop camera. <code>CAMERA=folder</code>: walks <code>test_photos/</code>.<br>\n- Switching needs no code change (setting only).<br>\n- The webcam works in WSL (Ubuntu) and in Docker on the PC, not with native Windows Python: the USB camera is attached to WSL with usbipd-win and appears as <code>/dev/video0</code>; Docker receives it with <code>--device /dev/video0</code> through a separate <code>docker-compose.webcam.yml</code>.<br>\n- <code>CAMERA=folder</code> stays as the fallback when no camera is attached.</p>\n<p><strong>Validation:</strong> PC (WSL and Docker).</p>\n<p><strong>Decision (owner, 2026-12-04, replaces the decision of 2026-12-03):</strong> the PC webcam is used in WSL and in Docker, not on native Windows. Same code, only the setting changes. Prerequisites to verify: usbipd-win on Windows and a WSL kernel with UVC/V4L2 camera drivers (the stock WSL kernel may not have them).</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#88C0D0",
+        "id": 18,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 4,
+        "subject": "[EP4] Camera layer (CAMERA=dog | webcam | folder)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 140,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307673772202,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:45.187Z",
+    "neighbors": {
+      "next": {
+        "id": 141,
+        "ref": 81,
+        "subject": "As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog"
+      },
+      "previous": {
+        "id": 139,
+        "ref": 71,
+        "subject": "As a developer, I use classifier.py (photo in, category and confidence out) so that the classifier knows nothing about the dog"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 76,
+    "sprint_order": 1796307673747754,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog",
+    "swimlane": null,
+    "tags": [
+      [
+        "camera",
+        null
+      ],
+      [
+        "pc",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 4,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307675626610,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:15.652Z",
+    "description": "**Acceptance criteria**\n- `GESTURE=sim` prints e.g. `[SIM] head yaw=-20, wag_tail, say \"paper bin\"`.\n- Not sure: `[SIM] tilt_head, say \"I am not sure\"`.\n- Same interface as the real gesture layer (`gesture.py`); no dependency on the classifier.\n- All dog moves/values live in one place (arm-ready).\n\n**Validation:** PC.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- <code>GESTURE=sim</code> prints e.g. <code>[SIM] head yaw=-20, wag_tail, say \"paper bin\"</code>.<br>\n- Not sure: <code>[SIM] tilt_head, say \"I am not sure\"</code>.<br>\n- Same interface as the real gesture layer (<code>gesture.py</code>); no dependency on the classifier.<br>\n- All dog moves/values live in one place (arm-ready).</p>\n<p><strong>Validation:</strong> PC.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 141,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307675652069,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:45.822Z",
+    "neighbors": {
+      "next": {
+        "id": 142,
+        "ref": 85,
+        "subject": "As a user, when the dog is not available, I see on screen the head turning toward the right bin so that I can follow the behaviour"
+      },
+      "previous": {
+        "id": 140,
+        "ref": 76,
+        "subject": "As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 81,
+    "sprint_order": 1796307675626663,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "pc",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307677177726,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:17.202Z",
+    "description": "**Acceptance criteria**\n- The web page shows a simple dog head (or arrow) that turns toward the bin of the decision and shows the bin name and colour.\n- Wag and tilt (not sure) are shown as simple animations or labels.\n- The same decision data drives both the screen indicator and (later) the real dog.\n- The on-screen head also shows the centring and goes back to its start position after the photo and on reset.\n\n**Validation:** PC (screen). On the dog the same event also moves the real head toward the bin colour.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- The web page shows a simple dog head (or arrow) that turns toward the bin of the decision and shows the bin name and colour.<br>\n- Wag and tilt (not sure) are shown as simple animations or labels.<br>\n- The same decision data drives both the screen indicator and (later) the real dog.<br>\n- The on-screen head also shows the centring and goes back to its start position after the photo and on reset.</p>\n<p><strong>Validation:</strong> PC (screen). On the dog the same event also moves the real head toward the bin colour.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 142,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307677202230,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:46.439Z",
+    "neighbors": {
+      "next": {
+        "id": 143,
+        "ref": 89,
+        "subject": "As a developer, app.py joins camera, classifier and gesture so that the whole chain runs in simulation on the PC"
+      },
+      "previous": {
+        "id": 141,
+        "ref": 81,
+        "subject": "As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 85,
+    "sprint_order": 1796307677177785,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, when the dog is not available, I see on screen the head turning toward the right bin so that I can follow the behaviour",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "web",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307678697651,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:18.722Z",
+    "description": "**Acceptance criteria**\n- `python app.py` with `CAMERA=folder GESTURE=sim PORT=8101` runs the full chain.\n- Settings only through environment/.env (CAMERA, GESTURE, PORT, CONF_THRESHOLD).\n- Layers are independent: replacing one does not change the others.\n- Week 2 checkpoint: everything runs in simulation.\n- The chain follows the sequence: frame -> centre -> photo -> head back to start -> classify -> decide -> gesture. A reset can interrupt it at any step.\n\n**Validation:** PC.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- <code>python app.py</code> with <code>CAMERA=folder GESTURE=sim PORT=8101</code> runs the full chain.<br>\n- Settings only through environment/.env (CAMERA, GESTURE, PORT, CONF_THRESHOLD).<br>\n- Layers are independent: replacing one does not change the others.<br>\n- Week 2 checkpoint: everything runs in simulation.<br>\n- The chain follows the sequence: frame -&gt; centre -&gt; photo -&gt; head back to start -&gt; classify -&gt; decide -&gt; gesture. A reset can interrupt it at any step.</p>\n<p><strong>Validation:</strong> PC.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#D08770",
+        "id": 20,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 6,
+        "subject": "[EP6] Web application"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 143,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307678722235,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:47.059Z",
+    "neighbors": {
+      "next": {
+        "id": 144,
+        "ref": 93,
+        "subject": "As a student, I compare my classifier with the school vision model so that I can include an experiment in my report"
+      },
+      "previous": {
+        "id": 142,
+        "ref": 85,
+        "subject": "As a user, when the dog is not available, I see on screen the head turning toward the right bin so that I can follow the behaviour"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 89,
+    "sprint_order": 1796307678697722,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a developer, app.py joins camera, classifier and gesture so that the whole chain runs in simulation on the PC",
+    "swimlane": null,
+    "tags": [
+      [
+        "web",
+        null
+      ],
+      [
+        "pc",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307685038929,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:25.063Z",
+    "description": "**Acceptance criteria**\n- `school-fast` or `school-general` classifies the same test photos (key in `SCHOOL_API_KEY`, never in Git or prompts; `max_tokens >= 2000` for school-general).\n- Accuracy compared with my own classifier.\n- Only the school server is called (no outside AI service).\n- Checked 2026-12-04: the server is a LiteLLM proxy (v1.106.0), OpenAI-compatible, with chat/completions, embeddings, audio speech and transcriptions, images, rerank and other endpoints; a key is needed to list models. The owner confirmed on 2026-12-04 that the school models accept images (to be tested with the key).\n\n**Validation:** PC.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- <code>school-fast</code> or <code>school-general</code> classifies the same test photos (key in <code>SCHOOL_API_KEY</code>, never in Git or prompts; <code>max_tokens &gt;= 2000</code> for school-general).<br>\n- Accuracy compared with my own classifier.<br>\n- Only the school server is called (no outside AI service).<br>\n- Checked 2026-12-04: the server is a LiteLLM proxy (v1.106.0), OpenAI-compatible, with chat/completions, embeddings, audio speech and transcriptions, images, rerank and other endpoints; a key is needed to list models. The owner confirmed on 2026-12-04 that the school models accept images (to be tested with the key).</p>\n<p><strong>Validation:</strong> PC.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 144,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307685063290,
+    "milestone": 5,
+    "milestone_name": "Sprint 2 - Train and test",
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-04T12:11:47.673Z",
+    "neighbors": {
+      "next": {
+        "id": 145,
+        "ref": 97,
+        "subject": "As a student, I can take pictures with the dog camera (CAMERA=dog) so that the classifier sees what the dog sees"
+      },
+      "previous": {
+        "id": 143,
+        "ref": 89,
+        "subject": "As a developer, app.py joins camera, classifier and gesture so that the whole chain runs in simulation on the PC"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 93,
+    "sprint_order": 1796307685038985,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I compare my classifier with the school vision model so that I can include an experiment in my report",
+    "swimlane": null,
+    "tags": [
+      [
+        "ml",
+        null
+      ],
+      [
+        "ai-server",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 4,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307686576808,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:26.601Z",
+    "description": "**Acceptance criteria**\n- `CAMERA=dog` uses picamera2 and returns frames through the same interface as webcam/folder.\n- Only one program uses the camera at a time (Buddy stopped first).\n- Frames are OpenCV/numpy images in the colour order the classifier expects.\n\n**Validation:** PC (fake frames) then dog.\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- <code>CAMERA=dog</code> uses picamera2 and returns frames through the same interface as webcam/folder.<br>\n- Only one program uses the camera at a time (Buddy stopped first).<br>\n- Frames are OpenCV/numpy images in the colour order the classifier expects.</p>\n<p><strong>Validation:</strong> PC (fake frames) then dog.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#88C0D0",
+        "id": 18,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 4,
+        "subject": "[EP4] Camera layer (CAMERA=dog | webcam | folder)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 145,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307686601218,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:48.294Z",
+    "neighbors": {
+      "next": {
+        "id": 146,
+        "ref": 101,
+        "subject": "As a student, I add photos taken with the dog camera and re-test so that the model works with the dog's colours and angle"
+      },
+      "previous": {
+        "id": 144,
+        "ref": 93,
+        "subject": "As a student, I compare my classifier with the school vision model so that I can include an experiment in my report"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 97,
+    "sprint_order": 1796307686576905,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can take pictures with the dog camera (CAMERA=dog) so that the classifier sees what the dog sees",
+    "swimlane": null,
+    "tags": [
+      [
+        "camera",
+        null
+      ],
+      [
+        "dog",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307688170657,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:28.194Z",
+    "description": "**Acceptance criteria**\n- Photos of the same objects from the dog camera, objects only.\n- Accuracy per category re-measured on dog-camera test photos; difference with laptop photos reported.\n- Retrained/updated ONNX validated on the PC before copying to the Pi.\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Photos of the same objects from the dog camera, objects only.<br>\n- Accuracy per category re-measured on dog-camera test photos; difference with laptop photos reported.<br>\n- Retrained/updated ONNX validated on the PC before copying to the Pi.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#A3BE8C",
+        "id": 17,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 3,
+        "subject": "[EP3] Data and classifier"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 146,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307688194671,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:48.905Z",
+    "neighbors": {
+      "next": {
+        "id": 147,
+        "ref": 105,
+        "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)"
+      },
+      "previous": {
+        "id": 145,
+        "ref": 97,
+        "subject": "As a student, I can take pictures with the dog camera (CAMERA=dog) so that the classifier sees what the dog sees"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 101,
+    "sprint_order": 1796307688170729,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I add photos taken with the dog camera and re-test so that the model works with the dog's colours and angle",
+    "swimlane": null,
+    "tags": [
+      [
+        "data",
+        null
+      ],
+      [
+        "dog",
+        null
+      ],
+      [
+        "ml",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307689709968,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:29.734Z",
+    "description": "**Acceptance criteria**\n- Head yaw to the bin angle (limits: yaw -35..35, pitch -20..20); speed never above 60.\n- Voice: ready-made MP3 played with `mpg123 -q`; tail wag with `do_action(\"wag_tail\")`.\n- All dog moves in `gesture.py` only; `dog.close()` always called, dog lying at the end.\n- Yaw angles calibrated at the real bins.\n- Run inside a normal ssh session (not a one-line ssh command) so the servos work.\n- Order on the dog: centre the object, take the photo, head back to the start position, classify, then turn to the bin (see the centring story). `reset_position()` can stop it at any moment.\n- The bins are placed in front of the dog, inside the head rotation range: the dog only turns its head, never its body.\n\n**Validation:** PC (sim and mocked Pidog) then dog.\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Head yaw to the bin angle (limits: yaw -35..35, pitch -20..20); speed never above 60.<br>\n- Voice: ready-made MP3 played with <code>mpg123 -q</code>; tail wag with <code>do_action(\"wag_tail\")</code>.<br>\n- All dog moves in <code>gesture.py</code> only; <code>dog.close()</code> always called, dog lying at the end.<br>\n- Yaw angles calibrated at the real bins.<br>\n- Run inside a normal ssh session (not a one-line ssh command) so the servos work.<br>\n- Order on the dog: centre the object, take the photo, head back to the start position, classify, then turn to the bin (see the centring story). <code>reset_position()</code> can stop it at any moment.<br>\n- The bins are placed in front of the dog, inside the head rotation range: the dog only turns its head, never its body.</p>\n<p><strong>Validation:</strong> PC (sim and mocked Pidog) then dog.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 147,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307689734743,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:49.533Z",
+    "neighbors": {
+      "next": {
+        "id": 148,
+        "ref": 111,
+        "subject": "As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi"
+      },
+      "previous": {
+        "id": 146,
+        "ref": 101,
+        "subject": "As a student, I add photos taken with the dog camera and re-test so that the model works with the dog's colours and angle"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 177
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 105,
+    "sprint_order": 1796307689710022,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "dog",
+        null
+      ],
+      [
+        "safety",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 8.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 4,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307691961750,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:31.986Z",
+    "description": "**Acceptance criteria**\n- One MP3 per bin name and one for \"not sure\", made on the laptop with `school-tts` (voice e.g. `female-british-english`).\n- Real file format checked (mpg123 plays MP3 only; WAV needs aplay).\n- Files stored in the project; no key on the Pi.\n\n**Validation:** PC (playback), dog (speaker).",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- One MP3 per bin name and one for \"not sure\", made on the laptop with <code>school-tts</code> (voice e.g. <code>female-british-english</code>).<br>\n- Real file format checked (mpg123 plays MP3 only; WAV needs aplay).<br>\n- Files stored in the project; no key on the Pi.</p>\n<p><strong>Validation:</strong> PC (playback), dog (speaker).</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 148,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307691986137,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:50.169Z",
+    "neighbors": {
+      "next": {
+        "id": 149,
+        "ref": 115,
+        "subject": "As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot"
+      },
+      "previous": {
+        "id": 147,
+        "ref": 105,
+        "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 111,
+    "sprint_order": 1796307691961808,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "ai-server",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307693500897,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:33.525Z",
+    "description": "**Acceptance criteria**\n- Project copied with Git (or scp) to `~/projects/lanfr144/recycling-helper`.\n- Procedure in the README: check nobody uses the dog, stop Buddy, start in a normal ssh session `CAMERA=dog GESTURE=dog PORT=8101 python app.py` (port 8102 for the second student), Ctrl+C at the end, dog lying down.\n- Time slots agreed with the other student; the flag file shows availability.\n- Week 3 checkpoint: runs on the dog.\n- No Docker on the Pi: the project runs with `/usr/bin/python3`; `scripts/check_prereqs.py` runs there without Docker (read-only).\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Project copied with Git (or scp) to <code>~/projects/lanfr144/recycling-helper</code>.<br>\n- Procedure in the README: check nobody uses the dog, stop Buddy, start in a normal ssh session <code>CAMERA=dog GESTURE=dog PORT=8101 python app.py</code> (port 8102 for the second student), Ctrl+C at the end, dog lying down.<br>\n- Time slots agreed with the other student; the flag file shows availability.<br>\n- Week 3 checkpoint: runs on the dog.<br>\n- No Docker on the Pi: the project runs with <code>/usr/bin/python3</code>; <code>scripts/check_prereqs.py</code> runs there without Docker (read-only).</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#BF616A",
+        "id": 21,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 7,
+        "subject": "[EP7] Deployment and validation on the PiDog"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 149,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307693525231,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:50.795Z",
+    "neighbors": {
+      "next": {
+        "id": 150,
+        "ref": 121,
+        "subject": "As a student, every part is validated on the PC and then on the dog so that nothing is only tested in one place"
+      },
+      "previous": {
+        "id": 148,
+        "ref": 111,
+        "subject": "As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 115,
+    "sprint_order": 1796307693500954,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot",
+    "swimlane": null,
+    "tags": [
+      [
+        "dog",
+        null
+      ],
+      [
+        "deploy",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 4,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307695709390,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:35.735Z",
+    "description": "**Acceptance criteria**\n- A validation matrix (part x PC x dog) in `docs/validation.md`: environment, camera, classifier, gesture, web page, safety guard.\n- Each cell: command, expected result, actual result, date.\n- Anything that fails on the dog is fixed in the spec first, then plan/tasks, then the code.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- A validation matrix (part x PC x dog) in <code>docs/validation.md</code>: environment, camera, classifier, gesture, web page, safety guard.<br>\n- Each cell: command, expected result, actual result, date.<br>\n- Anything that fails on the dog is fixed in the spec first, then plan/tasks, then the code.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#BF616A",
+        "id": 21,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 7,
+        "subject": "[EP7] Deployment and validation on the PiDog"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 150,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307695735301,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:51.419Z",
+    "neighbors": {
+      "next": {
+        "id": 151,
+        "ref": 125,
+        "subject": "As a user, the web page shows the video, the decision (category and confidence) and a log"
+      },
+      "previous": {
+        "id": 149,
+        "ref": 115,
+        "subject": "As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 121,
+    "sprint_order": 1796307695709462,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, every part is validated on the PC and then on the dog so that nothing is only tested in one place",
+    "swimlane": null,
+    "tags": [
+      [
+        "dog",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "test",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307697253751,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:37.277Z",
+    "description": "**Acceptance criteria**\n- Live video (or the current photo in folder mode).\n- Last decision: category, confidence, \"sure\"/\"not sure\", the gesture performed (or simulated).\n- Scrolling log with time, category, confidence and action.\n- Works on the PC (port 8101/8102) and on the dog.\n- The web page has a \"Back to start position\" button (see the reset story) and shows the saved log entries with their photo (see the log story).\n\n**Validation:** PC, then dog.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Live video (or the current photo in folder mode).<br>\n- Last decision: category, confidence, \"sure\"/\"not sure\", the gesture performed (or simulated).<br>\n- Scrolling log with time, category, confidence and action.<br>\n- Works on the PC (port 8101/8102) and on the dog.<br>\n- The web page has a \"Back to start position\" button (see the reset story) and shows the saved log entries with their photo (see the log story).</p>\n<p><strong>Validation:</strong> PC, then dog.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#D08770",
+        "id": 20,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 6,
+        "subject": "[EP6] Web application"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 151,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307697277821,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:52.045Z",
+    "neighbors": {
+      "next": {
+        "id": 152,
+        "ref": 130,
+        "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data"
+      },
+      "previous": {
+        "id": 150,
+        "ref": 121,
+        "subject": "As a student, every part is validated on the PC and then on the dog so that nothing is only tested in one place"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 125,
+    "sprint_order": 1796307697253807,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, the web page shows the video, the decision (category and confidence) and a log",
+    "swimlane": null,
+    "tags": [
+      [
+        "web",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307699134508,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:39.147Z",
+    "description": "**Acceptance criteria**\n- Each log entry has a \"correct category\" choice.\n- The photo is saved in `data/<category>/` with a unique name; the correction is logged.\n- Only known categories are accepted; no path traversal in file names.\n- Retraining can use the new photos.\n- A correction also updates the log entry of that object (see the log story).\n\n**Validation:** PC, then dog.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Each log entry has a \"correct category\" choice.<br>\n- The photo is saved in <code>data/&lt;category&gt;/</code> with a unique name; the correction is logged.<br>\n- Only known categories are accepted; no path traversal in file names.<br>\n- Retraining can use the new photos.<br>\n- A correction also updates the log entry of that object (see the log story).</p>\n<p><strong>Validation:</strong> PC, then dog.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#D08770",
+        "id": 20,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 6,
+        "subject": "[EP6] Web application"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 152,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307699147908,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:52.636Z",
+    "neighbors": {
+      "next": {
+        "id": 153,
+        "ref": 135,
+        "subject": "As a user, when the classifier is not sure enough, the dog tilts its head and says so"
+      },
+      "previous": {
+        "id": 151,
+        "ref": 125,
+        "subject": "As a user, the web page shows the video, the decision (category and confidence) and a log"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 130,
+    "sprint_order": 1796307699134539,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data",
+    "swimlane": null,
+    "tags": [
+      [
+        "web",
+        null
+      ],
+      [
+        "data",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307719732438,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:21:59.756Z",
+    "description": "**Acceptance criteria**\n- Confidence limit configurable (`CONF_THRESHOLD`, default chosen from the test report, adjustable on the web page).\n- Below the limit: tilt head and say \"not sure\" (dog) / `[SIM] tilt_head` and on-screen indicator (PC); no head turn to a bin.\n- At or above the limit: head turn, bin name, tail wag.\n- Behaviour at exactly the threshold is specified and tested.\n\n**Validation:** PC (sim) then dog.\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Confidence limit configurable (<code>CONF_THRESHOLD</code>, default chosen from the test report, adjustable on the web page).<br>\n- Below the limit: tilt head and say \"not sure\" (dog) / <code>[SIM] tilt_head</code> and on-screen indicator (PC); no head turn to a bin.<br>\n- At or above the limit: head turn, bin name, tail wag.<br>\n- Behaviour at exactly the threshold is specified and tested.</p>\n<p><strong>Validation:</strong> PC (sim) then dog.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 153,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307719756925,
+    "milestone": 7,
+    "milestone_name": "Sprint 4 - Polish and show",
+    "milestone_slug": "sprint-4-polish-and-show",
+    "modified_date": "2026-12-04T12:11:53.025Z",
+    "neighbors": {
+      "next": {
+        "id": 154,
+        "ref": 140,
+        "subject": "As a student, the code respects the safety rules so that the dog and the school server are protected"
+      },
+      "previous": {
+        "id": 152,
+        "ref": 130,
+        "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 135,
+    "sprint_order": 1796307719732494,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, when the classifier is not sure enough, the dog tilts its head and says so",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "ml",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307721655904,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:22:01.676Z",
+    "description": "**Acceptance criteria (rules of the Student Guide, checked in the live demo, part of 'The application works' (7 points))**\n- Speed never above 60; head yaw -35..35 and pitch -20..20; clean stop (Ctrl+C: dog lying, `close()` called).\n- Own folder and own Git repository; the other student's files and `pidog-open-day` are never edited.\n- No secret in Git (`.env` ignored, key only in `SCHOOL_API_KEY`).\n- No people in photos; only the school AI server (the address in SCHOOL_BASE_URL (.env)) is called.\n- The reset has priority over every movement; centring never goes beyond the yaw/pitch limits or speed 60.\n\n**Validation:** PC (automated checks) and dog.",
+    "description_html": "<p><strong>Acceptance criteria (rules of the Student Guide, checked in the live demo, part of 'The application works' (7 points))</strong><br>\n- Speed never above 60; head yaw -35..35 and pitch -20..20; clean stop (Ctrl+C: dog lying, <code>close()</code> called).<br>\n- Own folder and own Git repository; the other student's files and <code>pidog-open-day</code> are never edited.<br>\n- No secret in Git (<code>.env</code> ignored, key only in <code>SCHOOL_API_KEY</code>).<br>\n- No people in photos; only the school AI server (the address in SCHOOL_BASE_URL (.env)) is called.<br>\n- The reset has priority over every movement; centring never goes beyond the yaw/pitch limits or speed 60.</p>\n<p><strong>Validation:</strong> PC (automated checks) and dog.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#8FBCBB",
+        "id": 22,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 8,
+        "subject": "[EP8] Safety, documentation and demo"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 154,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307721676488,
+    "milestone": 7,
+    "milestone_name": "Sprint 4 - Polish and show",
+    "milestone_slug": "sprint-4-polish-and-show",
+    "modified_date": "2026-12-05T17:07:41.496Z",
+    "neighbors": {
+      "next": {
+        "id": 155,
+        "ref": 145,
+        "subject": "As a student, the README lets someone else run the project and lists honestly what does not work"
+      },
+      "previous": {
+        "id": 153,
+        "ref": 135,
+        "subject": "As a user, when the classifier is not sure enough, the dog tilts its head and says so"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 140,
+    "sprint_order": 1796307721655954,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, the code respects the safety rules so that the dog and the school server are protected",
+    "swimlane": null,
+    "tags": [
+      [
+        "safety",
+        null
+      ],
+      [
+        "sdd",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 5,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307723477306,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:22:03.495Z",
+    "description": "**Acceptance criteria (graded: Demo and understanding, 5 points)**\n- Install and run on PC and on the dog, step by step.\n- Test report (data, accuracy per category, confusions, school-model comparison).\n- Honest list: what does not work, what I would improve.\n- Consistent with specs/ and the code.",
+    "description_html": "<p><strong>Acceptance criteria (graded: Demo and understanding, 5 points)</strong><br>\n- Install and run on PC and on the dog, step by step.<br>\n- Test report (data, accuracy per category, confusions, school-model comparison).<br>\n- Honest list: what does not work, what I would improve.<br>\n- Consistent with specs/ and the code.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#8FBCBB",
+        "id": 22,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 8,
+        "subject": "[EP8] Safety, documentation and demo"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 155,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307723495636,
+    "milestone": 7,
+    "milestone_name": "Sprint 4 - Polish and show",
+    "milestone_slug": "sprint-4-polish-and-show",
+    "modified_date": "2026-12-05T10:21:15.032Z",
+    "neighbors": {
+      "next": {
+        "id": 156,
+        "ref": 149,
+        "subject": "As a student, I rehearse a 5-minute live demo on items the dog has never seen"
+      },
+      "previous": {
+        "id": 154,
+        "ref": 140,
+        "subject": "As a student, the code respects the safety rules so that the dog and the school server are protected"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 145,
+    "sprint_order": 1796307723477337,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, the README lets someone else run the project and lists honestly what does not work",
+    "swimlane": null,
+    "tags": [
+      [
+        "docs",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307724956183,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:22:04.987Z",
+    "description": "**Acceptance criteria**\n- Clear 5-minute demo: simulation on the PC and live on the dog (if available), items the dog has never seen.\n- 1 minute on how the classifier was trained and what I would improve.\n- I can explain any part of my code the teacher picks, especially every line that moves a motor.\n- Final comparison of the two students' accuracy results.\n\n**Fallback:** if the dog is unavailable, the full demo runs in simulation on the PC.\n\n> **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".\n- The live demo is on Thursday 2027-01-07 (owner, 2026-12-05).",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- Clear 5-minute demo: simulation on the PC and live on the dog (if available), items the dog has never seen.<br>\n- 1 minute on how the classifier was trained and what I would improve.<br>\n- I can explain any part of my code the teacher picks, especially every line that moves a motor.<br>\n- Final comparison of the two students' accuracy results.</p>\n<p><strong>Fallback:</strong> if the dog is unavailable, the full demo runs in simulation on the PC.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate \"go\".<br>\n- The live demo is on Thursday 2027-01-07 (owner, 2026-12-05).</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#8FBCBB",
+        "id": 22,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 8,
+        "subject": "[EP8] Safety, documentation and demo"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 156,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307724987166,
+    "milestone": 7,
+    "milestone_name": "Sprint 4 - Polish and show",
+    "milestone_slug": "sprint-4-polish-and-show",
+    "modified_date": "2026-12-05T13:52:29.087Z",
+    "neighbors": {
+      "next": {
+        "id": 157,
+        "ref": 155,
+        "subject": "As a student, I show that the spec changed before the code every time so that the SDD process is traceable"
+      },
+      "previous": {
+        "id": 155,
+        "ref": 145,
+        "subject": "As a student, the README lets someone else run the project and lists honestly what does not work"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 175
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 149,
+    "sprint_order": 1796307724956238,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I rehearse a 5-minute live demo on items the dog has never seen",
+    "swimlane": null,
+    "tags": [
+      [
+        "demo",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 3.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 4,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796307727166952,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-03T14:22:07.191Z",
+    "description": "**Acceptance criteria (graded: Spec-driven process, 4 points)**\n- Git history shows spec/plan/tasks commits before the matching code commits.\n- principles, spec, plan and tasks agree with each other and with the code.\n- Every task has a check and a commit; Taiga exports are committed.\n- Weekly pass/fail reviews are written (weeks 1 to 4).",
+    "description_html": "<p><strong>Acceptance criteria (graded: Spec-driven process, 4 points)</strong><br>\n- Git history shows spec/plan/tasks commits before the matching code commits.<br>\n- principles, spec, plan and tasks agree with each other and with the code.<br>\n- Every task has a check and a commit; Taiga exports are committed.<br>\n- Weekly pass/fail reviews are written (weeks 1 to 4).</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#B48EAD",
+        "id": 16,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 2,
+        "subject": "[EP2] Spec-driven development (SDD) process"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 157,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796307727191831,
+    "milestone": 7,
+    "milestone_name": "Sprint 4 - Polish and show",
+    "milestone_slug": "sprint-4-polish-and-show",
+    "modified_date": "2026-12-04T12:11:55.489Z",
+    "neighbors": {
+      "next": {
+        "id": 158,
+        "ref": 160,
+        "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
+      },
+      "previous": {
+        "id": 156,
+        "ref": 149,
+        "subject": "As a student, I rehearse a 5-minute live demo on items the dog has never seen"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 174
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 155,
+    "sprint_order": 1796307727167007,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I show that the spec changed before the code every time so that the SDD process is traceable",
+    "swimlane": null,
+    "tags": [
+      [
+        "sdd",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 2.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796380131852498,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-04T10:28:51.878Z",
+    "description": "**Goal:** run the whole PC version in Docker so that a missing prerequisite is found at once. **The Pi has no Docker and does not use it**: on the dog the project runs directly with `/usr/bin/python3`.\n\n**Acceptance criteria**\n- `Dockerfile` and `docker-compose.yml` build an image with the PC dependencies only (no `robot_hat`, `vilib` or `picamera2`).\n- Settings come from `.env` (`env_file: .env`), never written in the image.\n- `docker compose run --rm check` runs `scripts/check_prereqs.py`: Python version, packages, `.env` variable names (not values), folders, `/dev/video0` when `CAMERA=webcam`, school AI server reachable. The exit code is not zero when something is missing.\n- The webcam is passed in a separate file `docker-compose.webcam.yml` (`--device /dev/video0`), so the normal compose file also works without a camera.\n- The same `check_prereqs.py` runs on the Pi without Docker (read-only, no movement).\n- README section \"Run with Docker\".\n- Docker verifies only the PC prerequisites; Pi specifics (picamera2, `robot_hat`, arm64) are checked on the dog.\n\n**Validation:** PC (Docker) and dog (check script only, no Docker).\n\n**Decision (owner, 2026-12-04):** the project is put in Docker on the PC; the PiDog has no Docker and will not use it.",
+    "description_html": "<p><strong>Goal:</strong> run the whole PC version in Docker so that a missing prerequisite is found at once. <strong>The Pi has no Docker and does not use it</strong>: on the dog the project runs directly with <code>/usr/bin/python3</code>.</p>\n<p><strong>Acceptance criteria</strong><br>\n- <code>Dockerfile</code> and <code>docker-compose.yml</code> build an image with the PC dependencies only (no <code>robot_hat</code>, <code>vilib</code> or <code>picamera2</code>).<br>\n- Settings come from <code>.env</code> (<code>env_file: .env</code>), never written in the image.<br>\n- <code>docker compose run --rm check</code> runs <code>scripts/check_prereqs.py</code>: Python version, packages, <code>.env</code> variable names (not values), folders, <code>/dev/video0</code> when <code>CAMERA=webcam</code>, school AI server reachable. The exit code is not zero when something is missing.<br>\n- The webcam is passed in a separate file <code>docker-compose.webcam.yml</code> (<code>--device /dev/video0</code>), so the normal compose file also works without a camera.<br>\n- The same <code>check_prereqs.py</code> runs on the Pi without Docker (read-only, no movement).<br>\n- README section \"Run with Docker\".<br>\n- Docker verifies only the PC prerequisites; Pi specifics (picamera2, <code>robot_hat</code>, arm64) are checked on the dog.</p>\n<p><strong>Validation:</strong> PC (Docker) and dog (check script only, no Docker).</p>\n<p><strong>Decision (owner, 2026-12-04):</strong> the project is put in Docker on the PC; the PiDog has no Docker and will not use it.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#5E81AC",
+        "id": 15,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 1,
+        "subject": "[EP1] Environment setup (PC and PiDog)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 158,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796380131878852,
+    "milestone": 4,
+    "milestone_name": "Sprint 1 - Set up and collect",
+    "milestone_slug": "sprint-1-set-up-and-collect",
+    "modified_date": "2026-12-04T12:11:56.121Z",
+    "neighbors": {
+      "next": {
+        "id": 159,
+        "ref": 167,
+        "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
+      },
+      "previous": {
+        "id": 157,
+        "ref": 155,
+        "subject": "As a student, I show that the spec changed before the code every time so that the SDD process is traceable"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 160,
+    "sprint_order": 1796380131852552,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible",
+    "swimlane": null,
+    "tags": [
+      [
+        "docker",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "env",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796380146948018,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-04T10:29:06.975Z",
+    "description": "**Goal:** the object shown is placed in the middle of the image before the picture used for classification is taken. Then the head goes back to its start position and the bin choice happens.\n\n**Acceptance criteria**\n- Sequence: frame -> locate the object -> centre it (small head moves) -> take the photo -> head back to the start position -> classify -> decide -> gesture (bin, voice, tail) or tilt if not sure.\n- Centring uses small steps within the safety limits (yaw -35..35, pitch -20..20, speed <= 60) and a maximum number of steps.\n- If no object is found or it is out of reach, the head does not go beyond the limits, the dog tilts its head and says it does not see an object, and nothing is classified.\n- The photo is taken only when the object is centred within a tolerance (configurable). This centred photo is the one saved in the log.\n- The head always returns to the start position after the photo, even on error.\n- PC: the centring is simulated on screen (a head indicator moves and the picture is shown centred); same decision data as on the dog.\n- How the object is located (for example the largest object on a plain background) is decided in plan.md.\n- At the start of an exercise the dog may sit up so that the camera is higher; \"start position\" for the head means its neutral position in that posture.\n- The bins are in front of the dog, inside the head rotation range (yaw -35..35): the body never turns.\n\n**Validation:** PC (simulation), then dog (owner present, dog on the floor).\n\n**Decision (owner, 2026-12-04):** centre the objects shown in the camera image; return the head to its start position after the photo, then do all the bin-choice processing.\n\n> **Dog rule:** no command to the PiDog without the owner's explicit approval.",
+    "description_html": "<p><strong>Goal:</strong> the object shown is placed in the middle of the image before the picture used for classification is taken. Then the head goes back to its start position and the bin choice happens.</p>\n<p><strong>Acceptance criteria</strong><br>\n- Sequence: frame -&gt; locate the object -&gt; centre it (small head moves) -&gt; take the photo -&gt; head back to the start position -&gt; classify -&gt; decide -&gt; gesture (bin, voice, tail) or tilt if not sure.<br>\n- Centring uses small steps within the safety limits (yaw -35..35, pitch -20..20, speed &lt;= 60) and a maximum number of steps.<br>\n- If no object is found or it is out of reach, the head does not go beyond the limits, the dog tilts its head and says it does not see an object, and nothing is classified.<br>\n- The photo is taken only when the object is centred within a tolerance (configurable). This centred photo is the one saved in the log.<br>\n- The head always returns to the start position after the photo, even on error.<br>\n- PC: the centring is simulated on screen (a head indicator moves and the picture is shown centred); same decision data as on the dog.<br>\n- How the object is located (for example the largest object on a plain background) is decided in plan.md.<br>\n- At the start of an exercise the dog may sit up so that the camera is higher; \"start position\" for the head means its neutral position in that posture.<br>\n- The bins are in front of the dog, inside the head rotation range (yaw -35..35): the body never turns.</p>\n<p><strong>Validation:</strong> PC (simulation), then dog (owner present, dog on the floor).</p>\n<p><strong>Decision (owner, 2026-12-04):</strong> centre the objects shown in the camera image; return the head to its start position after the photo, then do all the bin-choice processing.</p>\n<blockquote>\n<p><strong>Dog rule:</strong> no command to the PiDog without the owner's explicit approval.</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 159,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796380146974993,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:56.764Z",
+    "neighbors": {
+      "next": {
+        "id": 160,
+        "ref": 174,
+        "subject": "As a user, I can send the dog back to its start position (two finger snaps, Esc key or a web button) so that I can stop it when it looks at the wrong object"
+      },
+      "previous": {
+        "id": 158,
+        "ref": 160,
+        "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 177
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 167,
+    "sprint_order": 1796380146948085,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "dog",
+        null
+      ],
+      [
+        "safety",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 8.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796380149749138,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-04T10:29:09.776Z",
+    "description": "**Goal:** a quick way to put the dog back in its start position, for example when it looks at another object than the one intended.\n\n**Acceptance criteria**\n- One function `reset_position()` in the gesture layer stops the current movement, cancels the processing of the current object and puts the dog back in its start position (lying down). The three triggers below call this same function.\n- Two finger snaps heard by a microphone (within a short time window, configurable threshold) trigger it.\n- The `Esc` key on the keyboard triggers it (in the terminal, a lone Esc must be told apart from arrow-key sequences).\n- The web page has a \"Back to start position\" button that triggers it.\n- The reset has priority over everything else and is written to the log with its source (snaps, key, web).\n- The dog's own barks must not trigger the snap detector (listening is paused while the dog speaks).\n- PC: the on-screen head returns to the centre; snaps use the PC microphone, and are skipped with a message if there is none.\n- The start position is lying down (owner decision 2026-12-04). At the start of an exercise the dog may sit up so that the camera is higher; the reset brings it back to lying down.\n- Microphone: the owner allowed a read-only check on the dog (`arecord -l`; the dog is used only by the owner for now). The result is recorded here before the snap detector is built.\n\n**Validation:** PC, then dog (owner present).\n\n**Decision (owner, 2026-12-04):** two finger snaps, the Esc key and a web button return the dog to its start position (lying down).\n\n> **Dog rule:** no command to the PiDog without the owner's explicit approval.",
+    "description_html": "<p><strong>Goal:</strong> a quick way to put the dog back in its start position, for example when it looks at another object than the one intended.</p>\n<p><strong>Acceptance criteria</strong><br>\n- One function <code>reset_position()</code> in the gesture layer stops the current movement, cancels the processing of the current object and puts the dog back in its start position (lying down). The three triggers below call this same function.<br>\n- Two finger snaps heard by a microphone (within a short time window, configurable threshold) trigger it.<br>\n- The <code>Esc</code> key on the keyboard triggers it (in the terminal, a lone Esc must be told apart from arrow-key sequences).<br>\n- The web page has a \"Back to start position\" button that triggers it.<br>\n- The reset has priority over everything else and is written to the log with its source (snaps, key, web).<br>\n- The dog's own barks must not trigger the snap detector (listening is paused while the dog speaks).<br>\n- PC: the on-screen head returns to the centre; snaps use the PC microphone, and are skipped with a message if there is none.<br>\n- The start position is lying down (owner decision 2026-12-04). At the start of an exercise the dog may sit up so that the camera is higher; the reset brings it back to lying down.<br>\n- Microphone: the owner allowed a read-only check on the dog (<code>arecord -l</code>; the dog is used only by the owner for now). The result is recorded here before the snap detector is built.</p>\n<p><strong>Validation:</strong> PC, then dog (owner present).</p>\n<p><strong>Decision (owner, 2026-12-04):</strong> two finger snaps, the Esc key and a web button return the dog to its start position (lying down).</p>\n<blockquote>\n<p><strong>Dog rule:</strong> no command to the PiDog without the owner's explicit approval.</p>\n</blockquote>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#EBCB8B",
+        "id": 19,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 5,
+        "subject": "[EP5] Gesture layer (GESTURE=dog | sim)"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 160,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796380149776555,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:57.391Z",
+    "neighbors": {
+      "next": {
+        "id": 161,
+        "ref": 182,
+        "subject": "As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did"
+      },
+      "previous": {
+        "id": 159,
+        "ref": 167,
+        "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 177
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 174,
+    "sprint_order": 1796380149749196,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, I can send the dog back to its start position (two finger snaps, Esc key or a web button) so that I can stop it when it looks at the wrong object",
+    "swimlane": null,
+    "tags": [
+      [
+        "gesture",
+        null
+      ],
+      [
+        "dog",
+        null
+      ],
+      [
+        "safety",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 8.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 3,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "assigned_users": [],
+    "attachments": [],
+    "backlog_order": 1796380152817247,
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "client_requirement": false,
+    "comment": "",
+    "created_date": "2026-12-04T10:29:12.844Z",
+    "description": "**Acceptance criteria**\n- One entry per object in `logs/`: a JSON Lines file plus one photo file per entry.\n- Each entry has: ISO date and time, the centred photo, category, confidence, threshold used, decision (bin name and colour, or \"not sure\"), gesture performed, mode and settings (CAMERA, GESTURE), dog information (head angles, centring steps, battery voltage, ultrasonic distance when available) and reset events with their source.\n- On the PC the dog information fields are simulated or empty, never invented.\n- When the user corrects an answer, the entry is updated (corrected category) and the photo is also saved under the right category.\n- The web page shows the latest entries with their photo.\n- `logs/` is listed in `.gitignore` (photos stay local). Only objects are photographed, never people.\n\n**Validation:** PC, then dog.\n\n**Decision (owner, 2026-12-04):** save a log with the photo of the object shown, the date, other useful dog information and the bin where the dog puts the object.",
+    "description_html": "<p><strong>Acceptance criteria</strong><br>\n- One entry per object in <code>logs/</code>: a JSON Lines file plus one photo file per entry.<br>\n- Each entry has: ISO date and time, the centred photo, category, confidence, threshold used, decision (bin name and colour, or \"not sure\"), gesture performed, mode and settings (CAMERA, GESTURE), dog information (head angles, centring steps, battery voltage, ultrasonic distance when available) and reset events with their source.<br>\n- On the PC the dog information fields are simulated or empty, never invented.<br>\n- When the user corrects an answer, the entry is updated (corrected category) and the photo is also saved under the right category.<br>\n- The web page shows the latest entries with their photo.<br>\n- <code>logs/</code> is listed in <code>.gitignore</code> (photos stay local). Only objects are photographed, never people.</p>\n<p><strong>Validation:</strong> PC, then dog.</p>\n<p><strong>Decision (owner, 2026-12-04):</strong> save a log with the photo of the object shown, the date, other useful dog information and the bin where the dog puts the object.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "epic_order": null,
+    "epics": [
+      {
+        "color": "#D08770",
+        "id": 20,
+        "project": {
+          "id": 20,
+          "name": "PiDog Recycling Helper",
+          "slug": "pidog-recycling-helper"
+        },
+        "ref": 6,
+        "subject": "[EP6] Web application"
+      }
+    ],
+    "external_reference": null,
+    "finish_date": null,
+    "from_task_ref": null,
+    "generated_from_issue": null,
+    "generated_from_task": null,
+    "id": 161,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "kanban_order": 1796380152844527,
+    "milestone": 6,
+    "milestone_name": "Sprint 3 - Put it on the dog",
+    "milestone_slug": "sprint-3-put-it-on-the-dog",
+    "modified_date": "2026-12-04T12:11:58.027Z",
+    "neighbors": {
+      "next": null,
+      "previous": {
+        "id": 160,
+        "ref": 174,
+        "subject": "As a user, I can send the dog back to its start position (two finger snaps, Esc key or a web button) so that I can stop it when it looks at the wrong object"
+      }
+    },
+    "origin_issue": null,
+    "origin_task": null,
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "points": {
+      "87": 171,
+      "88": 171,
+      "89": 171,
+      "90": 176
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 182,
+    "sprint_order": 1796380152817299,
+    "status": 94,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did",
+    "swimlane": null,
+    "tags": [
+      [
+        "web",
+        null
+      ],
+      [
+        "pc",
+        null
+      ],
+      [
+        "dog",
+        null
+      ]
+    ],
+    "tasks": [],
+    "team_requirement": false,
+    "total_attachments": 0,
+    "total_comments": 0,
+    "total_points": 5.0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "tribe_gig": null,
+    "version": 2,
+    "watchers": []
+  }
+]

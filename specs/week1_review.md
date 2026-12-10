@@ -22,7 +22,7 @@ How to fill it: the last column is for the owner. Put an `x` between the bracket
 | #57 Buddy and example | 2 | none (needs the dog) | TG-58 to TG-60 | [ ] |
 | #160 Docker | 5 | TG-163 | TG-161, 162, 164, 165 (need Docker at school), TG-166 (on the dog) | [ ] |
 
-Points planned: 39 (stories of sprint 1). Points done: 7 so far (#37 = 5, #48 = 2) plus the points of each story the owner completes after the checks above: <owner, total>.
+Points planned: 39 (stories of sprint 1). Points done: 7 of 39 on 2026-12-10 (#37 = 5 and #48 = 2). The other stories wait for the dog (#15, #57, TG-32, TG-166), Docker (#160), the own photos (#52), the first full Taiga export (TG-26, TG-45) and the report TG-13. In Taiga 26 tasks of sprint 1 are closed (the 25 listed above plus TG-49), checked in the export of 2026-12-10 13:37.
 
 ## 2. Tests on the PC and on the dog
 

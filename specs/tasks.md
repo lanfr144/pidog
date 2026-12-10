@@ -1,12 +1,6 @@
 # Tasks (generated from the Taiga export by scripts/export_taiga.py; commit `TG-<ref> text`)
 
-First version generated on 2026-12-05 from the backlog (status at that date); the next `python3 scripts/export_taiga.py` overwrites it from Taiga.
-
 Rule: change `spec.md` first, then `plan.md` and this list, then the code.
-
-Update 2026-12-10 (spec v2.7, after the teacher's mail of the same day): the boxes are ticked only for what is implemented and checked in the repository (files plus tests). The tasks that need the dog, the school PC, Docker, Buddy or the Taiga token stay open until the owner has run their check and written the result (the teacher asked to tick a task only when it is implemented). TG-36 stays open: the teacher's mail grades the specs (3.5/4) but does not name the principles. Teacher approval of the spec (TG-42): mail of 2026-12-10, "Thank you for v2.6", grading 3.5/4. Demo day: only the school LLM server (setting `DEMO=1`, spec 6 and AC-21).
-
-Update 2026-12-06 (spec v2): three bins by default and a configurable label list (TG-50), one simulation path (TG-41, TG-86, TG-170), no log entry when there is no object, `PIDOG_STATUS` / `LLM_STATUS`, datasets RealWaste and TrashNet (`scripts/fetch_datasets.py`), Monday tests (`scripts/monday.sh`). The stories of Taiga that still say four bins or black bin are to be aligned by the owner; the next export overwrites this file.
 
 
 ## Sprint 1 - Set up and collect (2026-12-03 to 2026-12-09)
@@ -85,7 +79,7 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
   Check: categories table matches `labels.json`; limits per bin in section 6 and 7
 - [x] TG-40 [PC] Write the dog appendix (moves, speeds <= 60, yaw -35..35, pitch -20..20)
   Check: dog appendix values match the guide: speed <= 60, yaw -35..35, pitch -20..20
-- [x] TG-41 [PC] Write the simulation behaviour: the dog actuator on a mock dog prints `[SIM]` lines, the page draws the head from the mock state (spec 3, 10)
+- [x] TG-41 [PC] Write the simulation behaviour: the dog actuator on a mock dog prints [SIM] lines, the page draws the head from the mock state (spec 3, 10)
   Check: scenario for simulation prints the `[SIM] ...` line
 - [x] TG-42 [PC] Teacher approval
   Check: teacher's approval recorded
@@ -101,12 +95,12 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
 - [ ] TG-47 [PC] Write the Week 1 review
   Check: `week1_review.md` completed on 2026-12-09, every line pass/fail with evidence
 
-**TG-48** As a student, I choose 4 to 6 waste categories matching the school bins so that the dog points to real bins (2 pts)
+**TG-48** As a student, I choose 3 to 11 bins (a colour plus one or several waste classes) matching the school bins so that the dog points to real bins (2 pts)
 
-- [x] TG-49 [PC] Ask which bins exist at school - DONE: PMC (yellow), Paper (blue), Glass (green), black bin added 2026-12-05; teacher's 3 printed bins: blue, yellow, white (2026-12-08), so glass is white by default
+- [x] TG-49 [PC] Ask which bins exist at school (names, colours, order) - DONE: PMC (yellow), Paper (blue), Glass (green), black bin added 2026-12-05; teacher's 3 printed bins: blue, yellow, white (2026-12-08), so glass is white by default
   Check: school bin list written in spec section 4
 - [x] TG-50 [PC] Write labels.json (catalogue of classes) and the settings BINS, BIN_YAWS, CONF_THRESHOLDS: default 3 bins blue=paper+cardboard, white=glass, yellow=plastic+metal; 3 to 11 bins (spec 4, v2.6)
-  Check: `labels.json` loads in `config.py` (test passes); the default bins are the teacher's 3 printed bins
+  Check: `labels.json` loads in `config.py` (test passes); the default bins are the teacher's 3 printed bins (blue, white, yellow)
 - [x] TG-51 [PC] Propose one yaw angle per bin (within -35..35) as a first estimate
   Check: every yaw in `labels.json` is inside -35..35 (test passes)
 

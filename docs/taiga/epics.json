@@ -1,0 +1,410 @@
+[
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#5E81AC",
+    "created_date": "2026-12-03T14:18:58.351Z",
+    "epics_order": 1796307538315,
+    "id": 15,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-04T10:35:00.023Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 1,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP1] Environment setup (PC and PiDog)",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 1.6333333333333335,
+      "total": 4
+    },
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#B48EAD",
+    "created_date": "2026-12-03T14:18:58.837Z",
+    "epics_order": 1796307538816,
+    "id": 16,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-03T14:18:58.848Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 2,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP2] Spec-driven development (SDD) process",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 2.1666666666666665,
+      "total": 4
+    },
+    "version": 1,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#A3BE8C",
+    "created_date": "2026-12-03T14:18:59.113Z",
+    "epics_order": 1796307539092,
+    "id": 17,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-05T10:21:17.665Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 3,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP3] Data and classifier",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 1.5,
+      "total": 7
+    },
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#88C0D0",
+    "created_date": "2026-12-03T14:18:59.398Z",
+    "epics_order": 1796307539353,
+    "id": 18,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-04T10:35:00.460Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 4,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP4] Camera layer (CAMERA=dog | webcam | folder)",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 0,
+      "total": 2
+    },
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#EBCB8B",
+    "created_date": "2026-12-03T14:18:59.756Z",
+    "epics_order": 1796307539735,
+    "id": 19,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-04T10:35:00.905Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 5,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP5] Gesture layer (GESTURE=dog | sim)",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 0,
+      "total": 7
+    },
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#D08770",
+    "created_date": "2026-12-03T14:19:00.039Z",
+    "epics_order": 1796307540017,
+    "id": 20,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-04T10:35:01.337Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 6,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP6] Web application",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 0,
+      "total": 4
+    },
+    "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#BF616A",
+    "created_date": "2026-12-03T14:19:00.357Z",
+    "epics_order": 1796307540317,
+    "id": 21,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-03T14:19:00.368Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 7,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP7] Deployment and validation on the PiDog",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 0.75,
+      "total": 4
+    },
+    "version": 1,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "client_requirement": false,
+    "color": "#8FBCBB",
+    "created_date": "2026-12-03T14:19:00.665Z",
+    "epics_order": 1796307540644,
+    "id": 22,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "modified_date": "2026-12-03T14:19:00.675Z",
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 8,
+    "status": 95,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[EP8] Safety, documentation and demo",
+    "tags": [],
+    "team_requirement": false,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "user_stories_counts": {
+      "progress": 0,
+      "total": 3
+    },
+    "version": 1,
+    "watchers": []
+  }
+]
