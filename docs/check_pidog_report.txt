@@ -1,0 +1,141 @@
+=============== 1. SYSTEME ===============
+OS            : Ubuntu 24.04.5 LTS
+debian_version: trixie/sid
+Noyau         : 6.18.58.1-microsoft-standard-WSL2
+Environnement : WSL
+Architecture  : x86_64 / 64 bits
+Dossier actuel: /home/lanfr144/pidog   (doit etre sous /home, pas /mnt/c)
+
+=============== 2. PYTHON ===============
+  python3 is /home/lanfr144/miniforge3/bin/python3
+  python3 is /usr/bin/python3
+  python3 is /bin/python3
+  python (PATH) -> /home/lanfr144/miniforge3/bin/python
+  pip3          -> /home/lanfr144/miniforge3/bin/pip3
+
+=============== 3. PAQUETS PYTHON (par interpreteur) ===============
+-----
+Interpreteur : /usr/bin/python3 3.12.3
+  module                       etat     version      remarque
+  smbus2                       OK       0.6.1        bus I2C
+  lgpio                        OK       0.2.0.0      GPIO (paquet apt: python3-lgpio)
+  gpiozero                     OK       2.0.1.post3  
+  spidev                       OK       3.8          
+  serial                       OK       3.5          
+  PIL                          OK       10.2.0       
+  pygame                       OK       2.6.1        son
+  pyaudio                      OK       0.2.14       micro
+  sunfounder_voice_assistant   OK       1.1.9        voix / TTS
+  numpy                        OK       1.26.4       
+  cv2                          OK       -            vilib (paquet apt: python3-opencv)
+  flask                        OK       3.1.3        vilib: flux video web
+  imutils                      OK       0.5.4        vilib
+  qrcode                       OK       8.2          vilib
+  pyzbar                       OK       0.1.9        vilib
+  readchar                     OK       4.2.2        exemples (clavier)
+  picamera2                    absent   -            camera Pi : normal si absent sous WSL
+
+  robot_hat  installe v2.5.8, import OK
+  pidog      installe v1.4.0, import OK
+  vilib      installe v0.4.0, import ECHEC: pkg_resources.DistributionNotFound: The 'picamera2' distribution was not found and is required by the application
+-----
+Interpreteur : /home/lanfr144/miniforge3/bin/python3 3.12.11
+  module                       etat     version      remarque
+  smbus2                       OK       0.6.1        bus I2C
+  lgpio                        OK       0.2.2.0      GPIO (paquet apt: python3-lgpio)
+  gpiozero                     MANQUE   -            
+  spidev                       OK       3.8          
+  serial                       MANQUE   -            
+  PIL                          OK       11.3.0       
+  pygame                       OK       2.6.1        son
+  pyaudio                      OK       0.2.14       micro
+  sunfounder_voice_assistant   MANQUE   -            voix / TTS
+  numpy                        OK       2.3.3        
+  cv2                          absent   -            vilib (paquet apt: python3-opencv)
+  flask                        OK       2.2.5        vilib: flux video web
+  imutils                      absent   -            vilib
+  qrcode                       absent   -            vilib
+  pyzbar                       absent   -            vilib
+  readchar                     absent   -            exemples (clavier)
+  picamera2                    absent   -            camera Pi : normal si absent sous WSL
+
+  robot_hat  installe v2.5.8, import OK
+  pidog      MANQUE (pip: pidog)
+  vilib      MANQUE (pip: vilib)
+
+=============== 4. PAQUETS APT ===============
+  python3-lgpio            installe
+  liblgpio1                installe
+  i2c-tools                installe
+  espeak                   installe
+  libsdl2-dev              installe
+  libsdl2-mixer-dev        installe
+  portaudio19-dev          installe
+  sox                      installe
+  libsox-fmt-mp3           installe
+  libttspico-utils         installe
+  python3-opencv           installe
+  opencv-data              installe
+  ffmpeg                   installe
+  libzbar0                 MANQUE et introuvable (essayez: sudo apt update)
+  python3-pyqt5            installe
+  python3-opengl           installe
+  python3-flask            installe
+  raspi-config             installe
+  python3-picamera2        absent (paquet Raspberry Pi OS : normal sous WSL/Ubuntu)
+  rpicam-apps              absent (paquet Raspberry Pi OS : normal sous WSL/Ubuntu)
+  python3-libcamera        installe
+
+=============== 5. MATERIEL (attendu absent sous WSL) ===============
+  absent  : /proc/device-tree
+  absent  : /dev/i2c-1
+  absent  : /dev/gpiochip0
+  absent  : /dev/spidev0.0
+  absent  : /dev/video0
+  -> sous WSL, le code qui commande les servos/capteurs doit tourner sur le Raspberry Pi.
+
+=============== 6. FICHIERS DU PROJET ===============
+Contenu de /home/lanfr144/pidog:
+total 180
+drwxr-xr-x 15 lanfr144 lanfr144  4096 Dec 10 13:11 .
+drwxr-x--- 44 lanfr144 lanfr144  4096 Dec 10 13:11 ..
+-rw-r--r--  1 lanfr144 lanfr144    83 Dec  5 10:50 .dockerignore
+-rw-r--r--  1 lanfr144 lanfr144  2533 Dec 10 10:25 .env
+-rw-r--r--  1 lanfr144 lanfr144  9732 Dec 10 07:54 .env.example
+drwxr-xr-x  9 lanfr144 lanfr144  4096 Dec 10 10:29 .git
+-rw-r--r--  1 lanfr144 lanfr144   813 Dec  5 10:50 .gitattributes
+-rw-r--r--  1 lanfr144 lanfr144  1120 Dec  8 20:27 .gitignore
+drwxr-xr-x  3 lanfr144 lanfr144  4096 Dec  3 11:06 .pytest_cache
+drwxr-xr-x  4 lanfr144 lanfr144  4096 Dec  8 14:15 .venv313
+-rwxr-xr-x  1 lanfr144 lanfr144  6884 Dec 10 08:31 CLAUDE.md
+-rw-r--r--  1 lanfr144 lanfr144   680 Dec  8 20:27 Dockerfile
+-rw-r--r--  1 lanfr144 lanfr144    10 Dec 10 08:31 LLM_STATUS
+-rw-r--r--  1 lanfr144 lanfr144    10 Dec 10 13:27 PIDOG_STATUS
+-rw-r--r--  1 lanfr144 lanfr144  3362 Dec  8 19:20 README.md
+drwxr-xr-x  4 lanfr144 lanfr144  4096 Dec  8 11:27 data
+-rw-r--r--  1 lanfr144 lanfr144   489 Dec  5 10:50 docker-compose.webcam.yml
+-rw-r--r--  1 lanfr144 lanfr144   677 Dec  5 10:50 docker-compose.yml
+drwxr-xr-x  5 lanfr144 lanfr144  4096 Dec 10 13:30 docs
+drwxr-xr-x  2 lanfr144 lanfr144  4096 Dec  3 11:05 examples
+-rw-r--r--  1 lanfr144 lanfr144  5251 Dec  8 20:18 labels.json
+drwxr-xr-x  2 lanfr144 lanfr144  4096 Dec 10 13:28 logs
+drwxr-xr-x  2 lanfr144 lanfr144  4096 Dec  5 10:50 models
+-rw-r--r--  1 lanfr144 lanfr144   938 Dec  3 14:42 pyproject.toml
+-rw-r--r--  1 lanfr144 lanfr144   114 Dec  8 20:18 requirements-dev.txt
+-rw-r--r--  1 lanfr144 lanfr144   244 Dec  5 14:42 requirements-dog.txt
+-rw-r--r--  1 lanfr144 lanfr144   161 Dec  5 14:42 requirements-pc.txt
+-rw-r--r--  1 lanfr144 lanfr144   201 Dec  5 14:42 requirements-train.txt
+-rw-r--r--  1 lanfr144 lanfr144   231 Dec  5 14:42 requirements.txt
+drwxr-xr-x  3 lanfr144 lanfr144  4096 Dec 10 08:31 scripts
+drwxr-xr-x  2 lanfr144 lanfr144  4096 Dec 10 07:54 specs
+drwxr-xr-x  4 lanfr144 lanfr144  4096 Dec  5 11:00 src
+drwxr-xr-x  4 lanfr144 lanfr144  4096 Dec  8 11:27 test_photos
+drwxr-xr-x  3 lanfr144 lanfr144  4096 Dec 10 08:31 tests
+-rwxr-xr-x  1 lanfr144 lanfr144 12351 Dec  8 12:42 todo_pidog.sh
+-rwxr-xr-x  1 lanfr144 lanfr144  8727 Dec  9 07:46 todo_wsl.sh
+  /opt/vilib : present
+Exemples PiDog trouves :
+  /home/lanfr144/pidog/examples
+  /home/lanfr144/sunfounder-pidog/examples
+
+Fin de la verification.
