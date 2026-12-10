@@ -6,21 +6,23 @@ the "Done?" column below says what is written; nothing is "pass" until the owner
 
 ## 1. Planned vs done
 
-| Story (TG-ref) | Files prepared (2026-12-05) | Still to do by the owner |
-|---|---|---|
-| #9 PC environment | `docs/environment-pc.md`, `requirements*.txt`, `.env.example`, `scripts/check_pidog.sh` | run `check_pidog.sh`, save the report in `docs/` |
-| #15 workspace on the dog | `docs/environment-dog.md` (template), `requirements-dog.txt` | all [DOG] tasks (dog unavailable on 2026-12-05) |
-| #22 Git and Taiga | `.gitignore`, `.gitattributes`, `docs/git-workflow.md`, `scripts/export_taiga.py` | remote, first export, tag 1.0.0 |
-| #28 availability flag | `scripts/pidog_status.sh`, `src/pidog_recycling/config.py`, tests | place the flag on the Pi (TG-32) |
-| #33 principles | `specs/principles.md` | teacher approval (TG-36) |
-| #37 spec | `specs/spec.md` | teacher approval (TG-42) |
-| #43 plan and tasks | `specs/plan.md`, `specs/tasks.md`, this review | complete this review on 2026-12-09 |
-| #48 categories | `labels.json` (yaw angles are a first estimate) | 3 bins by default (spec v2); confirm the 3 categories and colours with the teacher |
-| #52 photos | `docs/photo-protocol.md`, `scripts/split_dataset.py`, `scripts/check_no_people.py` | take the photos (TG-54), split (TG-55), check (TG-56) |
-| #57 Buddy and example | none (needs the dog) | TG-58 to TG-60 |
-| #160 Docker | `Dockerfile`, compose files, `scripts/check_prereqs.py`, README section | run the test of TG-164 (needs Docker) |
+How to fill it: the last column is for the owner. Put an `x` between the brackets (`[x]`) only when every task of the story is ticked in `specs/tasks.md` and its check has been run; otherwise leave `[ ]` and write in "Remaining" what is missing. Points done = the sum of the points of the stories with `[x]`.
 
-Points planned: 39 (stories of sprint 1). Points done: <owner, 2026-12-09>.
+| Story | Pts | Tasks ticked in `tasks.md` (2026-12-10) | Remaining before the story is complete | Done? |
+|---|---|---|---|---|
+| #9 PC environment | 2 | TG-10, 11, 12, 14 | TG-13: run `bash scripts/check_pidog.sh \| tee docs/check_pidog_report.txt` and commit it | [ ] |
+| #15 workspace on the dog | 3 | none (needs the dog) | TG-16 to TG-21 and TG-159, run at school with `docs/environment-dog.md` | [ ] |
+| #22 Git and Taiga | 5 | TG-23, 24, 25, 191 | TG-26 first real Taiga export (needs `TAIGA_TOKEN`); TG-27 commit convention `TG-<ref>` on every commit | [ ] |
+| #28 availability flag | 2 | TG-29, 30, 31 | TG-32 flag placed and read on the Pi | [ ] |
+| #33 principles | 2 | TG-34, 35 | TG-36 teacher approval of the principles (his mail of 2026-12-10 grades the specs, it does not name them) | [ ] |
+| #37 spec | 5 | TG-38, 39, 40, 41, 42 | none: v2.6 accepted by the teacher on 2026-12-10 (3.5/4); v2.7 follows | [x] |
+| #43 plan and tasks | 3 | TG-44, 46 | TG-45 regenerate `tasks.md` from Taiga; TG-47 this review (sections 1 and 4) | [ ] |
+| #48 categories | 2 | TG-49, 50, 51 | none | [x] |
+| #52 photos | 8 | TG-53, 55 | TG-54 own photos (at least 10 objects per class); TG-56 look at the flagged photos | [ ] |
+| #57 Buddy and example | 2 | none (needs the dog) | TG-58 to TG-60 | [ ] |
+| #160 Docker | 5 | TG-163 | TG-161, 162, 164, 165 (need Docker at school), TG-166 (on the dog) | [ ] |
+
+Points planned: 39 (stories of sprint 1). Points done: 7 so far (#37 = 5, #48 = 2) plus the points of each story the owner completes after the checks above: <owner, total>.
 
 ## 2. Tests on the PC and on the dog
 
@@ -45,13 +47,14 @@ Results of 2026-12-07 and 2026-12-08 (logs stay on the PC, never in Git: they ho
 | spec.md | v2.1 to v2.4: dog measures, snaps through the microphone, 3 bins, external LLM as a fallback | teacher's review, Monday tests | change log of spec.md, section 16 |
 | spec.md | v2.5: port 8101 (first student) | the guide gives 8101 | `61906df` |
 | spec.md | v2.6: a bin has a colour and one or several classes (`BINS`); cardboard goes with paper if there is no cardboard bin; unknown object = "not sure" | the teacher prints 3 bins; the assignment is a setting | `29bdcdc`, `389c8fa` |
+| spec.md | v2.7: demo day uses only the school LLM server (`DEMO=1`, AC-21); external LLM accepted for tests only; open point 11 closed | the teacher's mail of 2026-12-10 (v2.6 accepted, 3.5/4) | fix25 |
 
 ## 4. Problems and risks
 
 - The dog and the school LLM server are reachable at school only: the own photos and the Docker test are done there.
 - The grading sheet now comes from the guide (`docs/teacher/`): 4 + 4 + 7 + 5 points. Deadline: specs sent to the teacher before Thursday 2026-12-10.
 - Photos: public photos are ready; own photos (at least 10 objects per class) and the example photos from the sorting company (meeting Thursday 2026-12-17, 16:00) are still to come.
-- Open points for the teacher: acceptance of the external LLM as a fallback only, and the demo date (Thursday 2027-01-07).
+- Answered by the teacher on 2026-12-10: the external LLM is accepted for tests only; on demo day only the internal servers are allowed. Still open: his agreement on the demo date (Thursday 2027-01-07).
 
 ## 5. Next week (sprint 2)
 

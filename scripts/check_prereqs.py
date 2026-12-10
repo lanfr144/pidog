@@ -86,6 +86,21 @@ add("OK", "PIDOG_STATUS", state)
 llm_flag = ROOT / "LLM_STATUS"
 add("OK", "LLM_STATUS", llm_flag.read_text().strip() if llm_flag.is_file() else "unavailable (file missing)")
 
+# 5a. Demo day: only the school LLM server (teacher's rule of 2026-12-10). Checked here from the environment alone,
+# so it also works on the dog where only this script is copied. DEMO=1 means demo day, DEMO=0 (default) means tests.
+demo = (os.environ.get("DEMO") or "0").strip()
+if demo not in ("0", "1"):
+    add("FAIL", "DEMO", f"{demo!r}: expected 0 or 1")
+elif demo == "0":
+    add("OK", "DEMO=0", "tests: the external LLM is allowed as a fallback; set DEMO=1 for the demo")
+else:
+    problems = []
+    if (os.environ.get("LLM_PROVIDER") or "auto").lower() != "school":
+        problems.append("LLM_PROVIDER must be school")
+    if os.environ.get("EXTERNAL_LLM_API_KEY"):
+        problems.append("EXTERNAL_LLM_API_KEY must be empty")
+    add("FAIL" if problems else "OK", "DEMO=1 school LLM only", "; ".join(problems) or "LLM_PROVIDER=school, no external key")
+
 # 5b. Settings, labels and voice format (the same checks as the application at start)
 sys.path.insert(0, str(ROOT / "src"))
 try:

@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: DRAFT v2.6 2026-12-08 (v2 after the teacher's review of 2026-12-06, plus the measures taken on the dog on 2026-12-07 and 2026-12-08) - waiting for teacher approval (TG-42). Taiga: story #37 and the stories it points to.
+Status: v2.7 2026-12-10. v2.6 was accepted by the teacher on 2026-12-10 (mail: the five points of his first review are fixed, the printed bins blue, yellow and white are taken, grading 3.5/4); v2.7 adds the demo-day rule for the LLM (setting `DEMO`, AC-21) (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -143,6 +143,7 @@ Every setting is an environment variable (names in `.env.example`). Order of pri
 | `AI_MODEL_FAST`, `AI_MODEL_GENERAL`, `AI_MODEL_TTS` | school model names | `school-fast`, `school-general`, `school-tts` |
 | `AI_TTS_VOICE`, `VOICE_AUDIO_FORMAT` | voice name, `wav` or `mp3` (decided by the Monday test) | `male-french`, `wav` |
 | `LLM_PROVIDER` | `auto`, `school`, `external` | `auto` |
+| `DEMO` | `0` or `1`. `1` = demo day: only the school LLM server; the application and `scripts/check_prereqs.py` refuse to run unless `LLM_PROVIDER=school` and `EXTERNAL_LLM_API_KEY` is empty (rule of the teacher, 2026-12-10) | `0` |
 | `EXTERNAL_LLM_BASE_URL`, `EXTERNAL_LLM_API_KEY`, `EXTERNAL_LLM_MODEL_FAST`, `EXTERNAL_LLM_MODEL_GENERAL` | the Claude API (`https://api.anthropic.com/v1`, models `claude-haiku-5-5` and `claude-sonnet-5-5`) or any OpenAI-compatible server such as Mistral; the key is the second secret | Claude address and models, key empty |
 | `PIDOG_MAX_SPEED`, `PIDOG_HEAD_YAW_LIMIT`, `PIDOG_HEAD_PITCH_LIMIT` | numbers; can only lower the hard limits 60, 35 and 20 | 60, 35, 20 |
 | `TAIGA_URL`, `TAIGA_PROJECT`, `TAIGA_TOKEN` | export only; real address and token only in `.env` (the token can be typed at the terminal) | empty, 20, empty |
@@ -257,6 +258,7 @@ A story is accepted when its criteria below are met on the PC and, for the dog c
 | AC-18 | Bins and classes are configurable: `BINS` (colour + one or several classes, 3 to 11 bins, at most 6 with `GESTURE=dog`, no duplicate colour, a class in one bin only), yaws computed from the number of bins and inside the limit, `CONF_THRESHOLDS` only for active classes, a class without bin folds (cardboard with paper) or is "not sure"; a wrong value gives `ConfigError` | 4, 6 | unit tests `test_config` | read the active labels in the start log line |
 | AC-19 | Flags: `PIDOG_STATUS` and `LLM_STATUS` are separate; the LLM route is school when `LLM_STATUS=available`, else external when a key is set, else none; `LLM_PROVIDER=school` or `external` never falls back; keys are never printed | 5.9 | unit tests `test_config`, `test_check_llm` | not applicable |
 | AC-20 | `scripts/fetch_datasets.py` fills `$DATA_DIR/external/` with the 4752 RealWaste and 2527 TrashNet photos (prefixes `rw-`, `tn-`), writes `manifest.csv` and the licence files, can be run again without downloading twice, and `--remap` follows a change of `LABELS` | 12 | unit tests with small fake zips; counts printed | not applicable |
+| AC-21 | Demo day uses only the school LLM server: with `DEMO=1` the application and `check_prereqs.py` refuse to run unless `LLM_PROVIDER=school` and `EXTERNAL_LLM_API_KEY` is empty; `DEMO` other than 0 or 1 gives `ConfigError` | 6, 15 | unit tests `test_config` (demo day) and `test_check_prereqs_demo` | `check_prereqs.py` shows `DEMO=1 school LLM only` OK before the demo |
 
 Rules: a criterion that cannot be checked is rewritten until it can; a changed behaviour changes its criterion in the same commit; the weekly review lists which criteria passed, failed or were not checked.
 
@@ -275,7 +277,7 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 7. Demo date: Thursday 2027-01-07 (week 4 of the guide), decided by the owner on 2026-12-05; the teacher's agreement is still to be noted.
 8. Port: the guide gives 8101 to the first student and 8102 to the second; the owner is the first student, so `PORT=8101` (confirmed by the owner on 2026-12-08; a test value of 8081 in `.env` was a mistake). `PORT` must be 1 to 65535, else `ConfigError`.
 9. Voice file format: decided on 2026-12-07: **WAV** (the school TTS refuses MP3; `aplay` is on the dog). `VOICE_AUDIO_FORMAT=wav`. Still to check: one WAV played on the dog speaker, with the owner's "go".
-11. External LLM: the guide names the school server. The external LLM (Claude API) is only a fallback when the school server is unreachable (flag `LLM_STATUS`), receives photos of objects only, never people, and is not used for the demo decision. The demo runs with `LLM_PROVIDER=school`. The teacher is asked to accept this fallback.
+11. External LLM: **accepted by the teacher on 2026-12-10 for tests only**; no external LLM on demo day, the project must run on the internal (school) servers. The external LLM (Claude API) stays a fallback while the school server is unreachable (flag `LLM_STATUS`), receives photos of objects only, never people. For the demo `DEMO=1` is set: `LLM_PROVIDER=school` and no external key (section 6, AC-21). Closed.
 10. Is the school LLM reachable from the classroom? (`scripts/llm_status.sh check`).
 
 ## 16. Change log
@@ -290,3 +292,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-08 | v2.4 the external LLM can be the Claude API (own request format, chosen from the address) or an OpenAI-compatible server (section 6) |
 | 2026-12-08 | v2.5 `PORT`, `PIDOG_MAX_SPEED`, `CAMERA=dog` and the LLM route are validated more strictly (school route needs its key; dog camera needs the dog available); lie-down speed before `close()`; open points 8 and 11 (port 8101, external LLM acceptance) |
 | 2026-12-08 | v2.6 a bin has a colour and one or several classes (`BINS`); the classifier learns the classes; no cardboard bin: cardboard goes with paper; a class in no bin is "not sure"; `inconnu` is trained with the other public photos (sections 4, 5, 6, 12, AC-18) |
+| 2026-12-10 | v2.7 the teacher accepted v2.6 (3.5/4) and the external LLM for tests only; demo day uses the school servers only: setting `DEMO`, AC-21, open point 11 closed (sections 6, 15) |

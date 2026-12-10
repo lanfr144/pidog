@@ -279,6 +279,7 @@ class Settings:
     bins: tuple = ()            # Bin objects, left to right
     fold_into: dict = field(default_factory=dict)  # class without bin -> class whose bin it uses
     llm_provider: str = "auto"
+    demo: bool = False          # DEMO=1: demo day, only the school LLM server (teacher's rule of 2026-12-10)
     llm_status: str = "unavailable"   # flag file LLM_STATUS: is the school LLM reachable?
     external_base_url: str = ""
     external_model_fast: str = ""
@@ -403,6 +404,14 @@ def load_settings(env=None, root: Path = ROOT, pi: bool | None = None, has_webca
     provider = (env.get("LLM_PROVIDER") or "auto").lower()
     if provider not in LLM_PROVIDERS:
         raise ConfigError(f"LLM_PROVIDER={provider!r}: expected one of {LLM_PROVIDERS}")
+    demo_raw = (env.get("DEMO") or "0").strip()
+    if demo_raw not in ("0", "1"):
+        raise ConfigError(f"DEMO={demo_raw!r}: expected 0 or 1")
+    demo = demo_raw == "1"
+    if demo and provider != "school":
+        raise ConfigError("DEMO=1 refused: demo day uses the school LLM server only, set LLM_PROVIDER=school")
+    if demo and external_api_key(env):
+        raise ConfigError("DEMO=1 refused: no external LLM on demo day, empty EXTERNAL_LLM_API_KEY")
     data_dir = (env.get("DATA_DIR") or "~/pidog_data").strip()
     return Settings(
         status=status, on_pi=pi, camera=camera, gesture=gesture, port=port, conf_threshold=default_limit,
@@ -413,7 +422,7 @@ def load_settings(env=None, root: Path = ROOT, pi: bool | None = None, has_webca
         model_general=env.get("AI_MODEL_GENERAL") or Settings.model_general,
         model_tts=env.get("AI_MODEL_TTS") or Settings.model_tts,
         tts_voice=env.get("AI_TTS_VOICE") or Settings.tts_voice,
-        voice_format=voice_format, labels=labels, bins=bins, fold_into=dict(load_labels(root).get("fold_into", {})), llm_provider=provider, llm_status=read_llm_status(root),
+        voice_format=voice_format, labels=labels, bins=bins, fold_into=dict(load_labels(root).get("fold_into", {})), llm_provider=provider, demo=demo, llm_status=read_llm_status(root),
         external_base_url=(env.get("EXTERNAL_LLM_BASE_URL") or "").rstrip("/"),
         external_model_fast=env.get("EXTERNAL_LLM_MODEL_FAST") or "",
         external_model_general=env.get("EXTERNAL_LLM_MODEL_GENERAL") or "",

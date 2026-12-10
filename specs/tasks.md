@@ -4,6 +4,8 @@ First version generated on 2026-12-05 from the backlog (status at that date); th
 
 Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
+Update 2026-12-10 (spec v2.7, after the teacher's mail of the same day): the boxes are ticked only for what is implemented and checked in the repository (files plus tests). The tasks that need the dog, the school PC, Docker, Buddy or the Taiga token stay open until the owner has run their check and written the result (the teacher asked to tick a task only when it is implemented). TG-36 stays open: the teacher's mail grades the specs (3.5/4) but does not name the principles. Teacher approval of the spec (TG-42): mail of 2026-12-10, "Thank you for v2.6", grading 3.5/4. Demo day: only the school LLM server (setting `DEMO=1`, spec 6 and AC-21).
+
 Update 2026-12-06 (spec v2): three bins by default and a configurable label list (TG-50), one simulation path (TG-41, TG-86, TG-170), no log entry when there is no object, `PIDOG_STATUS` / `LLM_STATUS`, datasets RealWaste and TrashNet (`scripts/fetch_datasets.py`), Monday tests (`scripts/monday.sh`). The stories of Taiga that still say four bins or black bin are to be aligned by the owner; the next export overwrites this file.
 
 
@@ -12,15 +14,15 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
 
 **TG-9** As a student, I can set up the development environment on my PC (WSL) so that I can build and test without the dog (2 pts)
 
-- [ ] TG-10 [PC] Write docs/environment-pc.md (WSL, system python vs miniforge, apt packages)
+- [x] TG-10 [PC] Write docs/environment-pc.md (WSL, system python vs miniforge, apt packages)
   Check: file exists; a classmate can rebuild the PC set-up from it
-- [ ] TG-11 [PC] Document the SunFounder install.py patch (trixie/sid version check) and why
+- [x] TG-11 [PC] Document the SunFounder install.py patch (trixie/sid version check) and why
   Check: patched installers run on `trixie/sid`; the text says why
-- [ ] TG-12 [PC] Create requirements.txt (PC) and requirements-dog.txt (extra pip packages on the Pi)
+- [x] TG-12 [PC] Create requirements.txt (PC) and requirements-dog.txt (extra pip packages on the Pi)
   Check: `pip install -r requirements-pc.txt` works in a clean venv; Pi file adds nothing the Pi already has
 - [ ] TG-13 [PC] Keep scripts/check_pidog.sh and store the last report in docs/
   Check: `bash scripts/check_pidog.sh` runs read-only; report saved in docs/
-- [ ] TG-14 [PC] Create .env.example (PIDOG_HOST, PIDOG_SSH_USER, PIDOG_REMOTE_DIR, PIDOG_BASE_URL, SCHOOL_API_KEY, CAMERA, GESTURE, PORT, CONF_THRESHOLD) with no secret
+- [x] TG-14 [PC] Create .env.example (PIDOG_HOST, PIDOG_SSH_USER, PIDOG_REMOTE_DIR, PIDOG_BASE_URL, SCHOOL_API_KEY, CAMERA, GESTURE, PORT, CONF_THRESHOLD) with no secret
   Check: every name used by `check_prereqs.py` is in `.env.example`; no secret value
 
 **TG-15** As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there (3 pts)
@@ -42,59 +44,59 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
 
 **TG-22** As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync (5 pts)
 
-- [ ] TG-23 [PC] Configure the GitHub remote and branch strategy
+- [x] TG-23 [PC] Configure the GitHub remote and branch strategy
   Check: `git push` works; `git remote -v` shows the GitHub URL
-- [ ] TG-24 [PC] Complete .gitignore (.env, .venv, .lgd-nfy*, __pycache__, large datasets decision)
+- [x] TG-24 [PC] Complete .gitignore (.env, .venv, .lgd-nfy*, __pycache__, large datasets decision)
   Check: `git status` never shows `.env`, `PIDOG_STATUS`, photos or logs
-- [ ] TG-25 [PC] Write scripts/export_taiga.py (API -> docs/taiga/*.json + backlog.md)
+- [x] TG-25 [PC] Write scripts/export_taiga.py (API -> docs/taiga/*.json + backlog.md)
   Check: `python3 scripts/export_taiga.py` writes `docs/taiga/*.json`; `PYTHONPATH=src python3 -m unittest discover -s tests -t .` passes
 - [ ] TG-26 [PC] First Taiga export committed to Git
   Check: commit `TG-26` contains `docs/taiga/` and `specs/tasks.md` with 148 tasks
 - [ ] TG-27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
   Check: `git log --oneline` shows `TG-<ref>` on every commit; tag `1.0.0` exists
-- [ ] TG-191 [PC] Add .gitattributes: text files use LF, no CR (development in WSL)
+- [x] TG-191 [PC] Add .gitattributes: text files use LF, no CR (development in WSL)
   Check: `git ls-files --eol` shows `i/lf` for every text file; `git add --renormalize .` changes nothing
 
 **TG-28** As a student, I can see whether the PiDog is available via a flag file so that the app picks PC or dog mode and we do not collide (2 pts)
 
-- [ ] TG-29 [PC] Define the flag format (PIDOG_STATUS = available|unavailable at repo root, listed in .gitignore) in spec.md
+- [x] TG-29 [PC] Define the flag format (PIDOG_STATUS = available|unavailable at repo root, listed in .gitignore) in spec.md
   Check: `spec.md` section 3 and 6 describe the flag; missing file = unavailable
-- [ ] TG-30 [PC] scripts/pidog_status.sh get|set available|unavailable
+- [x] TG-30 [PC] scripts/pidog_status.sh get|set available|unavailable
   Check: `tests/test_status_script.py` passes (get, set, bad value, missing file)
-- [ ] TG-31 [PC] app.py reads the flag to choose default CAMERA/GESTURE (env overrides it)
+- [x] TG-31 [PC] app.py reads the flag to choose default CAMERA/GESTURE (env overrides it)
   Check: `tests/test_config.py` passes: defaults from the flag, env overrides, `GESTURE=dog` refused on the PC
 - [ ] TG-32 [DOG] Place PIDOG_STATUS at the root of the repo copy on the Pi and test reading it (no movement)
   Check: on the Pi, `bash scripts/pidog_status.sh get` prints the flag; no movement
 
 **TG-33** As a student, I write specs/principles.md so that the project rules are fixed before any code (2 pts)
 
-- [ ] TG-34 [PC] Draft specs/principles.md
+- [x] TG-34 [PC] Draft specs/principles.md
   Check: file exists; each principle is short and testable
-- [ ] TG-35 [PC] Review against the Student Guide grading sheet
+- [x] TG-35 [PC] Review against the Student Guide grading sheet
   Check: table in `principles.md` covers the 4 criteria of the guide's grading sheet
 - [ ] TG-36 [PC] Teacher approval recorded in the Git history
   Check: teacher's approval recorded (commit message or file in docs/)
 
 **TG-37** As a student, I write specs/spec.md so that the behaviour of the recycling helper is unambiguous (5 pts)
 
-- [ ] TG-38 [PC] Write the Given/When/Then scenarios
+- [x] TG-38 [PC] Write the Given/When/Then scenarios
   Check: each scenario has Given/When/Then and a number (5.1 to 5.11)
-- [ ] TG-39 [PC] Write the categories and confidence-limit sections
+- [x] TG-39 [PC] Write the categories and confidence-limit sections
   Check: categories table matches `labels.json`; limits per bin in section 6 and 7
-- [ ] TG-40 [PC] Write the dog appendix (moves, speeds <= 60, yaw -35..35, pitch -20..20)
+- [x] TG-40 [PC] Write the dog appendix (moves, speeds <= 60, yaw -35..35, pitch -20..20)
   Check: dog appendix values match the guide: speed <= 60, yaw -35..35, pitch -20..20
-- [ ] TG-41 [PC] Write the simulation behaviour: the dog actuator on a mock dog prints `[SIM]` lines, the page draws the head from the mock state (spec 3, 10)
+- [x] TG-41 [PC] Write the simulation behaviour: the dog actuator on a mock dog prints `[SIM]` lines, the page draws the head from the mock state (spec 3, 10)
   Check: scenario for simulation prints the `[SIM] ...` line
-- [ ] TG-42 [PC] Teacher approval
+- [x] TG-42 [PC] Teacher approval
   Check: teacher's approval recorded
 
 **TG-43** As a student, I write specs/plan.md and specs/tasks.md and keep them in sync with Taiga (3 pts)
 
-- [ ] TG-44 [PC] Write specs/plan.md
+- [x] TG-44 [PC] Write specs/plan.md
   Check: every layer of the plan has an interface that appears in the spec
 - [ ] TG-45 [PC] Generate specs/tasks.md from the Taiga export
   Check: `python3 scripts/export_taiga.py` regenerates `specs/tasks.md`; every task has a check
-- [ ] TG-46 [PC] Write the weekly review template (pass/fail, what changed in the spec)
+- [x] TG-46 [PC] Write the weekly review template (pass/fail, what changed in the spec)
   Check: `weekly_review_template.md` has pass/fail, PC/dog and spec changes
 - [ ] TG-47 [PC] Write the Week 1 review
   Check: `week1_review.md` completed on 2026-12-09, every line pass/fail with evidence
@@ -103,18 +105,18 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
 
 - [x] TG-49 [PC] Ask which bins exist at school - DONE: PMC (yellow), Paper (blue), Glass (green), black bin added 2026-12-05; teacher's 3 printed bins: blue, yellow, white (2026-12-08), so glass is white by default
   Check: school bin list written in spec section 4
-- [ ] TG-50 [PC] Write labels.json (catalogue of 13 labels, presets, colours) and the settings LABELS, BIN_COLORS, BIN_YAWS, CONF_THRESHOLDS: default 3 bins paper_cardboard/blue, glass/green, pmc/yellow; 3 to 11 labels (done, spec 4)
-  Check: `labels.json` loads in `config.py` (test passes); catalogue of 13 labels, 3 active by default
-- [ ] TG-51 [PC] Propose one yaw angle per bin (within -35..35) as a first estimate
+- [x] TG-50 [PC] Write labels.json (catalogue of classes) and the settings BINS, BIN_YAWS, CONF_THRESHOLDS: default 3 bins blue=paper+cardboard, white=glass, yellow=plastic+metal; 3 to 11 bins (spec 4, v2.6)
+  Check: `labels.json` loads in `config.py` (test passes); the default bins are the teacher's 3 printed bins
+- [x] TG-51 [PC] Propose one yaw angle per bin (within -35..35) as a first estimate
   Check: every yaw in `labels.json` is inside -35..35 (test passes)
 
 **TG-52** As a student, I collect and split my own photos so that I have training data and a test set the model never saw (8 pts)
 
-- [ ] TG-53 [PC] Write the photo-taking protocol
+- [x] TG-53 [PC] Write the photo-taking protocol
   Check: `docs/photo-protocol.md` says set-up, counts, names, no people
 - [ ] TG-54 [PC] Take photos with the laptop webcam / phone
   Check: at least 10 objects per label photographed; files named `<label>_<object>_<nnn>.jpg`
-- [ ] TG-55 [PC] Split train / test (about 80 / 20) and count per category
+- [x] TG-55 [PC] Split train / test (about 80 / 20) and count per category
   Check: `python3 scripts/split_dataset.py` prints counts per label; no object on both sides (test passes)
 - [ ] TG-56 [PC] Check there are no people in the photos
   Check: `python3 scripts/check_no_people.py data/raw` run, flagged photos looked at by eye
@@ -134,7 +136,7 @@ Update 2026-12-06 (spec v2): three bins by default and a configurable label list
   Check: `docker build .` succeeds
 - [ ] TG-162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
   Check: `docker compose config` shows `env_file` and the webcam device
-- [ ] TG-163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
+- [x] TG-163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
   Check: `python3 scripts/check_prereqs.py` exits 1 when a required item is missing, 0 when all present
 - [ ] TG-164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
   Check: remove one package: `docker compose run --rm check` reports it and exits 1

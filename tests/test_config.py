@@ -246,6 +246,16 @@ class LlmTests(unittest.TestCase):
         with self.assertRaises(config.ConfigError):
             config.load_settings({"LLM_PROVIDER": "openai"}, self.root, pi=False, has_webcam=True)
 
+    def test_demo_day_allows_only_the_school_llm(self):
+        load = lambda env: config.load_settings(env, self.root, pi=False, has_webcam=True)
+        self.assertFalse(load({}).demo)
+        self.assertFalse(load({"DEMO": "0", "LLM_PROVIDER": "auto", "EXTERNAL_LLM_API_KEY": "k"}).demo)   # tests: external is allowed
+        self.assertTrue(load({"DEMO": "1", "LLM_PROVIDER": "school"}).demo)
+        for env in ({"DEMO": "1"}, {"DEMO": "1", "LLM_PROVIDER": "auto"}, {"DEMO": "1", "LLM_PROVIDER": "external"},
+                    {"DEMO": "1", "LLM_PROVIDER": "school", "EXTERNAL_LLM_API_KEY": "k"}, {"DEMO": "yes"}, {"DEMO": "2"}):
+            with self.assertRaises(config.ConfigError, msg=str(env)):
+                load(env)
+
 
 if __name__ == "__main__":
     unittest.main()

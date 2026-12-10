@@ -29,8 +29,18 @@ Lance toujours les tests et `check_env_sync` / `check_secrets` avant de déclare
 - Ne jamais committer `.env`, clés, jetons, logs du chien ; tout affichage passe par `scripts/infra_guard.py --filter` ; jamais de PASSWORD/PASSWD dans `.env`
 - Ne jamais copier `.env` sur le chien ni afficher clés ou adresses privées dans le chat
 - Ne faire bouger le chien qu'avec le « go » explicite du propriétaire et `PIDOG_STATUS=available` ; arrêter Buddy avant
-- Le LLM externe (Claude) n'est qu'un secours (objets seulement, jamais de personnes) ; la démo tourne avec le serveur de l'école (`LLM_PROVIDER=school`)
-- Commandes données à l'utilisateur : toujours `cd ~/pidog && { ... }` ; jamais de `exit` dans un terminal interactif (il se ferme) ; ne rien lancer si le `cd` échoue
+- Le LLM externe (Claude) n'est qu'un secours (objets seulement, jamais de personnes) ; la démo tourne avec le serveur de l'école seul : `DEMO=1` + `LLM_PROVIDER=school` + `EXTERNAL_LLM_API_KEY` vide (règle du professeur, 2026-12-10)
+- **Demander ce qu'on ne sait pas** : état d'une tâche, valeur, chemin, intention. Ne jamais partir sur une supposition ; poser la question (`AskUserQuestion`) avant d'agir, et ne pas cocher une tâche dont on n'a pas la preuve
+- Commandes données à l'utilisateur : toujours dans le répertoire de référence `project_directory` (ici `pidog`), avec ce gabarit ; jamais de `exit` dans un terminal interactif (il se ferme) ; rien ne se lance si on n'est pas dans `pidog` :
+  ```bash
+  pwd | grep -Eq '/pidog(/|$)' && [ -f "${PWD%%/pidog*}/pidog/CLAUDE.md" ] && {
+  cd "${PWD%%/pidog*}/pidog" &&
+  commande1 &&
+  commande2 &&
+  echo "ok" || echo "erreur ret=$?"
+  } || echo "Pas dans pidog"
+  ```
+  (`/mnt/d/pidog` = données, sans `CLAUDE.md` : refusé ; sur le chien le dossier de référence est `projects/lanfr144`, jamais `~/pidog` = bibliothèque SunFounder)
 - Demander avant toute action irréversible ; en cas de doute sur le périmètre, poser une question
 
 ## Pièges connus
@@ -49,12 +59,12 @@ Lance toujours les tests et `check_env_sync` / `check_secrets` avant de déclare
 - Pour explorer beaucoup de fichiers, déléguer à un sous-agent et ne garder que sa conclusion
 
 ## Façon de travailler
-1. Explorer avant de modifier (lire le vrai dépôt GitHub, ne pas supposer) 2. Plan court au-delà de 3 fichiers 3. Petites étapes vérifiables 4. Vérifier (tests, relecture du diff) 5. Résumer en 2-3 lignes
+1. Explorer avant de modifier (lire le vrai dépôt GitHub) ; ce qu'on ne trouve pas, on le demande 2. Plan court au-delà de 3 fichiers 3. Petites étapes vérifiables 4. Vérifier (tests, relecture du diff) 5. Résumer en 2-3 lignes
 
 ## Style de réponse
 - Concis et direct, pas de récapitulatif de ce qui vient d'être fait
 - Cite les fichiers avec `chemin:ligne` ; signale hypothèses et incertitudes (ex. sens du pitch de la tête, non testé)
 
 ## Références (chargées à la demande)
-- Spécification : `specs/spec.md` (version courante v2.6) ; plan : `specs/plan.md` ; tâches : `specs/tasks.md`
+- Spécification : `specs/spec.md` (version courante v2.7) ; plan : `specs/plan.md` ; tâches : `specs/tasks.md`
 - Photos : `docs/photo-protocol.md` ; chien : `docs/environment-dog.md` ; PC : `docs/environment-pc.md`
