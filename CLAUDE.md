@@ -41,6 +41,7 @@ Lance toujours les tests et `check_env_sync` / `check_secrets` avant de déclare
   } || echo "Pas dans pidog"
   ```
   (`/mnt/d/pidog` = données, sans `CLAUDE.md` : refusé ; sur le chien le dossier de référence est `projects/lanfr144`, jamais `~/pidog` = bibliothèque SunFounder)
+- **Taiga** : si Taiga est utilisé, export tous les jours (`scripts/taiga_daily.sh`, Windows Task Scheduler 08:00, 12:00, 20:00, voir `docs/taiga-backup.md`) ; le nom contient le numéro du jour de la semaine 0..6 (`date +%w`, 0 = dimanche) : 7 versions `taiga_<0..6>` dans `$DATA_DIR/taiga_backup/`, hors Git. Le token reste dans `.env`, jamais dans la tâche planifiée
 - Demander avant toute action irréversible ; en cas de doute sur le périmètre, poser une question
 
 ## Pièges connus

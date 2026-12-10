@@ -1,5 +1,9 @@
+import datetime
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,6 +66,45 @@ class ExportTests(unittest.TestCase):
     def test_secrets_not_in_source(self):
         src = (ROOT / "scripts" / "export_taiga.py").read_text(encoding="utf-8")
         self.assertNotIn("print(token", src)
+
+
+class DailyBackupTests(unittest.TestCase):
+    def test_name_has_the_day_of_the_week_0_to_6(self):
+        # 2026-12-06 is a Sunday: 0 ... 2026-12-12 is a Saturday: 6 (the same number as `date +%w`)
+        names = [et.backup_folder(Path("b"), datetime.date(2026, 12, 6 + i)).name for i in range(7)]
+        self.assertEqual(names, [f"taiga_{i}" for i in range(7)])
+        self.assertEqual(et.backup_folder(Path("b"), datetime.date(2026, 12, 13)).name, "taiga_0")   # a week later: same folder
+
+    def test_backup_writes_only_json_and_touches_no_repository_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tasks_md = ROOT / "specs" / "tasks.md"
+            before = tasks_md.read_bytes()
+            old_fetch, old_argv, old_url = et.fetch_all, sys.argv, os.environ.get("TAIGA_URL")
+            et.fetch_all = lambda base, project: json.loads(json.dumps(DATA))
+            sys.argv = ["export_taiga.py", "--backup-dir", tmp]
+            os.environ["TAIGA_URL"] = "https://taiga.invalid"
+            try:
+                et.main()
+            finally:
+                et.fetch_all, sys.argv = old_fetch, old_argv
+                if old_url is None:
+                    os.environ.pop("TAIGA_URL")
+                else:
+                    os.environ["TAIGA_URL"] = old_url
+            folders = [p for p in Path(tmp).iterdir()]
+            self.assertEqual(len(folders), 1)
+            self.assertRegex(folders[0].name, r"^taiga_[0-6]$")
+            self.assertEqual(sorted(f.name for f in folders[0].iterdir()),
+                             sorted(f"{n}.json" for n in et.RESOURCES))
+            self.assertEqual(tasks_md.read_bytes(), before)
+
+    def test_daily_script_is_valid_bash_and_uses_the_backup_option(self):
+        script = ROOT / "scripts" / "taiga_daily.sh"
+        self.assertEqual(subprocess.run(["bash", "-n", str(script)]).returncode, 0)
+        text = script.read_text(encoding="utf-8")
+        self.assertIn("--backup-dir", text)
+        self.assertIn("infra_guard.py --filter", text)
+        self.assertNotIn("TAIGA_TOKEN=", text)    # no token in the script
 
 
 if __name__ == "__main__":

@@ -9,11 +9,13 @@ token at the terminal (hidden input). Secrets are never printed or written.
     set -a; . ./.env; set +a
     python3 scripts/export_taiga.py                 # export
     python3 scripts/export_taiga.py --from-json docs/taiga    # rebuild the .md files from the saved JSON (no network)
+    python3 scripts/export_taiga.py --backup-dir ~/pidog_data/taiga_backup   # daily backup, see scripts/taiga_daily.sh
 Then:  git add docs/taiga specs/tasks.md && git commit -m "TG-26 Taiga export"
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -90,6 +92,13 @@ def save_json(data: dict, folder: Path) -> None:
         content = sorted(content, key=lambda x: x.get("ref", x.get("id", 0))) if isinstance(content, list) else content
         (folder / f"{name}.json").write_text(json.dumps(content, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                                              encoding="utf-8")
+
+
+def backup_folder(base: Path, today: datetime.date | None = None) -> Path:
+    """Folder of the daily backup: taiga_<d>, d = day of the week 0..6 (0 = Sunday, like `date +%w`).
+    Seven folders are kept; each one is overwritten a week later."""
+    today = today or datetime.date.today()
+    return Path(base) / f"taiga_{today.strftime('%w')}"
 
 
 def load_json(folder: Path) -> dict:
@@ -181,11 +190,23 @@ def write_markdown(data: dict, root: Path = ROOT) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from-json", metavar="FOLDER", help="rebuild the .md files from saved JSON, no network")
+    ap.add_argument("--backup-dir", metavar="FOLDER",
+                    help="daily backup: write only the JSON into FOLDER/taiga_<0..6>/ (day of the week); touches nothing in the repository")
     ap.add_argument("--missing-checks", metavar="SPRINT", help="list tasks without a check up to this sprint name, e.g. 'Sprint 1', no network")
     args = ap.parse_args()
     if args.missing_checks:
         data = load_json(ROOT / "docs" / "taiga")
         print(missing_checks(data, load_checks(), args.missing_checks + "\uffff") or "every task has a check")
+        return
+    if args.backup_dir:
+        base = os.environ.get("TAIGA_URL", "")
+        if not base:
+            sys.exit("Set TAIGA_URL in .env (address of the Taiga server).")
+        # fetch everything first: if the network or the token fails, the previous copy of that weekday is kept
+        data = scrub_data(fetch_all(base, os.environ.get("TAIGA_PROJECT", "20")))
+        folder = backup_folder(Path(args.backup_dir).expanduser())
+        save_json(data, folder)
+        print(f"{datetime.datetime.now():%Y-%m-%d %H:%M} backup: {len(data['userstories'])} stories, {len(data['tasks'])} tasks -> {folder.name}")
         return
     if args.from_json:
         data = load_json(Path(args.from_json))
