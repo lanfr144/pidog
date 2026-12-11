@@ -33,7 +33,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `curl` to `/v1/models` from the Pi gives 200 or 401, not a network error
 - [x] TG-21 [DOG] Record the results in docs/environment-dog.md
   Check: `docs/environment-dog.md` table filled and committed
-- [ ] TG-159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
+- [x] TG-159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
   Check: owner runs `dog_hello.py --go`: tail wags, 3 barks heard, head and tail end centred, legs did not move
 
 **TG-22** As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync (5 pts)
@@ -44,7 +44,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `git status` never shows `.env`, `PIDOG_STATUS`, photos or logs
 - [x] TG-25 [PC] Write scripts/export_taiga.py (API -> docs/taiga/*.json + backlog.md)
   Check: `python3 scripts/export_taiga.py` writes `docs/taiga/*.json`; `PYTHONPATH=src python3 -m unittest discover -s tests -t .` passes
-- [ ] TG-26 [PC] First Taiga export committed to Git
+- [x] TG-26 [PC] First Taiga export committed to Git
   Check: commit `TG-26` contains `docs/taiga/` and `specs/tasks.md` with 148 tasks
 - [ ] TG-27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
   Check: `git log --oneline` shows `TG-<ref>` on every commit; tag `1.0.0` exists
@@ -88,7 +88,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 - [x] TG-44 [PC] Write specs/plan.md
   Check: every layer of the plan has an interface that appears in the spec
-- [ ] TG-45 [PC] Generate specs/tasks.md from the Taiga export
+- [x] TG-45 [PC] Generate specs/tasks.md from the Taiga export
   Check: `python3 scripts/export_taiga.py` regenerates `specs/tasks.md`; every task has a check
 - [x] TG-46 [PC] Write the weekly review template (pass/fail, what changed in the spec)
   Check: `weekly_review_template.md` has pass/fail, PC/dog and spec changes
@@ -126,7 +126,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-160** As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible (5 pts)
 
-- [ ] TG-161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
+- [x] TG-161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
   Check: `docker build .` succeeds
 - [ ] TG-162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
   Check: `docker compose config` shows `env_file` and the webcam device
@@ -134,7 +134,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `python3 scripts/check_prereqs.py` exits 1 when a required item is missing, 0 when all present
 - [ ] TG-164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
   Check: remove one package: `docker compose run --rm check` reports it and exits 1
-- [ ] TG-165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
+- [x] TG-165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
   Check: README section "Run with Docker" followed on a clean WSL by the owner
 - [x] TG-166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
   Check: on the Pi `python3 scripts/check_prereqs.py` runs read-only; result written in `docs/environment-dog.md`

@@ -45,7 +45,7 @@
 - [x] #19 [DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)
 - [x] #20 [DOG] Verify the school AI server is reachable from the Pi (/v1/models)
 - [x] #21 [DOG] Record the results in docs/environment-dog.md
-- [ ] #159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
+- [x] #159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
 
 
 ### #22 As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync  [New, 5 pts]
@@ -66,7 +66,7 @@
 - [x] #23 [PC] Configure the GitHub remote and branch strategy
 - [x] #24 [PC] Complete .gitignore (.env, .venv, .lgd-nfy*, __pycache__, large datasets decision)
 - [x] #25 [PC] Write scripts/export_taiga.py (API -> docs/taiga/*.json + backlog.md)
-- [ ] #26 [PC] First Taiga export committed to Git
+- [x] #26 [PC] First Taiga export committed to Git
 - [ ] #27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
 - [x] #191 [PC] Add .gitattributes: text files use LF, no CR (development in WSL)
 
@@ -134,7 +134,7 @@
 - Every task has a check (`specs/checks.json`, shown in `specs/tasks.md`) and a commit `TG-<ref>`: the guide grades this.
 
 - [x] #44 [PC] Write specs/plan.md
-- [ ] #45 [PC] Generate specs/tasks.md from the Taiga export
+- [x] #45 [PC] Generate specs/tasks.md from the Taiga export
 - [x] #46 [PC] Write the weekly review template (pass/fail, what changed in the spec)
 - [ ] #47 [PC] Write the Week 1 review
 
@@ -209,11 +209,11 @@
 
 **Decision (owner, 2026-12-04):** the project is put in Docker on the PC; the PiDog has no Docker and will not use it.
 
-- [ ] #161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
+- [x] #161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
 - [ ] #162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
 - [x] #163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
 - [ ] #164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
-- [ ] #165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
+- [x] #165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
 - [x] #166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
 
 

@@ -689,7 +689,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307610875,
+    "taskboard_order": 1796307610876,
     "total_comments": 1,
     "total_voters": 0,
     "total_watchers": 1,
@@ -794,7 +794,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307611220,
+    "taskboard_order": 1796307611221,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -897,7 +897,7 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1000,7 +1000,7 @@
         null
       ]
     ],
-    "taskboard_order": 3,
+    "taskboard_order": 4,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1103,7 +1103,7 @@
         null
       ]
     ],
-    "taskboard_order": 2,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1309,7 +1309,7 @@
         null
       ]
     ],
-    "taskboard_order": 2,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1412,7 +1412,7 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1453,17 +1453,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-11T07:01:13.074Z",
     "generated_user_stories": null,
     "id": 124,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:14.271Z",
+    "modified_date": "2026-12-11T07:01:13.070Z",
     "neighbors": {
       "next": {
         "id": 125,
@@ -1494,11 +1494,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 26,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] First Taiga export committed to Git",
     "tags": [
@@ -1515,7 +1515,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307614225,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1539,7 +1539,7 @@
       "ref": 22,
       "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -1563,10 +1563,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:31:14.597Z",
+    "modified_date": "2026-12-11T07:28:55.854Z",
     "neighbors": {
       "next": {
         "id": 126,
@@ -1619,9 +1619,9 @@
       ]
     ],
     "taskboard_order": 1796307621092,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307621092,
     "user_story": 129,
     "user_story_extra_info": {
@@ -1642,8 +1642,10 @@
       "ref": 22,
       "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync"
     },
-    "version": 2,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -2276,10 +2278,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:24.603Z",
+    "modified_date": "2026-12-11T07:32:18.542Z",
     "neighbors": {
       "next": {
         "id": 133,
@@ -2328,9 +2330,9 @@
       ]
     ],
     "taskboard_order": 1796307624555,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307624556,
     "user_story": 131,
     "user_story_extra_info": {
@@ -2351,8 +2353,10 @@
       "ref": 33,
       "subject": "As a student, I write specs/principles.md so that the project rules are fixed before any code"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -2962,17 +2966,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-11T07:01:24.474Z",
     "generated_user_stories": null,
     "id": 139,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:27.867Z",
+    "modified_date": "2026-12-11T07:01:24.470Z",
     "neighbors": {
       "next": {
         "id": 140,
@@ -3003,11 +3007,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 45,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Generate specs/tasks.md from the Taiga export",
     "tags": [
@@ -3020,7 +3024,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307627821,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -3044,7 +3048,7 @@
       "ref": 43,
       "subject": "As a student, I write specs/plan.md and specs/tasks.md and keep them in sync with Taiga"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -3119,7 +3123,7 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -4124,7 +4128,7 @@
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-10T14:38:46.727Z",
+    "modified_date": "2026-12-11T07:06:28.066Z",
     "neighbors": {
       "next": {
         "id": 152,
@@ -4155,11 +4159,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 60,
-    "status": 74,
+    "status": 78,
     "status_extra_info": {
-      "color": "#70728F",
+      "color": "#5178D3",
       "is_closed": false,
-      "name": "New"
+      "name": "Needs Info"
     },
     "subject": "[DOG] Run one SunFounder example (owner present)",
     "tags": [
@@ -4192,7 +4196,7 @@
       "ref": 57,
       "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
     },
-    "version": 2,
+    "version": 3,
     "watchers": []
   },
   {
@@ -11844,17 +11848,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-11T06:59:54.432Z",
     "generated_user_stories": null,
     "id": 229,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:46:31.393Z",
+    "modified_date": "2026-12-11T07:28:09.493Z",
     "neighbors": {
       "next": {
         "id": 231,
@@ -11885,11 +11889,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 159,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)",
     "tags": [
@@ -11906,10 +11910,10 @@
         null
       ]
     ],
-    "taskboard_order": 1796309191347,
-    "total_comments": 0,
+    "taskboard_order": 1,
+    "total_comments": 2,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796309191347,
     "user_story": 128,
     "user_story_extra_info": {
@@ -11930,8 +11934,10 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
-    "watchers": []
+    "version": 4,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -11947,17 +11953,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-11T07:02:35.569Z",
     "generated_user_stories": null,
     "id": 231,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-04T10:28:52.391Z",
+    "modified_date": "2026-12-11T07:02:35.565Z",
     "neighbors": {
       "next": {
         "id": 232,
@@ -11988,11 +11994,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 161,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Write requirements.txt (PC dependencies only) and the Dockerfile",
     "tags": [
@@ -12009,7 +12015,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796380132363,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -12033,7 +12039,7 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -12359,17 +12365,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-11T07:05:28.577Z",
     "generated_user_stories": null,
     "id": 235,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-04T10:28:53.152Z",
+    "modified_date": "2026-12-11T07:05:28.572Z",
     "neighbors": {
       "next": {
         "id": 236,
@@ -12400,11 +12406,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 165,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] README section \"Run with Docker\" (PC only, the Pi does not use Docker)",
     "tags": [
@@ -12421,7 +12427,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796380133122,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -12445,7 +12451,7 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -12524,7 +12530,7 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -14778,7 +14784,7 @@
         null
       ]
     ],
-    "taskboard_order": 3,
+    "taskboard_order": 4,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
