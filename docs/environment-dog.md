@@ -1,7 +1,7 @@
 # Dog environment (TG-16 to TG-21, TG-159)
 
 Status: read-only checks run on 2026-12-10 at 15:02 (`todo_wsl.sh check`, `copy`, `readonly`; owner at the PC). Done: TG-16, TG-19, TG-166.
-Not done yet: TG-17, TG-18 (not needed so far, see the table), TG-159 (moves the dog: owner's "go"). All steps are read-only except where marked MOVES.
+TG-159 done on 2026-12-11 (head, tail and voice, no leg command). TG-17 and TG-18 were closed by the owner. All steps are read-only except where marked MOVES.
 
 Rule: before any command to the dog, check `PIDOG_STATUS` (the dog can be reached; there is no common lock, the two students tell each other when they use it); no movement without the owner's explicit "go". The read-only tests of Monday are in `scripts/monday.sh` (`docs/monday.md`).
 The Pi is a Raspberry Pi 5 with no Docker and no GPU: system Python + a venv with `--system-site-packages`, `onnxruntime` on the CPU.
@@ -16,7 +16,7 @@ The Pi is a Raspberry Pi 5 with no Docker and no GPU: system Python + a venv wit
 | TG-21 | record | paste the results into the table above and commit `TG-21 dog environment` | this table, committed with the measures below |
 | TG-166 | prerequisites on the Pi | `python3 scripts/check_prereqs.py` (via `todo_wsl.sh remote prereqs`) | 2026-12-10 15:02: 22 OK, 9 warnings, 0 missing. The 9 warnings are settings not set on the dog (school key and address, ssh settings, `PIDOG_REMOTE_DIR`, `PIDOG_BASE_URL`): expected, `.env` stays on the PC. The script created `test_photos/`, `logs/` and `data/` in `projects/lanfr144`. DONE |
 | TG-32 | availability flag on the Pi | `bash scripts/pidog_status.sh get` in the Pi folder | DONE 2026-12-10: flag placed on the Pi with the PC-side command below; `get` prints `available` |
-| TG-159 | smoke test (MOVES) | `python3 scripts/dog_hello.py` (dry run), then `--go` only on the owner's "go", Buddy stopped, in a normal ssh session | not run today (moves the dog) |
+| TG-159 | smoke test (MOVES) | `python3 scripts/dog_hello.py` (dry run), then `--go` only on the owner's "go", Buddy stopped, in a normal ssh session | DONE 2026-12-11: `dog_hello.py --go` with the new `dog_parts.py` (no `Pidog()`): the tail wags, the head goes up and back, the 3 barks are heard ("sound played" three times), head and tail end centred. `dog_head.py --pitch -15 --go` holds the head so that the camera looks horizontally (owner). The robot_hat library prints `[sudo] password` lines (see "Hardware fault"); they change nothing for the servos |
 
 Known on 2026-12-04: the real run of `dog_hello.py --go` initialised the sensors (robot_hat, imu_sh3001, rgb_strip, dual_touch,
 sound_direction, sound_effect, ultrasonic) but `speak()` stopped with "Play sound needs to be run with sudo": voice goes through `mpg123 -q`.
@@ -44,12 +44,18 @@ scp -i "$PIDOG_SSH_KEY" scripts/pidog_status.sh PIDOG_STATUS "$PIDOG_SSH_USER@$P
 ssh -i "$PIDOG_SSH_KEY" "$PIDOG_SSH_USER@$PIDOG_HOST" "cd '$R' && mv scripts/PIDOG_STATUS . && bash scripts/pidog_status.sh get"
 ```
 
+## Buddy and the SunFounder examples (TG-58, read-only search of 2026-12-11)
+
+Found in the home folder of the dog user: `pidog-open-day/main.py` (Buddy), `pidog/examples`, `vilib/examples`, `sunfounder-controller/examples`, `robot-hat/examples`. The owner reads `main.py` and the examples and writes what they do (TG-58); nothing is run (the examples move the legs, TG-60 is blocked by the burnt servo).
+
 ## Hardware fault (owner, 2026-12-10)
 
 One servo motor of the dog is burnt: **the legs must not move** (no walking, no lying down by script). Only the head, the tail, the
 voice (`mpg123`) and the camera are used. The burnt servo is on the **rear-left leg, the lower servo, the one closest to the foot**; it is **unplugged** (owner, 2026-12-10). Answers:
 - `Pidog()` DOES send angles to the leg servos when it starts (`pidog.py` read on 2026-12-10: `Robot(pin_list=leg_pins, ... init_angles=lie pose)`), and `close()` calls `stop_and_lie()`: it is never used (fix31). `scripts/dog_parts.py` drives head (pins 4, 6, 5) and tail (pin 9) with `robot_hat.Robot`; `create_pidog()` refuses the real `Pidog()` unless `PIDOG_LEGS_OK=1`;
-- `dog_hello.py` and `dog_head.py` are rewritten for head and tail only and end with head and tail centred; spec v2.8 and the TG-159 check say so. Not yet run on the dog: first `--go` needs the owner's "go", Buddy stopped, and the sign of `--pitch` and the tail swing are to be checked by eye;
+- `dog_hello.py` and `dog_head.py` are rewritten for head and tail only and end with head and tail centred; spec v2.8 and the TG-159 check say so. Run on the dog on 2026-12-11: they work (see TG-159). Camera horizontal: `--pitch -15`. Tail swing 25 degrees: seen by the owner, no change asked;
+- incident 2026-12-10: the first `--go` ran the OLD copies of `dog_head.py` and `dog_hello.py` that were still on the dog (they create `Pidog()`): the leg servos received angles (the burnt one was unplugged). Lesson: run `./todo_wsl.sh copy` after every patch that touches the dog scripts, and check `grep -c "legs not used" dog_head.py dog_hello.py` on the dog before any `--go`;
+- `robot_hat` runs `sudo chmod` and `sudo chown` in the background (`filedb.py` lines 72 and 74, `config.py` lines 61 and 64, `utils.py` line 46 for the volume): a `[sudo] password` line appears and takes the keyboard. Type `sudo -v` (your own password, typed by you) before `dog_head.py --go` and never type while the prompt is shown;
 - the demo only needs the head, the tail and the voice (spec 3): no leg movement is required.
 
 Everything above can be run from the PC with `todo_wsl.sh` (steps `check`, `readonly`, `audio`, `camera`, `remote <step>`).

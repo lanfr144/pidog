@@ -22,7 +22,7 @@ Lance toujours les tests et `check_env_sync` / `check_secrets` avant de déclare
 ## Conventions
 - Code, commentaires, spec et docs : anglais ; réponses à l'utilisateur : français
 - Livraison : un patch `sprint1_fixNN.patch` vérifié par `git apply --check` dans un clone propre + tests, déposé dans `Topic2_pidog`
-- Commits : `fixNN: message` (ou `type(portée): message`) ; modifications minimales, un sujet par patch
+- Commits (règle TG-27, depuis le 2026-12-11) : `TG-<ref> fixNN: message`, par exemple `TG-159 fix32: dog_hello tested` ; `<ref>` = numéro de la tâche Taiga ; les anciens commits `fixNN:` restent tels quels ; modifications minimales, un sujet par patch
 - Limites matérielles (guide) : vitesse ≤ 60, tête yaw ±35, pitch ±20 ; 3 à 6 bacs sur le chien
 
 ## Règles critiques (ne jamais enfreindre)

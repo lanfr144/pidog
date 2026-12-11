@@ -8,21 +8,21 @@ the "Done?" column below says what is written; nothing is "pass" until the owner
 
 How to fill it: the last column is for the owner. Put an `x` between the brackets (`[x]`) only when every task of the story is ticked in `specs/tasks.md` and its check has been run; otherwise leave `[ ]` and write in "Remaining" what is missing. Points done = the sum of the points of the stories with `[x]`.
 
-| Story | Pts | Tasks ticked in `tasks.md` (2026-12-10) | Remaining before the story is complete | Done? |
+| Story | Pts | Tasks closed in Taiga (export 2026-12-11) | Remaining before the story is complete | Done? |
 |---|---|---|---|---|
-| #9 PC environment | 2 | TG-10, 11, 12, 14 | TG-13: run `bash scripts/check_pidog.sh \| tee docs/check_pidog_report.txt` and commit it | [ ] |
-| #15 workspace on the dog | 3 | none (needs the dog) | TG-16 to TG-21 and TG-159, run at school with `docs/environment-dog.md` | [ ] |
-| #22 Git and Taiga | 5 | TG-23, 24, 25, 191 | TG-26 first real Taiga export (needs `TAIGA_TOKEN`); TG-27 commit convention `TG-<ref>` on every commit | [ ] |
-| #28 availability flag | 2 | TG-29, 30, 31 | TG-32 flag placed and read on the Pi | [ ] |
-| #33 principles | 2 | TG-34, 35 | TG-36 teacher approval of the principles (his mail of 2026-12-10 grades the specs, it does not name them) | [ ] |
-| #37 spec | 5 | TG-38, 39, 40, 41, 42 | none: v2.6 accepted by the teacher on 2026-12-10 (3.5/4); v2.7 follows | [x] |
-| #43 plan and tasks | 3 | TG-44, 46 | TG-45 regenerate `tasks.md` from Taiga; TG-47 this review (sections 1 and 4) | [ ] |
+| #9 PC environment | 2 | TG-10, 11, 12, 13, 14 | none | [x] |
+| #15 workspace on the dog | 3 | TG-16 to TG-21, TG-159 | none: the smoke test ran on 2026-12-11 with head and tail only (see `docs/environment-dog.md`) | [x] |
+| #22 Git and Taiga | 5 | TG-23, 24, 25, 26, 191 | TG-27 closes with fix32 (`TG-<ref>` commit rule, `CLAUDE.md`) | [ ] |
+| #28 availability flag | 2 | TG-29, 30, 31, 32 | none | [x] |
+| #33 principles | 2 | TG-34, 35 | TG-36 closes with fix32 (`docs/approvals.md`) | [ ] |
+| #37 spec | 5 | TG-38, 39, 40, 41, 42 | none: v2.6 accepted by the teacher on 2026-12-10 (3.5/4); v2.7 and v2.8 follow | [x] |
+| #43 plan and tasks | 3 | TG-44, 45, 46 | TG-47 this review (closes with fix32) | [ ] |
 | #48 categories | 2 | TG-49, 50, 51 | none | [x] |
-| #52 photos | 8 | TG-53, 55 | TG-54 own photos (at least 10 objects per class); TG-56 look at the flagged photos | [ ] |
-| #57 Buddy and example | 2 | none (needs the dog) | TG-58 to TG-60 | [ ] |
-| #160 Docker | 5 | TG-163 | TG-161, 162, 164, 165 (need Docker at school), TG-166 (on the dog) | [ ] |
+| #52 photos | 8 | TG-53, 55 | TG-54 own photos of real waste, at least 10 objects per class (the owner has no waste at hand yet); TG-56 check for people on those photos | [ ] |
+| #57 Buddy and example | 2 | none | TG-58 (read `main.py` and the examples), TG-59 (run Buddy once); TG-60 is blocked by the burnt servo | [ ] |
+| #160 Docker | 5 | TG-161, 163, 165, 166 | TG-162 (`docker compose config` shows `env_file` and the webcam device: output seen on 2026-12-11), TG-164 (remove one package, `check` must report it) | [ ] |
 
-Points planned: 39 (stories of sprint 1). Points done: 7 of 39 on 2026-12-10 (#37 = 5 and #48 = 2). The other stories wait for the dog (#15, #57, TG-32, TG-166), Docker (#160), the own photos (#52), the first full Taiga export (TG-26, TG-45) and the report TG-13. In Taiga 26 tasks of sprint 1 are closed (the 25 listed above plus TG-49), checked in the export of 2026-12-10 13:37.
+Points planned: 39 (stories of sprint 1). Points done: 14 of 39 on 2026-12-11 (#9 = 2, #15 = 3, #28 = 2, #37 = 5, #48 = 2). With fix32 and the closing of TG-27, 36 and 47 in Taiga, #22, #33 and #43 add 10 points (24 of 39). The other stories wait for the own photos of real waste (#52), Buddy (#57) and the Docker test (#160). Tasks counted from the Taiga export of 2026-12-11 (commit `bb1da8c`).
 
 ## 2. Tests on the PC and on the dog
 
@@ -47,13 +47,14 @@ Results of 2026-12-07 and 2026-12-08 (logs stay on the PC, never in Git: they ho
 | spec.md | v2.1 to v2.4: dog measures, snaps through the microphone, 3 bins, external LLM as a fallback | teacher's review, Monday tests | change log of spec.md, section 16 |
 | spec.md | v2.5: port 8101 (first student) | the guide gives 8101 | `61906df` |
 | spec.md | v2.6: a bin has a colour and one or several classes (`BINS`); cardboard goes with paper if there is no cardboard bin; unknown object = "not sure" | the teacher prints 3 bins; the assignment is a setting | `29bdcdc`, `389c8fa` |
+| spec.md | v2.8: one leg servo is burnt, legs never move; head and tail only; real `Pidog()` refused; tilt by head roll | owner's report of 2026-12-10 | fix31 |
 | spec.md | v2.7: demo day uses only the school LLM server (`DEMO=1`, AC-21); external LLM accepted for tests only; open point 11 closed | the teacher's mail of 2026-12-10 (v2.6 accepted, 3.5/4) | fix25 |
 
 ## 4. Problems and risks
 
-- The dog and the school LLM server are reachable at school only: the own photos and the Docker test are done there.
+- The dog and the school LLM server were reachable on 2026-12-10 and 2026-12-11. One leg servo of the dog is burnt (unplugged): the legs never move, only head, tail and voice are used (spec v2.8). Risk: the first `--go` on 2026-12-10 ran old scripts that create `Pidog()` and sent angles to the legs; fixed by copying the new scripts and by the guard in `create_pidog()`.
 - The grading sheet now comes from the guide (`docs/teacher/`): 4 + 4 + 7 + 5 points. Deadline: specs sent to the teacher before Thursday 2026-12-10.
-- Photos: public photos are ready; own photos (at least 10 objects per class) and the example photos from the sorting company (meeting Thursday 2026-12-17, 16:00) are still to come.
+- Photos: public photos are ready (5,482 labelled); the own photos taken on 2026-12-11 were test shots without real waste and are deleted; own photos (at least 10 objects per class) and the example photos from the sorting company (meeting Thursday 2026-12-17, 16:00) are still to come.
 - Answered by the teacher on 2026-12-10: the external LLM is accepted for tests only; on demo day only the internal servers are allowed. Still open: his agreement on the demo date (Thursday 2027-01-07).
 
 ## 5. Next week (sprint 2)

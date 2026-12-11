@@ -37,3 +37,14 @@ then follow "After the session".
 1. `python3 scripts/check_no_people.py data/raw`, then look at every flagged photo and at a contact sheet of the others (TG-56).
 2. `python3 scripts/split_dataset.py` -> `data/train/<label>/`, `test_photos/<label>/` (the test set, about a fifth, never trained on) and `data/split.json` with the count per label (TG-55). It is repeatable (`--seed`).
 3. Commit `data/split.json` only; photos stay out of Git (`.gitignore`).
+
+## Head pose of the dog while taking photos
+
+The camera is on the head. For a horizontal view hold the head with the script (head only, the legs never move), in a normal ssh session on the dog, with Buddy stopped:
+
+```bash
+cd ~/projects/lanfr144 && sudo -v && python3 dog_head.py --pitch -15 --go     # Enter ends it
+```
+
+Measured by the owner on 2026-12-11: `--pitch -15` gives a horizontal camera. In a second window on the PC: `./scripts/dog_photos.sh <class> <object> 4` (an object name uses a-z, 0-9 and `-`). Photos of an empty scene or of an object that is not a waste are not training photos: delete them.
+

@@ -15,7 +15,7 @@
  "24": "`git status` never shows `.env`, `PIDOG_STATUS`, photos or logs",
  "25": "`python3 scripts/export_taiga.py` writes `docs/taiga/*.json`; `PYTHONPATH=src python3 -m unittest discover -s tests -t .` passes",
  "26": "commit `TG-26` contains `docs/taiga/` and `specs/tasks.md` with 148 tasks",
- "27": "`git log --oneline` shows `TG-<ref>` on every commit; tag `1.0.0` exists",
+ "27": "`git log --oneline` shows `TG-<ref>` on every commit made since 2026-12-11; tag `1.0.0` exists",
  "29": "`spec.md` section 3 and 6 describe the flag; missing file = unavailable",
  "30": "`tests/test_status_script.py` passes (get, set, bad value, missing file)",
  "31": "`tests/test_config.py` passes: defaults from the flag, env overrides, `GESTURE=dog` refused on the PC",
