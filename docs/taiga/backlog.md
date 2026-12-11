@@ -19,7 +19,7 @@
 - [x] #10 [PC] Write docs/environment-pc.md (WSL, system python vs miniforge, apt packages)
 - [x] #11 [PC] Document the SunFounder install.py patch (trixie/sid version check) and why
 - [x] #12 [PC] Create requirements.txt (PC) and requirements-dog.txt (extra pip packages on the Pi)
-- [ ] #13 [PC] Keep scripts/check_pidog.sh and store the last report in docs/
+- [x] #13 [PC] Keep scripts/check_pidog.sh and store the last report in docs/
 - [x] #14 [PC] Create .env.example (PIDOG_HOST, PIDOG_SSH_USER, PIDOG_REMOTE_DIR, PIDOG_BASE_URL, SCHOOL_API_KEY, CAMERA, GESTURE, PORT, CONF_THRESHOLD) with no secret
 
 
@@ -39,12 +39,12 @@
 
 > **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate "go".
 
-- [ ] #16 [DOG] Check that nobody is using the dog (ps aux, Buddy state)
-- [ ] #17 [DOG] Create ~/projects/lanfr144 and the venv (--system-site-packages)
-- [ ] #18 [DOG] pip install -r requirements-dog.txt
-- [ ] #19 [DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)
-- [ ] #20 [DOG] Verify the school AI server is reachable from the Pi (/v1/models)
-- [ ] #21 [DOG] Record the results in docs/environment-dog.md
+- [x] #16 [DOG] Check that nobody is using the dog (ps aux, Buddy state)
+- [x] #17 [DOG] Create ~/projects/lanfr144 and the venv (--system-site-packages)
+- [x] #18 [DOG] pip install -r requirements-dog.txt
+- [x] #19 [DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)
+- [x] #20 [DOG] Verify the school AI server is reachable from the Pi (/v1/models)
+- [x] #21 [DOG] Record the results in docs/environment-dog.md
 - [ ] #159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
 
 
@@ -89,7 +89,7 @@
 - [x] #29 [PC] Define the flag format (PIDOG_STATUS = available|unavailable at repo root, listed in .gitignore) in spec.md
 - [x] #30 [PC] scripts/pidog_status.sh get|set available|unavailable
 - [x] #31 [PC] app.py reads the flag to choose default CAMERA/GESTURE (env overrides it)
-- [ ] #32 [DOG] Place PIDOG_STATUS at the root of the repo copy on the Pi and test reading it (no movement)
+- [x] #32 [DOG] Place PIDOG_STATUS at the root of the repo copy on the Pi and test reading it (no movement)
 
 
 ### #33 As a student, I write specs/principles.md so that the project rules are fixed before any code  [New, 2 pts]
@@ -214,7 +214,7 @@
 - [x] #163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
 - [ ] #164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
 - [ ] #165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
-- [ ] #166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
+- [x] #166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
 
 
 ## Sprint 2 - Train and test (2026-12-10 to 2026-12-16) - 8 stories, 35 points

@@ -318,17 +318,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:12:55.675Z",
     "generated_user_stories": null,
     "id": 113,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-10T12:32:25.689Z",
+    "modified_date": "2026-12-10T14:12:55.673Z",
     "neighbors": {
       "next": {
         "id": 114,
@@ -359,11 +359,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 13,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Keep scripts/check_pidog.sh and store the last report in docs/",
     "tags": [
@@ -380,7 +380,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307608848,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -404,7 +404,7 @@
       "ref": 9,
       "subject": "As a student, I can set up the development environment on my PC (WSL) so that I can build and test without the dog"
     },
-    "version": 2,
+    "version": 3,
     "watchers": []
   },
   {
@@ -483,7 +483,7 @@
         null
       ]
     ],
-    "taskboard_order": 3,
+    "taskboard_order": 4,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -524,17 +524,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:12:24.956Z",
     "generated_user_stories": null,
     "id": 115,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:10.581Z",
+    "modified_date": "2026-12-10T14:12:24.952Z",
     "neighbors": {
       "next": {
         "id": 116,
@@ -565,11 +565,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 16,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Check that nobody is using the dog (ps aux, Buddy state)",
     "tags": [
@@ -586,7 +586,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307610534,
+    "taskboard_order": 0,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -610,7 +610,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -627,17 +627,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:42:37.551Z",
     "generated_user_stories": null,
     "id": 116,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:10.922Z",
+    "modified_date": "2026-12-10T14:42:37.547Z",
     "neighbors": {
       "next": {
         "id": 117,
@@ -668,11 +668,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 17,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Create ~/projects/lanfr144 and the venv (--system-site-packages)",
     "tags": [
@@ -690,9 +690,9 @@
       ]
     ],
     "taskboard_order": 1796307610875,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307610875,
     "user_story": 128,
     "user_story_extra_info": {
@@ -713,8 +713,10 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -730,17 +732,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:42:58.329Z",
     "generated_user_stories": null,
     "id": 117,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:11.266Z",
+    "modified_date": "2026-12-10T14:42:58.325Z",
     "neighbors": {
       "next": {
         "id": 118,
@@ -771,11 +773,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 18,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] pip install -r requirements-dog.txt",
     "tags": [
@@ -816,7 +818,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -833,17 +835,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:12:27.379Z",
     "generated_user_stories": null,
     "id": 118,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:11.597Z",
+    "modified_date": "2026-12-10T14:12:27.375Z",
     "neighbors": {
       "next": {
         "id": 119,
@@ -874,11 +876,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 19,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)",
     "tags": [
@@ -895,7 +897,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307611552,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -919,7 +921,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -936,17 +938,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:25:40.935Z",
     "generated_user_stories": null,
     "id": 119,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:11.937Z",
+    "modified_date": "2026-12-10T14:25:40.930Z",
     "neighbors": {
       "next": {
         "id": 120,
@@ -977,11 +979,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 20,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Verify the school AI server is reachable from the Pi (/v1/models)",
     "tags": [
@@ -998,7 +1000,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307611891,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1022,7 +1024,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -1039,17 +1041,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:13:15.264Z",
     "generated_user_stories": null,
     "id": 120,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:12.321Z",
+    "modified_date": "2026-12-10T14:13:15.260Z",
     "neighbors": {
       "next": {
         "id": 121,
@@ -1080,11 +1082,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 21,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Record the results in docs/environment-dog.md",
     "tags": [
@@ -1101,7 +1103,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307612275,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1125,7 +1127,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -1822,7 +1824,7 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1925,7 +1927,7 @@
         null
       ]
     ],
-    "taskboard_order": 2,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -1966,17 +1968,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:25:47.604Z",
     "generated_user_stories": null,
     "id": 129,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:46:28.358Z",
+    "modified_date": "2026-12-10T14:25:47.600Z",
     "neighbors": {
       "next": {
         "id": 130,
@@ -2007,11 +2009,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 32,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Place PIDOG_STATUS at the root of the repo copy on the Pi and test reading it (no movement)",
     "tags": [
@@ -2028,7 +2030,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796307622943,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -2052,7 +2054,7 @@
       "ref": 28,
       "subject": "As a student, I can see whether the PiDog is available via a flag file so that the app picks PC or dog mode and we do not collide"
     },
-    "version": 2,
+    "version": 3,
     "watchers": []
   },
   {
@@ -4102,8 +4104,8 @@
     "assigned_to": null,
     "assigned_to_extra_info": null,
     "attachments": [],
-    "blocked_note": "",
-    "blocked_note_html": "",
+    "blocked_note": "Servo motor down.",
+    "blocked_note_html": "<p>Servo motor down.</p>",
     "comment": "",
     "created_date": "2026-12-03T14:20:32.737Z",
     "description": "Requires explicit go.",
@@ -4115,14 +4117,14 @@
     "finished_date": null,
     "generated_user_stories": null,
     "id": 151,
-    "is_blocked": false,
+    "is_blocked": true,
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:32.773Z",
+    "modified_date": "2026-12-10T14:38:46.727Z",
     "neighbors": {
       "next": {
         "id": 152,
@@ -4190,7 +4192,7 @@
       "ref": 57,
       "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {
@@ -12460,17 +12462,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-10T14:12:39.590Z",
     "generated_user_stories": null,
     "id": 236,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": false,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-04T10:28:53.462Z",
+    "modified_date": "2026-12-10T14:12:39.586Z",
     "neighbors": {
       "next": {
         "id": 237,
@@ -12501,11 +12503,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 166,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)",
     "tags": [
@@ -12522,7 +12524,7 @@
         null
       ]
     ],
-    "taskboard_order": 1796380133410,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
@@ -12546,7 +12548,7 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 1,
+    "version": 2,
     "watchers": []
   },
   {

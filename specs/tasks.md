@@ -14,27 +14,27 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: patched installers run on `trixie/sid`; the text says why
 - [x] TG-12 [PC] Create requirements.txt (PC) and requirements-dog.txt (extra pip packages on the Pi)
   Check: `pip install -r requirements-pc.txt` works in a clean venv; Pi file adds nothing the Pi already has
-- [ ] TG-13 [PC] Keep scripts/check_pidog.sh and store the last report in docs/
+- [x] TG-13 [PC] Keep scripts/check_pidog.sh and store the last report in docs/
   Check: `bash scripts/check_pidog.sh` runs read-only; report saved in docs/
 - [x] TG-14 [PC] Create .env.example (PIDOG_HOST, PIDOG_SSH_USER, PIDOG_REMOTE_DIR, PIDOG_BASE_URL, SCHOOL_API_KEY, CAMERA, GESTURE, PORT, CONF_THRESHOLD) with no secret
   Check: every name used by `check_prereqs.py` is in `.env.example`; no secret value
 
 **TG-15** As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there (3 pts)
 
-- [ ] TG-16 [DOG] Check that nobody is using the dog (ps aux, Buddy state)
+- [x] TG-16 [DOG] Check that nobody is using the dog (ps aux, Buddy state)
   Check: `ps aux` shows no `main.py` / `app.py`; Buddy asleep
-- [ ] TG-17 [DOG] Create ~/projects/lanfr144 and the venv (--system-site-packages)
+- [x] TG-17 [DOG] Create ~/projects/lanfr144 and the venv (--system-site-packages)
   Check: folder and `.venv` exist on the Pi; `which python` points into `.venv`
-- [ ] TG-18 [DOG] pip install -r requirements-dog.txt
+- [x] TG-18 [DOG] pip install -r requirements-dog.txt
   Check: `pip install -r requirements-dog.txt` ends without error on the Pi
-- [ ] TG-19 [DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)
+- [x] TG-19 [DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)
   Check: `python3 -c 'import cv2, onnxruntime'` prints no error; `check_prereqs.py` shows no missing package
-- [ ] TG-20 [DOG] Verify the school AI server is reachable from the Pi (/v1/models)
+- [x] TG-20 [DOG] Verify the school AI server is reachable from the Pi (/v1/models)
   Check: `curl` to `/v1/models` from the Pi gives 200 or 401, not a network error
-- [ ] TG-21 [DOG] Record the results in docs/environment-dog.md
+- [x] TG-21 [DOG] Record the results in docs/environment-dog.md
   Check: `docs/environment-dog.md` table filled and committed
 - [ ] TG-159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
-  Check: owner runs `dog_hello.py --go`: tail wags, 3 barks heard, dog ends lying down
+  Check: owner runs `dog_hello.py --go`: tail wags, 3 barks heard, head and tail end centred, legs did not move
 
 **TG-22** As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync (5 pts)
 
@@ -59,7 +59,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `tests/test_status_script.py` passes (get, set, bad value, missing file)
 - [x] TG-31 [PC] app.py reads the flag to choose default CAMERA/GESTURE (env overrides it)
   Check: `tests/test_config.py` passes: defaults from the flag, env overrides, `GESTURE=dog` refused on the PC
-- [ ] TG-32 [DOG] Place PIDOG_STATUS at the root of the repo copy on the Pi and test reading it (no movement)
+- [x] TG-32 [DOG] Place PIDOG_STATUS at the root of the repo copy on the Pi and test reading it (no movement)
   Check: on the Pi, `bash scripts/pidog_status.sh get` prints the flag; no movement
 
 **TG-33** As a student, I write specs/principles.md so that the project rules are fixed before any code (2 pts)
@@ -122,7 +122,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 - [ ] TG-59 [DOG] Run Buddy once (owner present, own time slot)
   Check: Buddy ran once in the owner's time slot; written in the review
 - [ ] TG-60 [DOG] Run one SunFounder example (owner present)
-  Check: one SunFounder example ran; dog ended lying down
+  Check: SunFounder examples move the legs and are NOT run (burnt servo): replace by a head/tail-only check (dog_hello.py --go)
 
 **TG-160** As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible (5 pts)
 
@@ -136,7 +136,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: remove one package: `docker compose run --rm check` reports it and exits 1
 - [ ] TG-165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
   Check: README section "Run with Docker" followed on a clean WSL by the owner
-- [ ] TG-166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
+- [x] TG-166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
   Check: on the Pi `python3 scripts/check_prereqs.py` runs read-only; result written in `docs/environment-dog.md`
 
 ## Sprint 2 - Train and test (2026-12-10 to 2026-12-16)
