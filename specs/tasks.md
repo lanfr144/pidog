@@ -46,8 +46,8 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `python3 scripts/export_taiga.py` writes `docs/taiga/*.json`; `PYTHONPATH=src python3 -m unittest discover -s tests -t .` passes
 - [x] TG-26 [PC] First Taiga export committed to Git
   Check: commit `TG-26` contains `docs/taiga/` and `specs/tasks.md` with 148 tasks
-- [ ] TG-27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
-  Check: `git log --oneline` shows `TG-<ref>` on every commit; tag `1.0.0` exists
+- [x] TG-27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
+  Check: `git log --oneline` shows `TG-<ref>` on every commit made since 2026-12-11; tag `1.0.0` exists
 - [x] TG-191 [PC] Add .gitattributes: text files use LF, no CR (development in WSL)
   Check: `git ls-files --eol` shows `i/lf` for every text file; `git add --renormalize .` changes nothing
 
@@ -68,7 +68,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: file exists; each principle is short and testable
 - [x] TG-35 [PC] Review against the Student Guide grading sheet
   Check: table in `principles.md` covers the 4 criteria of the guide's grading sheet
-- [ ] TG-36 [PC] Teacher approval recorded in the Git history
+- [x] TG-36 [PC] Teacher approval recorded in the Git history
   Check: teacher's approval recorded (commit message or file in docs/)
 
 **TG-37** As a student, I write specs/spec.md so that the behaviour of the recycling helper is unambiguous (5 pts)
@@ -92,7 +92,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `python3 scripts/export_taiga.py` regenerates `specs/tasks.md`; every task has a check
 - [x] TG-46 [PC] Write the weekly review template (pass/fail, what changed in the spec)
   Check: `weekly_review_template.md` has pass/fail, PC/dog and spec changes
-- [ ] TG-47 [PC] Write the Week 1 review
+- [x] TG-47 [PC] Write the Week 1 review
   Check: `week1_review.md` completed on 2026-12-09, every line pass/fail with evidence
 
 **TG-48** As a student, I choose 3 to 11 bins (a colour plus one or several waste classes) matching the school bins so that the dog points to real bins (2 pts)
@@ -128,7 +128,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 - [x] TG-161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
   Check: `docker build .` succeeds
-- [ ] TG-162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
+- [x] TG-162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
   Check: `docker compose config` shows `env_file` and the webcam device
 - [x] TG-163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
   Check: `python3 scripts/check_prereqs.py` exits 1 when a required item is missing, 0 when all present

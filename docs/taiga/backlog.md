@@ -67,7 +67,7 @@
 - [x] #24 [PC] Complete .gitignore (.env, .venv, .lgd-nfy*, __pycache__, large datasets decision)
 - [x] #25 [PC] Write scripts/export_taiga.py (API -> docs/taiga/*.json + backlog.md)
 - [x] #26 [PC] First Taiga export committed to Git
-- [ ] #27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
+- [x] #27 [PC] Define commit convention "TG-<ref> text" and version tags X.Y.Z (1.0.0)
 - [x] #191 [PC] Add .gitattributes: text files use LF, no CR (development in WSL)
 
 
@@ -102,7 +102,7 @@
 
 - [x] #34 [PC] Draft specs/principles.md
 - [x] #35 [PC] Review against the Student Guide grading sheet
-- [ ] #36 [PC] Teacher approval recorded in the Git history
+- [x] #36 [PC] Teacher approval recorded in the Git history
 
 
 ### #37 As a student, I write specs/spec.md so that the behaviour of the recycling helper is unambiguous  [New, 5 pts]
@@ -136,7 +136,7 @@
 - [x] #44 [PC] Write specs/plan.md
 - [x] #45 [PC] Generate specs/tasks.md from the Taiga export
 - [x] #46 [PC] Write the weekly review template (pass/fail, what changed in the spec)
-- [ ] #47 [PC] Write the Week 1 review
+- [x] #47 [PC] Write the Week 1 review
 
 
 ### #48 As a student, I choose 3 to 11 bins (a colour plus one or several waste classes) matching the school bins so that the dog points to real bins  [New, 2 pts]
@@ -210,7 +210,7 @@
 **Decision (owner, 2026-12-04):** the project is put in Docker on the PC; the PiDog has no Docker and will not use it.
 
 - [x] #161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
-- [ ] #162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
+- [x] #162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
 - [x] #163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
 - [ ] #164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
 - [x] #165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)

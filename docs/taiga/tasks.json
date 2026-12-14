@@ -1556,17 +1556,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-14T06:11:40.026Z",
     "generated_user_stories": null,
     "id": 125,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-11T07:28:55.854Z",
+    "modified_date": "2026-12-14T06:11:40.021Z",
     "neighbors": {
       "next": {
         "id": 126,
@@ -1597,11 +1597,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 27,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Define commit convention \"TG-<ref> text\" and version tags X.Y.Z (1.0.0)",
     "tags": [
@@ -1619,7 +1619,7 @@
       ]
     ],
     "taskboard_order": 1796307621092,
-    "total_comments": 1,
+    "total_comments": 2,
     "total_voters": 0,
     "total_watchers": 1,
     "us_order": 1796307621092,
@@ -1642,7 +1642,7 @@
       "ref": 22,
       "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync"
     },
-    "version": 3,
+    "version": 5,
     "watchers": [
       29
     ]
@@ -2271,17 +2271,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-14T06:12:15.089Z",
     "generated_user_stories": null,
     "id": 132,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-11T07:32:18.542Z",
+    "modified_date": "2026-12-14T06:12:15.084Z",
     "neighbors": {
       "next": {
         "id": 133,
@@ -2312,11 +2312,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 36,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Teacher approval recorded in the Git history",
     "tags": [
@@ -2330,7 +2330,7 @@
       ]
     ],
     "taskboard_order": 1796307624555,
-    "total_comments": 1,
+    "total_comments": 2,
     "total_voters": 0,
     "total_watchers": 1,
     "us_order": 1796307624556,
@@ -2353,7 +2353,7 @@
       "ref": 33,
       "subject": "As a student, I write specs/principles.md so that the project rules are fixed before any code"
     },
-    "version": 2,
+    "version": 4,
     "watchers": [
       29
     ]
@@ -3164,17 +3164,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-14T06:12:28.236Z",
     "generated_user_stories": null,
     "id": 141,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:28.436Z",
+    "modified_date": "2026-12-14T06:13:02.664Z",
     "neighbors": {
       "next": {
         "id": 142,
@@ -3205,11 +3205,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 47,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Write the Week 1 review",
     "tags": [
@@ -3223,9 +3223,9 @@
       ]
     ],
     "taskboard_order": 1796307628411,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307628411,
     "user_story": 133,
     "user_story_extra_info": {
@@ -3246,8 +3246,10 @@
       "ref": 43,
       "subject": "As a student, I write specs/plan.md and specs/tasks.md and keep them in sync with Taiga"
     },
-    "version": 1,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -12056,17 +12058,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-14T06:13:26.510Z",
     "generated_user_stories": null,
     "id": 232,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-04T10:28:52.575Z",
+    "modified_date": "2026-12-14T06:13:26.505Z",
     "neighbors": {
       "next": {
         "id": 233,
@@ -12097,11 +12099,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 162,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0",
     "tags": [
@@ -12119,9 +12121,9 @@
       ]
     ],
     "taskboard_order": 1796380132547,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380132547,
     "user_story": 158,
     "user_story_extra_info": {
@@ -12142,8 +12144,10 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 1,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
