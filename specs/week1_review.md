@@ -12,17 +12,17 @@ How to fill it: the last column is for the owner. Put an `x` between the bracket
 |---|---|---|---|---|
 | #9 PC environment | 2 | TG-10, 11, 12, 13, 14 | none | [x] |
 | #15 workspace on the dog | 3 | TG-16 to TG-21, TG-159 | none: the smoke test ran on 2026-12-11 with head and tail only (see `docs/environment-dog.md`) | [x] |
-| #22 Git and Taiga | 5 | TG-23, 24, 25, 26, 191 | TG-27 closes with fix32 (`TG-<ref>` commit rule, `CLAUDE.md`) | [ ] |
+| #22 Git and Taiga | 5 | TG-23, 24, 25, 26, 191 | none: TG-27 closed with fix32 (`TG-<ref>` commit rule, `CLAUDE.md`) | [x] |
 | #28 availability flag | 2 | TG-29, 30, 31, 32 | none | [x] |
-| #33 principles | 2 | TG-34, 35 | TG-36 closes with fix32 (`docs/approvals.md`) | [ ] |
+| #33 principles | 2 | TG-34, 35 | none: TG-36 closed with fix32 (`docs/approvals.md`) | [x] |
 | #37 spec | 5 | TG-38, 39, 40, 41, 42 | none: v2.6 accepted by the teacher on 2026-12-10 (3.5/4); v2.7 and v2.8 follow | [x] |
-| #43 plan and tasks | 3 | TG-44, 45, 46 | TG-47 this review (closes with fix32) | [ ] |
+| #43 plan and tasks | 3 | TG-44, 45, 46 | none: TG-47 this review | [x] |
 | #48 categories | 2 | TG-49, 50, 51 | none | [x] |
 | #52 photos | 8 | TG-53, 55 | TG-54 own photos of real waste, at least 10 objects per class (the owner has no waste at hand yet); TG-56 check for people on those photos | [ ] |
-| #57 Buddy and example | 2 | none | TG-58 (read `main.py` and the examples), TG-59 (run Buddy once); TG-60 is blocked by the burnt servo | [ ] |
-| #160 Docker | 5 | TG-161, 163, 165, 166 | TG-162 (`docker compose config` shows `env_file` and the webcam device: output seen on 2026-12-11), TG-164 (remove one package, `check` must report it) | [ ] |
+| #57 Buddy and example | 2 | TG-58 | TG-58 done (2026-12-15); TG-59 (run Buddy once) and TG-60 (one example) are not run: Buddy and the examples create `Pidog()` and move the legs, a leg servo is burnt (Needs Info + Blocked) | [ ] |
+| #160 Docker | 5 | TG-161, 162, 163, 164, 165, 166 | none: `check` passes (34 OK) and reports a removed package (`requests`, exit code 1, 2026-12-15) | [x] |
 
-Points planned: 39 (stories of sprint 1). Points done: 14 of 39 on 2026-12-11 (#9 = 2, #15 = 3, #28 = 2, #37 = 5, #48 = 2). With fix32 and the closing of TG-27, 36 and 47 in Taiga, #22, #33 and #43 add 10 points (24 of 39). The other stories wait for the own photos of real waste (#52), Buddy (#57) and the Docker test (#160). Tasks counted from the Taiga export of 2026-12-11 (commit `bb1da8c`).
+Points planned: 39 (stories of sprint 1). Points done: 29 of 39 on 2026-12-15 (#9 = 2, #15 = 3, #22 = 5, #28 = 2, #33 = 2, #37 = 5, #43 = 3, #48 = 2, #160 = 5). Not done: #52 (8 points: own photos of real waste, the owner has no waste at hand yet) and #57 (2 points: TG-59 and TG-60 need the legs, a leg servo is burnt). Tasks counted from the Taiga export of 2026-12-11 (commit `c40101b`) and the owner's closings of 2026-12-15.
 
 ## 2. Tests on the PC and on the dog
 

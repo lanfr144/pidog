@@ -46,7 +46,7 @@ ssh -i "$PIDOG_SSH_KEY" "$PIDOG_SSH_USER@$PIDOG_HOST" "cd '$R' && mv scripts/PID
 
 ## Buddy and the SunFounder examples (TG-58, read-only search of 2026-12-11)
 
-Found in the home folder of the dog user: `pidog-open-day/main.py` (Buddy), `pidog/examples`, `vilib/examples`, `sunfounder-controller/examples`, `robot-hat/examples`. The owner reads `main.py` and the examples and writes what they do (TG-58); nothing is run (the examples move the legs, TG-60 is blocked by the burnt servo).
+Found in the home folder of the dog user: `pidog-open-day/main.py` (Buddy), `pidog/examples`, `vilib/examples`, `sunfounder-controller/examples`, `robot-hat/examples`. TG-58 done on 2026-12-15 (read-only): `main.py` has 2,498 lines, a Flask page with the camera stream, and the classes `DogController`, `CameraService`, `ColorBallTracker`, `TrackingController`, `OpenAIService`, `BuddyApp`. `grep` shows `self.dog = Pidog()` (line 919) and `do_action` for postures, tail and head tilts (lines 991 to 1097): **Buddy commands the legs, so TG-59 (run Buddy) and TG-60 (run an example) are NOT run** while the servo is burnt (Taiga: Needs Info + Blocked, to redo when the servo is replaced). The examples of `pidog/examples` do the same.
 
 ## Hardware fault (owner, 2026-12-10)
 
@@ -54,7 +54,7 @@ One servo motor of the dog is burnt: **the legs must not move** (no walking, no 
 voice (`mpg123`) and the camera are used. The burnt servo is on the **rear-left leg, the lower servo, the one closest to the foot**; it is **unplugged** (owner, 2026-12-10). Answers:
 - `Pidog()` DOES send angles to the leg servos when it starts (`pidog.py` read on 2026-12-10: `Robot(pin_list=leg_pins, ... init_angles=lie pose)`), and `close()` calls `stop_and_lie()`: it is never used (fix31). `scripts/dog_parts.py` drives head (pins 4, 6, 5) and tail (pin 9) with `robot_hat.Robot`; `create_pidog()` refuses the real `Pidog()` unless `PIDOG_LEGS_OK=1`;
 - `dog_hello.py` and `dog_head.py` are rewritten for head and tail only and end with head and tail centred; spec v2.8 and the TG-159 check say so. Run on the dog on 2026-12-11: they work (see TG-159). Camera horizontal: `--pitch -15`. Tail swing 25 degrees: seen by the owner, no change asked;
-- incident 2026-12-10: the first `--go` ran the OLD copies of `dog_head.py` and `dog_hello.py` that were still on the dog (they create `Pidog()`): the leg servos received angles (the burnt one was unplugged). Lesson: run `./todo_wsl.sh copy` after every patch that touches the dog scripts, and check `grep -c "legs not used" dog_head.py dog_hello.py` on the dog before any `--go`;
+- incident 2026-12-10: the first `--go` ran the OLD copies of `dog_head.py` and `dog_hello.py` that were still on the dog (they create `Pidog()`): the leg servos received angles and the legs moved (owner, 2026-12-15; the burnt one was unplugged). Lesson: run `./todo_wsl.sh copy` after every patch that touches the dog scripts, and check `grep -c "legs not used" dog_head.py dog_hello.py` on the dog before any `--go`;
 - `robot_hat` runs `sudo chmod` and `sudo chown` in the background (`filedb.py` lines 72 and 74, `config.py` lines 61 and 64, `utils.py` line 46 for the volume): a `[sudo] password` line appears and takes the keyboard. Type `sudo -v` (your own password, typed by you) before `dog_head.py --go` and never type while the prompt is shown;
 - the demo only needs the head, the tail and the voice (spec 3): no leg movement is required.
 

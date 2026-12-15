@@ -28,3 +28,10 @@ The three runs of one day write the same folder, so the last one wins. Test now:
 `ls ~/pidog_data/taiga_backup/ && tail -3 ~/pidog_data/taiga_backup/taiga_daily.log`.
 If the PC was off at the planned time: Task Scheduler, the task, Settings, "Run task as soon as possible after a scheduled start is missed".
 Remove: `schtasks /Delete /TN "PiDog Taiga 0800" /F` (same for 1200 and 2000).
+
+## The token expires
+
+`TAIGA_TOKEN` is the token of the browser session. When Taiga answers `HTTP Error 401: Unauthorized` (the export and the daily backup both fail; the log
+`$DATA_DIR/taiga_backup/taiga_daily.log` shows it), get a new one: sign in to Taiga in the browser, open the console (F12), type
+`localStorage.token`, copy the value without the quotes into the line `TAIGA_TOKEN=` of `.env` (never in the chat, never in Git), then run
+`bash scripts/taiga_daily.sh` once: it must print `backup: 35 stories, 148 tasks -> taiga_<day>`. It happened between 2026-12-10 and 2026-12-14.

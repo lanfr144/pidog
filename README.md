@@ -42,6 +42,29 @@ Webcam in WSL (PowerShell as administrator, once per plug-in): `usbipd list`, `u
 `usbipd attach --wsl --busid <BUSID>`; then in WSL `ls -l /dev/video0`. If it is missing, the WSL kernel has no
 UVC/V4L2 drivers: use `CAMERA=folder` meanwhile.
 
+## Training and evaluation (PC only, sprint 2)
+
+The classes are the active classes of `.env` (`BINS`) plus `inconnu` (not sure). The public photos (`DATA_DIR/external/`, see `docs/datasets.md`)
+are TRAINING photos only; 20 % of them are kept aside as a PROVISIONAL validation (`models/validation.csv`), which is not the test.
+The test is made of own photos of the dog camera in `test_photos/<class>/` that the model never saw (spec section 12).
+
+```bash
+# once: PyTorch for the CPU in the project environment (about 200 MB; the Pi and the Docker image never get it)
+uv pip install --python .venv313/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv313/bin/python onnx scikit-learn matplotlib
+
+set -a; . ./.env; set +a
+.venv313/bin/python scripts/train.py --dry-run                        # counts per class, nothing is trained
+.venv313/bin/python scripts/train.py --epochs 1 --max-per-class 50    # smoke test, a few minutes
+.venv313/bin/python scripts/train.py                                  # the real training -> models/recycling.onnx, models/classes.json
+python3 scripts/check_onnx.py                                         # TG-64: onnxruntime only, no torch
+python3 scripts/evaluate.py --csv models/validation.csv               # provisional validation -> docs/reports/evaluation_validation.md
+python3 scripts/evaluate.py --folder test_photos                      # the real test, once the own photos exist (TG-68)
+```
+
+`models/classes.json` records the training settings, the number of photos per class and the library versions (TG-65). Network:
+MobileNetV3-Small pretrained on ImageNet, all layers fine-tuned, seed 42.
+
 ## Rules in one minute
 
 - Commits: `TG-<ref> short text` (ref = Taiga number). Version tags `X.Y.Z` (1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2.0.0 demo).
