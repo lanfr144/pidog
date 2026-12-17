@@ -14,7 +14,7 @@ PC version first (webcam in WSL or Docker, a mock dog whose head is drawn on the
 | `specs/` | `principles.md`, `spec.md`, `plan.md`, `tasks.md` (generated), weekly reviews. Spec first, then plan, then code |
 | `docs/` | environment (PC, dog), Git workflow, photo protocol, public datasets and their licences (`datasets.md`), Monday tests, Taiga export, bin photos |
 | `src/pidog_recycling/` | the application (sprint 2 onward); `config.py` reads `.env`, `labels.json` and the flags `PIDOG_STATUS` and `LLM_STATUS` |
-| `scripts/` | `pidog_status.sh`, `llm_status.sh`, `export_taiga.py`, `split_dataset.py`, `fetch_datasets.py` (RealWaste, TrashNet), `check_no_people.py`, `check_prereqs.py`, `check_llm.py`, `check_tts.py`, `monday.sh` (read-only tests, see `docs/monday.md`), `check_pidog.sh`, `dog_hello.py`, `dog_gesture.py`, `dog_sweep.py`, `make_voice.py`, `train.py`, `evaluate.py`, `check_onnx.py` (see `docs/dog-session.md`) |
+| `scripts/` | `pidog_status.sh`, `llm_status.sh`, `export_taiga.py`, `split_dataset.py`, `fetch_datasets.py` (RealWaste, TrashNet), `check_no_people.py`, `check_prereqs.py`, `check_llm.py`, `check_tts.py`, `monday.sh` (read-only tests, see `docs/monday.md`), `check_pidog.sh`, `dog_hello.py`, `dog_gesture.py`, `dog_sweep.py`, `make_voice.py`, `llm_classify.py`, `train.py`, `evaluate.py`, `check_onnx.py` (see `docs/dog-session.md`) |
 | `tests/` | `python3 -m unittest discover -s tests -t .` |
 | `labels.json` | catalogue of the labels (13), the presets, the colour names and the dataset classes of each label; the bins (a colour + one or several classes) are chosen in `.env` (`BINS`) |
 

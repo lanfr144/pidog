@@ -22,3 +22,16 @@ and in the Taiga task. Every command is run from the repo (`pwd | grep ...` guar
 Not possible now (code not written yet, or needs the legs): GESTURE=dog with the application (TG-109 as a program, TG-119), centring
 (TG-173), reset with two snaps (TG-181), Buddy and the SunFounder examples (TG-59, 60). Photos of real waste: after the break (laptop
 webcam or phone photos can be taken during the break and kept apart from the dog photos).
+
+## School LLM session (the school LLM is not available during the break either)
+
+Do these while the school server answers (`./scripts/llm_status.sh check` says `available`); on demo day only the school server is allowed (`DEMO=1`).
+
+| # | What | Command | Taiga |
+|---|---|---|---|
+| 1 | Voice files (one per bin, "not sure", "no object"), then commit `voice/` (small, kept in Git) | `python3 scripts/make_voice.py` | TG-112, 113 |
+| 2 | Experiment: the school vision model sorts the same photos as the local model (10 per class of the provisional validation) | `python3 scripts/llm_classify.py --csv models/validation.csv --limit 10` -> `docs/reports/llm_experiment.md` | TG-94, 95 |
+| 3 | Same with the other model, if time | `python3 scripts/llm_classify.py --csv models/validation.csv --limit 10 --model school-general --out docs/reports/llm_experiment_general.md` | TG-95 |
+
+The experiment on the REAL test photos (own photos of the dog) is repeated after the break with `--folder test_photos`.
+
