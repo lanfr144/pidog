@@ -9,7 +9,7 @@ Sentences: the speech of each bin (labels of .env BINS, e.g. "Bac bleu, papier e
 `none` = "Je ne vois pas d'objet". Format = VOICE_AUDIO_FORMAT of .env (wav or mp3), voice = AI_TTS_VOICE. The files are small and are kept in
 Git (voice/) so that the demo does not depend on the network. Each file is checked to be a real audio file of its format.
 The school WAV is streamed with unfinished sizes in its header: they are corrected when the file is written (`--repair` does it for files already
-made, without any network). Copy to the dog with `./todo_wsl.sh copy`, play with `python3 dog_say.py --go` or `dog_gesture.py --voice voice/blue.wav --go`.
+made, without any network). They are also made louder (peak 0.95): the school voice is quiet on the small speaker. Copy to the dog with `./todo_wsl.sh copy`, play with `python3 dog_say.py --go` or `dog_gesture.py --voice voice/blue.wav --go`.
 Exit 0 = all files written, 1 = at least one failed, 2 = a setting is missing.
 """
 from __future__ import annotations
@@ -38,11 +38,11 @@ def sentences(env, lang):
 
 
 def repair(folder):
-    """Set the real sizes in the header of every .wav of the folder. Returns 0 (or 2 when there is nothing to repair)."""
+    """Set the real sizes in the header of every .wav of the folder and make it louder (peak at 0.95 of full scale). Returns 0 (or 2 when there is nothing to repair)."""
     files = sorted(Path(folder).glob("*.wav"))
     for f in files:
         data = f.read_bytes()
-        fixed = check_tts.fix_wav_header(data)
+        fixed = check_tts.normalize_wav(check_tts.fix_wav_header(data))
         if fixed != data:
             f.write_bytes(fixed)
         print(f"  {'repaired' if fixed != data else 'already fine'}: {f.name}")
@@ -80,7 +80,7 @@ def main(argv=None, request=check_tts.request):
     for name, text in todo.items():
         status, data, err = request(base, key, model, voice, text, fmt)
         if status == 200 and check_tts.looks_like(fmt, data):
-            (out / f"{name}.{fmt}").write_bytes(check_tts.fix_wav_header(data) if fmt == "wav" else data)
+            (out / f"{name}.{fmt}").write_bytes(check_tts.normalize_wav(check_tts.fix_wav_header(data)) if fmt == "wav" else data)
             print(f"  OK   {name}.{fmt} ({len(data)} bytes)")
         else:
             bad += 1

@@ -52,6 +52,33 @@ def fix_wav_header(data: bytes) -> bytes:
     return data
 
 
+def normalize_wav(data: bytes, peak: float = 0.95) -> bytes:
+    """Make a 16-bit PCM WAV louder: gain so that its loudest sample reaches `peak` of full scale (never lower than 1). The school voice peaks
+    at 0.3-0.6, which is quiet on the small speaker of the dog. Other data, or a file already loud enough, is returned unchanged."""
+    import array
+    import sys
+    if len(data) < 44 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data
+    fmt = data.find(b"fmt ")
+    dat = data.find(b"data")
+    if fmt < 0 or dat < 0 or int.from_bytes(data[fmt + 8:fmt + 10], "little") != 1 or int.from_bytes(data[fmt + 22:fmt + 24], "little") != 16:
+        return data
+    body = array.array("h")
+    raw = data[dat + 8:]
+    raw = raw[:len(raw) - (len(raw) % 2)]
+    body.frombytes(raw)
+    if sys.byteorder == "big":
+        body.byteswap()
+    top = max((abs(x) for x in body), default=0)
+    if top == 0 or top >= 0.93 * 32767 * peak / 0.95:
+        return data
+    gain = peak * 32767 / top
+    out = array.array("h", (max(-32768, min(32767, int(round(x * gain)))) for x in body))
+    if sys.byteorder == "big":
+        out.byteswap()
+    return data[:dat + 8] + out.tobytes() + data[dat + 8 + len(raw):]
+
+
 def request(base: str, key: str, model: str, voice: str, text: str, fmt: str):
     body = json.dumps({"model": model, "voice": voice, "input": text, "response_format": fmt}).encode()
     req = urllib.request.Request(base.rstrip("/") + "/audio/speech", data=body, method="POST")

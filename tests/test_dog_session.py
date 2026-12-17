@@ -232,6 +232,20 @@ class WavHeader(unittest.TestCase):
         self.assertEqual(mv.check_tts.fix_wav_header(fixed), fixed)
         self.assertEqual(mv.check_tts.fix_wav_header(b"ID3abc"), b"ID3abc")
 
+    def test_normalize_makes_it_louder_once(self):
+        import array
+        import wave
+        quiet = array.array("h", [0, 3000, -4000, 2000] * 100)
+        wav = mv.check_tts.fix_wav_header(streamed_wav(0)[:44] + quiet.tobytes())
+        loud = mv.check_tts.normalize_wav(wav)
+        got = array.array("h")
+        got.frombytes(loud[44:])
+        self.assertEqual(max(abs(x) for x in got), round(0.95 * 32767))
+        self.assertEqual(len(loud), len(wav))
+        self.assertEqual(mv.check_tts.normalize_wav(loud), loud)           # idempotent
+        self.assertEqual(mv.check_tts.normalize_wav(b"ID3xx"), b"ID3xx")
+        self.assertEqual(mv.check_tts.normalize_wav(streamed_wav(0)), streamed_wav(0))  # silence untouched
+
     def test_repair_rewrites_the_files_without_network(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "blue.wav").write_bytes(streamed_wav(50))
