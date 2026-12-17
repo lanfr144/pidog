@@ -48,3 +48,10 @@ cd ~/projects/lanfr144 && sudo -v && python3 dog_head.py --pitch -15 --go     # 
 
 Measured by the owner on 2026-12-11: `--pitch -15` gives a horizontal camera. In a second window on the PC: `./scripts/dog_photos.sh <class> <object> 4` (an object name uses a-z, 0-9 and `-`). Photos of an empty scene or of an object that is not a waste are not training photos: delete them.
 
+## Photos named by object, sorted afterwards (sort_photos.py)
+
+Photos taken without a class (`soda-can_1.jpg`, `newspaper_3.jpg`, in `test_photos/dog_cam/` after `./todo_wsl.sh fetch`) are filed into
+`data/raw/<class>/<class>_<object>_<nnn>.jpg` with `python3 scripts/sort_photos.py soda-can=metal newspaper=paper --go` (dry run without `--go`;
+copies, the originals stay). The class of each object is decided by the owner with the sorting guide of the teacher; an object that is not named is
+left alone. Then `/usr/bin/python3 scripts/check_no_people.py data/raw` and `python3 scripts/split_dataset.py --dry-run`.
+
