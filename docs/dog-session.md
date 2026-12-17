@@ -33,5 +33,5 @@ Do these while the school server answers (`./scripts/llm_status.sh check` says `
 | 2 | Experiment: the school vision model sorts the same photos as the local model (10 per class of the provisional validation) | `python3 scripts/llm_classify.py --csv models/validation.csv --limit 10` -> `docs/reports/llm_experiment.md` | TG-94, 95 |
 | 3 | Same with the other model, if time | `python3 scripts/llm_classify.py --csv models/validation.csv --limit 10 --model school-general --out docs/reports/llm_experiment_general.md` | TG-95 |
 
-The experiment on the REAL test photos (own photos of the dog) is repeated after the break with `--folder test_photos`.
+The school server drops some calls: every answer is kept (`<data-dir>/llm/answers_*.csv`), the same command run again asks only the photos without answer, and `--replay` rebuilds the report without server (with a better local model later). The experiment on the REAL test photos (own photos of the dog) is repeated after the break with `--folder test_photos`.
 

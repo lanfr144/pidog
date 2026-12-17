@@ -43,13 +43,14 @@ class Parse(unittest.TestCase):
 
 
 class Run(unittest.TestCase):
+    data = tempfile.mkdtemp()
     ENV = {"SCHOOL_BASE_URL": "http://x", "SCHOOL_API_KEY": "k", "AI_MODEL_FAST": "m", "DEMO": "0"}
 
     def run_main(self, argv, call):
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.dict(os.environ, self.ENV), mock.patch.object(lc.check_llm, "load_env", return_value=dict(self.ENV)), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = lc.main(argv, call=call)
+            code = lc.main(argv + (["--data-dir", self.data] if "--data-dir" not in argv else []), call=call, sleep=lambda s: None)
         return code, out.getvalue(), err.getvalue()
 
     def test_dry_run_sends_nothing(self):
@@ -92,6 +93,47 @@ class Run(unittest.TestCase):
                                            lambda *a, **k: (0, None, "timed out"))
         self.assertEqual(code, 1)
         self.assertIn("no answer at all", err)
+
+
+    def test_failed_calls_are_retried_then_kept_and_a_second_run_asks_only_the_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder, cj = tree(d)
+            self.data = str(Path(d) / "data")
+            args = ["--folder", folder, "--classes", cj, "--limit", "1", "--onnx", "/none", "--out", str(Path(d) / "r.md")]
+            seen = []
+
+            def flaky(base, path, key, payload, style="openai", **k):
+                seen.append(1)
+                n = len(seen)
+                if n <= 2:                       # the first photo: two failures, then an answer
+                    return 0, None, ""
+                return 200, {"choices": [{"message": {"content": "glass"}}]}, ""
+            code, out, _ = self.run_main(args, flaky)
+            self.assertEqual(code, 0)
+            self.assertEqual(len(seen), 8)       # 6 photos + 2 retries
+            self.assertTrue(list((Path(self.data) / "llm").glob("answers_school_m.csv")))
+            # a photo is lost for good (5 failures): the next run asks only that one
+            seen.clear()
+            kept = lc.load_answers(Path(self.data) / "llm" / "answers_school_m.csv")
+            lost = sorted(kept)[0]
+            del kept[lost]
+            lc.save_answers(Path(self.data) / "llm" / "answers_school_m.csv", kept)
+            code, out, _ = self.run_main(args, lambda *a, **k: seen.append(1) or (200, {"choices": [{"message": {"content": "paper"}}]}, ""))
+            self.assertEqual(len(seen), 1)
+            self.assertIn("answered: 6", (Path(d) / "r.md").read_text())
+
+    def test_replay_needs_no_server(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder, cj = tree(d)
+            self.data = str(Path(d) / "data")
+            args = ["--folder", folder, "--classes", cj, "--limit", "1", "--onnx", "/none", "--out", str(Path(d) / "r.md")]
+            self.run_main(args, lambda *a, **k: (200, {"choices": [{"message": {"content": "metal"}}]}, ""))
+
+            def boom(*a, **k):
+                raise AssertionError("the server must not be called")
+            code, out, _ = self.run_main(args + ["--replay"], boom)
+            self.assertEqual(code, 0)
+            self.assertIn("answered: 6", (Path(d) / "r.md").read_text())
 
     def test_demo_day_refuses_the_external_llm(self):
         with tempfile.TemporaryDirectory() as d:
