@@ -265,6 +265,27 @@ class Say(unittest.TestCase):
         self.assertEqual(played, [])
         self.assertIn("dry run", out.getvalue())
 
+    def test_volume_is_set_before_the_first_file_and_cut_to_0_100(self):
+        with tempfile.TemporaryDirectory() as d:
+            for n in say.DEFAULT:
+                (Path(d) / f"{n}.wav").write_bytes(b"x")
+            order = []
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                say.main(["--go", "--folder", d, "--pause", "0", "--volume", "250"], play=lambda f: order.append("play") or True,
+                         sleep=lambda s: None, set_volume=lambda v: order.append(v) or True)
+            self.assertEqual(order[:2], [250, "play"])
+            self.assertIn("volume 100%: set", out.getvalue())
+
+    def test_set_volume_calls_amixer_with_a_clamped_percent(self):
+        calls = []
+        with mock.patch.object(dp.subprocess, "run", side_effect=lambda cmd, **k: calls.append(cmd) or mock.Mock(returncode=0)):
+            self.assertTrue(dp.set_volume(140))
+            self.assertTrue(dp.set_volume(-5, control="PCM"))
+        self.assertEqual(calls[0], ["amixer", "-q", "sset", "Master", "100%"])
+        self.assertEqual(calls[1], ["amixer", "-q", "sset", "PCM", "0%"])
+        with mock.patch.object(dp.subprocess, "run", side_effect=FileNotFoundError):
+            self.assertFalse(dp.set_volume(50))
+
     def test_go_plays_each_file_and_reports(self):
         with tempfile.TemporaryDirectory() as d:
             for n in say.DEFAULT:

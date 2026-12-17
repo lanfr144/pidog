@@ -95,6 +95,17 @@ def play(path):
     return True
 
 
+def set_volume(percent, control="Master"):
+    """Playback volume of the speaker (ALSA simple control, `amixer sset Master 90%`). 0..100. Returns True when amixer accepted it.
+    On the dog `amixer scontrols` lists Master and Capture (Google voiceHAT sound card); no sudo needed."""
+    percent = max(0, min(100, int(round(percent))))
+    try:
+        r = subprocess.run(["amixer", "-q", "sset", control, f"{percent}%"], check=False, capture_output=True)
+    except FileNotFoundError:
+        return False
+    return r.returncode == 0
+
+
 def bark(path=BARK_FILE):
     """One bark of the SunFounder library."""
     return play(path)
