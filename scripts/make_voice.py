@@ -8,7 +8,8 @@
 Sentences: the speech of each bin (labels of .env BINS, e.g. "Bac bleu, papier et carton"), `unsure` = "Je ne suis pas sûr",
 `none` = "Je ne vois pas d'objet". Format = VOICE_AUDIO_FORMAT of .env (wav or mp3), voice = AI_TTS_VOICE. The files are small and are kept in
 Git (voice/) so that the demo does not depend on the network. Each file is checked to be a real audio file of its format.
-Copy them to the dog with `./todo_wsl.sh copy`, play one with `python3 dog_gesture.py --voice voice/blue.<ext> --go`.
+The school WAV is streamed with unfinished sizes in its header: they are corrected when the file is written (`--repair` does it for files already
+made, without any network). Copy to the dog with `./todo_wsl.sh copy`, play with `python3 dog_say.py --go` or `dog_gesture.py --voice voice/blue.wav --go`.
 Exit 0 = all files written, 1 = at least one failed, 2 = a setting is missing.
 """
 from __future__ import annotations
@@ -36,12 +37,29 @@ def sentences(env, lang):
     return out
 
 
+def repair(folder):
+    """Set the real sizes in the header of every .wav of the folder. Returns 0 (or 2 when there is nothing to repair)."""
+    files = sorted(Path(folder).glob("*.wav"))
+    for f in files:
+        data = f.read_bytes()
+        fixed = check_tts.fix_wav_header(data)
+        if fixed != data:
+            f.write_bytes(fixed)
+        print(f"  {'repaired' if fixed != data else 'already fine'}: {f.name}")
+    if not files:
+        print(f"no .wav file in {folder}")
+    return 0 if files else 2
+
+
 def main(argv=None, request=check_tts.request):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lang", choices=["fr", "en"], default="fr")
     ap.add_argument("--out", default=str(ROOT / "voice"))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--repair", action="store_true", help="only correct the header of the .wav files already in --out (no network)")
     a = ap.parse_args(argv)
+    if a.repair:
+        return repair(Path(a.out))
     import infra_guard
     env = dict(infra_guard.read_env(ROOT / ".env"))
     env.update({k: v for k, v in os.environ.items() if v != "" or k not in env})
@@ -62,7 +80,7 @@ def main(argv=None, request=check_tts.request):
     for name, text in todo.items():
         status, data, err = request(base, key, model, voice, text, fmt)
         if status == 200 and check_tts.looks_like(fmt, data):
-            (out / f"{name}.{fmt}").write_bytes(data)
+            (out / f"{name}.{fmt}").write_bytes(check_tts.fix_wav_header(data) if fmt == "wav" else data)
             print(f"  OK   {name}.{fmt} ({len(data)} bytes)")
         else:
             bad += 1

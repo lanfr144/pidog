@@ -3,9 +3,9 @@
 
 Run it ON THE PI, in a normal ssh session, with Buddy stopped:
 
-    python3 dog_gesture.py --yaw -19 --voice voice/blue.mp3          # dry run: prints the steps, nothing moves
-    python3 dog_gesture.py --yaw -19 --voice voice/blue.mp3 --go     # blue bin: head -19, voice, tail, back to the centre
-    python3 dog_gesture.py --roll 12 --voice voice/unsure.mp3 --go   # "not sure": head tilted by 12, voice, no tail
+    python3 dog_gesture.py --yaw -19 --voice voice/blue.wav          # dry run: prints the steps, nothing moves
+    python3 dog_gesture.py --yaw -19 --voice voice/blue.wav --go     # blue bin: head -19, voice, tail, back to the centre
+    python3 dog_gesture.py --roll 12 --voice voice/unsure.wav --go   # "not sure": head tilted by 12, voice, no tail
     python3 dog_gesture.py --yaw 10 --go --no-wag                    # only the head, to measure where a bin stands
 
 What it is for: TG-109 (first head turn, then voice and tail), TG-110 (calibrate the yaw of each bin at its real place: change
@@ -35,7 +35,7 @@ def main(argv=None):
     ap.add_argument("--yaw", type=float, default=0.0, help="degrees, -35..35 (negative = left, as the bins -19, 0, +19)")
     ap.add_argument("--pitch", type=float, default=dp.CAMERA_PITCH, help="degrees, -20..20 (default: camera horizontal)")
     ap.add_argument("--roll", type=float, default=0.0, help="head tilt in degrees, -20..20 (0 = straight)")
-    ap.add_argument("--voice", help="sound file to play once the head is in place (.mp3 or .wav)")
+    ap.add_argument("--voice", help="sound file to play once the head is in place (.wav or .mp3)")
     ap.add_argument("--no-wag", action="store_true", help="do not wag the tail")
     ap.add_argument("--hold", type=float, default=1.0, help="seconds to stay in the pose after the voice")
     ap.add_argument("--go", action="store_true", help="really move (without it: dry run)")

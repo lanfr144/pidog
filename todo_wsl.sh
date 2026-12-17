@@ -40,9 +40,10 @@ step_check() {
 step_copy() {
   hr "copy: project files to the dog ($R)"
   pi_ssh "mkdir -p '$R/scripts' '$R/dog_photos' '$R/src/pidog_recycling' '$R/models' '$R/voice'"
-  for f in todo_pidog.sh scripts/dog_parts.py scripts/dog_hello.py scripts/dog_head.py scripts/dog_gesture.py scripts/dog_sweep.py; do
+  for f in todo_pidog.sh scripts/dog_parts.py scripts/dog_hello.py scripts/dog_head.py scripts/dog_gesture.py scripts/dog_sweep.py scripts/dog_say.py; do
     if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/"; else echo "skip (not found): $f"; fi
   done
+  pi_ssh "rm -f '$R/scripts/dog_head.py' '$R/scripts/dog_hello.py'"   # old copies (2026-12-10) create Pidog(): the legs would move. The good ones are in $R/
   [ -f scripts/check_prereqs.py ] && pi_scp scripts/check_prereqs.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_prereqs.py"
   [ -f scripts/check_onnx.py ] && pi_scp scripts/check_onnx.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_onnx.py"
   for f in __init__ imageprep metrics; do pi_scp "src/pidog_recycling/$f.py" "$TARGET:$R/src/pidog_recycling/"; done   # what check_onnx.py imports: no torch, no .env

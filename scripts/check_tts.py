@@ -32,6 +32,26 @@ def looks_like(fmt: str, data: bytes) -> bool:
     return False
 
 
+def fix_wav_header(data: bytes) -> bytes:
+    """The school TTS streams its WAV: the RIFF and data sizes are 0xFFFFFFFF / 0x7FFFFFFF. aplay and sox accept that, the Windows player and
+    many tools do not. Return the same audio with the two sizes set to the real ones (data of another kind is returned unchanged)."""
+    if len(data) < 44 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data
+    pos, size = 12, len(data)
+    while pos + 8 <= size:
+        cid, clen = data[pos:pos + 4], int.from_bytes(data[pos + 4:pos + 8], "little")
+        if cid == b"data":
+            real = size - (pos + 8)
+            if clen == real and int.from_bytes(data[4:8], "little") == size - 8:
+                return data
+            out = bytearray(data)
+            out[4:8] = (size - 8).to_bytes(4, "little")
+            out[pos + 4:pos + 8] = real.to_bytes(4, "little")
+            return bytes(out)
+        pos += 8 + clen + (clen & 1)
+    return data
+
+
 def request(base: str, key: str, model: str, voice: str, text: str, fmt: str):
     body = json.dumps({"model": model, "voice": voice, "input": text, "response_format": fmt}).encode()
     req = urllib.request.Request(base.rstrip("/") + "/audio/speech", data=body, method="POST")

@@ -10,13 +10,13 @@ and in the Taiga task. Every command is run from the repo (`pwd | grep ...` guar
 |---|---|---|---|
 | 1 | Copy the new files (scripts, model, voice) | `./todo_wsl.sh copy` | TG-117 |
 | 2 | Voice files from the school TTS (at school, on the PC) | `python3 scripts/make_voice.py` then `./todo_wsl.sh copy` | TG-112, 113 |
-| 3 | One voice file on the speaker | on the dog: `python3 dog_gesture.py --voice voice/blue.<ext> --go --no-wag` | TG-114 |
+| 3 | The 5 sentences on the speaker (nothing moves) | on the dog, from the project folder: `python3 dog_say.py` (dry run) then `python3 dog_say.py --go` | TG-114 |
 | 4 | Time of the classifier on the Pi | `./todo_wsl.sh bench` (needs `models/recycling.onnx`) | TG-75 |
 | 5 | Free space and storage place on the Pi | `./todo_wsl.sh remote info` | TG-134 |
 | 6 | Camera field of view: object in front, sweep of the head | on the dog: `python3 dog_sweep.py --go`, then `./todo_wsl.sh fetch` | TG-172 |
-| 7 | Turn the head to each bin, say its name, wag the tail | on the dog: `python3 dog_gesture.py --yaw -19 --voice voice/blue.<ext> --go` (then `0` white, `19` yellow) | TG-109 |
+| 7 | Turn the head to each bin, say its name, wag the tail | on the dog: `python3 dog_gesture.py --yaw -19 --voice voice/blue.wav --go` (then `0` white, `19` yellow) | TG-109 |
 | 8 | Real yaw of each bin at the real place: change `--yaw` until the head points to the printed bin, write the values in `BIN_YAWS` of `.env` | `python3 dog_gesture.py --yaw <value> --no-wag --go` | TG-110 |
-| 9 | Head tilt for "not sure": try `--roll 8`, `12`, `16` (limit 20), keep the value that looks like a tilt | `python3 dog_gesture.py --roll <value> --voice voice/unsure.<ext> --no-wag --go` | spec 5.2 |
+| 9 | Head tilt for "not sure": try `--roll 8`, `12`, `16` (limit 20), keep the value that looks like a tilt | `python3 dog_gesture.py --roll <value> --voice voice/unsure.wav --no-wag --go` | spec 5.2 |
 | 10 | Camera pose: compare colours of the dog photo with the laptop | `./todo_wsl.sh camera` | TG-99, 100 |
 
 Not possible now (code not written yet, or needs the legs): GESTURE=dog with the application (TG-109 as a program, TG-119), centring

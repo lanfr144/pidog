@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOG_SCRIPTS = ["scripts/dog_parts.py", "scripts/dog_head.py", "scripts/dog_hello.py", "scripts/dog_gesture.py", "scripts/dog_sweep.py"]
+DOG_SCRIPTS = ["scripts/dog_parts.py", "scripts/dog_head.py", "scripts/dog_hello.py", "scripts/dog_gesture.py", "scripts/dog_sweep.py", "scripts/dog_say.py"]
 
 
 def load(name):

@@ -28,6 +28,7 @@ dp = load("dog_parts")
 dg = load("dog_gesture")
 ds = load("dog_sweep")
 mv = load("make_voice")
+say = load("dog_say")
 
 
 class FakeRobot:
@@ -208,17 +209,74 @@ class Timing(unittest.TestCase):
         self.assertIn("5 runs: median", out.getvalue())
 
 
+def streamed_wav(frames=1000):
+    """A WAV as the school TTS sends it: RIFF size and data size unfinished."""
+    head = b"RIFF" + b"\xff\xff\xff\xff" + b"WAVEfmt " + (16).to_bytes(4, "little") + (1).to_bytes(2, "little") + (1).to_bytes(2, "little")
+    head += (24000).to_bytes(4, "little") + (48000).to_bytes(4, "little") + (2).to_bytes(2, "little") + (16).to_bytes(2, "little")
+    return head + b"data" + b"\xff\xff\xff\xff" + b"\x01\x00" * frames
+
+
+class WavHeader(unittest.TestCase):
+    def test_streamed_header_gets_real_sizes_and_python_can_read_it(self):
+        import wave
+        fixed = mv.check_tts.fix_wav_header(streamed_wav(1000))
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.wav"
+            f.write_bytes(fixed)
+            with wave.open(str(f)) as w:
+                self.assertEqual((w.getnframes(), w.getframerate()), (1000, 24000))
+        self.assertEqual(int.from_bytes(fixed[4:8], "little"), len(fixed) - 8)
+
+    def test_good_file_and_other_data_are_unchanged(self):
+        fixed = mv.check_tts.fix_wav_header(streamed_wav(10))
+        self.assertEqual(mv.check_tts.fix_wav_header(fixed), fixed)
+        self.assertEqual(mv.check_tts.fix_wav_header(b"ID3abc"), b"ID3abc")
+
+    def test_repair_rewrites_the_files_without_network(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "blue.wav").write_bytes(streamed_wav(50))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(mv.main(["--repair", "--out", d]), 0)
+                self.assertEqual(mv.main(["--repair", "--out", d]), 0)
+            self.assertIn("repaired: blue.wav", out.getvalue())
+            self.assertIn("already fine: blue.wav", out.getvalue())
+            self.assertEqual(mv.main(["--repair", "--out", str(Path(d) / "empty")]), 2)
+
+
+class Say(unittest.TestCase):
+    def test_dry_run_plays_nothing(self):
+        played = []
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(say.main(["--folder", d], play=played.append), 2)  # no file in the folder
+        self.assertEqual(played, [])
+        self.assertIn("dry run", out.getvalue())
+
+    def test_go_plays_each_file_and_reports(self):
+        with tempfile.TemporaryDirectory() as d:
+            for n in say.DEFAULT:
+                (Path(d) / f"{n}.wav").write_bytes(b"x")
+            seen = []
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = say.main(["--go", "--folder", d, "--pause", "0"], play=lambda f: seen.append(Path(f).name) or True, sleep=lambda s: None)
+            self.assertEqual((code, seen), (0, [f"{n}.wav" for n in say.DEFAULT]))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = say.main(["--go", "--folder", d, "--pause", "0"], play=lambda f: False, sleep=lambda s: None)
+            self.assertEqual(code, 1)
+            self.assertIn("NOT played", out.getvalue())
+
+
 class Scripts(unittest.TestCase):
     def test_bash_scripts_parse_and_copy_the_new_files(self):
         import subprocess
         for f in ("todo_wsl.sh", "todo_pidog.sh"):
             self.assertEqual(subprocess.run(["bash", "-n", str(ROOT / f)]).returncode, 0, f)
         text = (ROOT / "todo_wsl.sh").read_text()
-        for name in ("dog_gesture.py", "dog_sweep.py", "check_onnx.py", "recycling.onnx", "imageprep", "voice/"):
+        for name in ("dog_gesture.py", "dog_sweep.py", "dog_say.py", "check_onnx.py", "recycling.onnx", "imageprep", "voice/"):
             self.assertIn(name, text)
         copy_lines = [l.split("#")[0] for l in text.splitlines() if "pi_scp" in l]
         self.assertFalse([l for l in copy_lines if ".env" in l])
         self.assertIn("bench", (ROOT / "todo_pidog.sh").read_text())
+        self.assertIn("rm -f '$R/scripts/dog_head.py' '$R/scripts/dog_hello.py'", text)  # old copies with Pidog() must go
 
 
 if __name__ == "__main__":
