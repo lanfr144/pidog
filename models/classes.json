@@ -1,0 +1,70 @@
+{
+  "classes": [
+    "paper",
+    "cardboard",
+    "glass",
+    "plastic",
+    "metal",
+    "inconnu"
+  ],
+  "unsure": "inconnu",
+  "input": "input",
+  "output": "logits (softmax in the application)",
+  "img_size": 224,
+  "resize": 256,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "network": "mobilenet_v3_small, ImageNet weights",
+  "settings": {
+    "epochs": 1,
+    "batch": 32,
+    "lr": 0.0005,
+    "seed": 42,
+    "val_ratio": 0.2,
+    "max_per_class": 50,
+    "label_smoothing": 0.05,
+    "optimizer": "AdamW",
+    "schedule": "cosine"
+  },
+  "photos": {
+    "train": {
+      "inconnu": 50,
+      "metal": 50,
+      "paper": 50,
+      "plastic": 50,
+      "glass": 50,
+      "cardboard": 50
+    },
+    "validation": {
+      "glass": 50,
+      "cardboard": 50,
+      "paper": 50,
+      "metal": 50,
+      "inconnu": 50,
+      "plastic": 50
+    }
+  },
+  "best_provisional_validation_accuracy": 0.5067,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6176,
+      "validation_accuracy": 0.5067
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5"
+  },
+  "trained_on": "2026-12-15"
+}

@@ -194,6 +194,12 @@ step_prereqs() {  # [READ-ONLY]
   else echo "scripts/check_prereqs.py not copied yet (todo_wsl.sh copy)"; fi
 }
 
+step_bench() {  # [READ-ONLY, no movement] CPU time of the classifier on the Pi (TG-75)
+  hr "bench: time of models/recycling.onnx on this Pi (30 runs, no movement)"
+  if [ -f scripts/check_onnx.py ] && [ -f models/recycling.onnx ]; then $PY scripts/check_onnx.py --repeat 30
+  else echo "copy first: ./todo_wsl.sh copy (needs models/recycling.onnx from scripts/train.py)"; fi
+}
+
 step_hello_dry() {  # [READ-ONLY] simulation only
   hr "hello-dry: simulation of dog_hello.py (nothing moves)"
   f=./dog_hello.py; [ -f "$f" ] || f=scripts/dog_hello.py
@@ -228,7 +234,7 @@ TXT
 usage() {
   cat <<'TXT'
 usage: bash todo_pidog.sh <step>
- [READ-ONLY] info procs packages versions audio audio-record sound-direction api camera camera-photo prereqs hello-dry all-readonly later
+ [READ-ONLY] info procs packages versions audio audio-record sound-direction api camera camera-photo prereqs bench hello-dry all-readonly later
  [MOVES]     hello-go
 TXT
 }
@@ -236,7 +242,7 @@ TXT
 case "${1:-help}" in
   info) step_info ;; procs) step_procs ;; packages) step_packages ;; versions) step_versions ;; audio) step_audio ;;
   audio-record) step_audio_record ;; sound-direction) step_sound_direction ;; api) step_api ;; camera) step_camera ;; camera-photo) step_camera_photo ;;
-  prereqs) step_prereqs ;; hello-dry) step_hello_dry ;; hello-go) step_hello_go ;;
+  prereqs) step_prereqs ;; bench) step_bench ;; hello-dry) step_hello_dry ;; hello-go) step_hello_go ;;
   all-readonly) step_all_readonly ;; later) step_later ;;
   *) usage ;;
 esac

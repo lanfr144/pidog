@@ -4,7 +4,7 @@
 # and lists every question to answer while the dog is available.
 #
 # usage:  ./todo_wsl.sh help | questions | check | copy | readonly | audio [--record] | camera | hello-dry | hello-go
-#                       | fetch | deploy | remote <step> | shell
+#                       | bench | fetch | deploy | remote <step> | shell
 #
 # Rules: PIDOG_STATUS must be 'available' (echo available > PIDOG_STATUS; it only says the dog can be reached: there is no lock,
 # the two students tell each other when they use the dog). Everything uses the variables of .env
@@ -39,11 +39,15 @@ step_check() {
 
 step_copy() {
   hr "copy: project files to the dog ($R)"
-  pi_ssh "mkdir -p '$R/scripts' '$R/dog_photos'"
-  for f in todo_pidog.sh scripts/dog_parts.py scripts/dog_hello.py scripts/dog_head.py; do
+  pi_ssh "mkdir -p '$R/scripts' '$R/dog_photos' '$R/src/pidog_recycling' '$R/models' '$R/voice'"
+  for f in todo_pidog.sh scripts/dog_parts.py scripts/dog_hello.py scripts/dog_head.py scripts/dog_gesture.py scripts/dog_sweep.py; do
     if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/"; else echo "skip (not found): $f"; fi
   done
   [ -f scripts/check_prereqs.py ] && pi_scp scripts/check_prereqs.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_prereqs.py"
+  [ -f scripts/check_onnx.py ] && pi_scp scripts/check_onnx.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_onnx.py"
+  for f in __init__ imageprep metrics; do pi_scp "src/pidog_recycling/$f.py" "$TARGET:$R/src/pidog_recycling/"; done   # what check_onnx.py imports: no torch, no .env
+  for f in models/recycling.onnx models/classes.json; do if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/models/"; else echo "skip (not trained yet): $f"; fi; done
+  if ls voice/* >/dev/null 2>&1; then pi_scp voice/* "$TARGET:$R/voice/"; else echo "skip: voice/ is empty (python3 scripts/make_voice.py)"; fi
   pi_ssh "ls -l '$R' '$R/scripts'"
   echo "(Never copy .env to the dog: it contains the school key and the ssh settings.)"
 }
@@ -65,6 +69,7 @@ step_camera() {
   echo "Look at the photo: is it sharp? Colours OK? Camera height OK sitting vs lying? (write it in the report)"
 }
 
+step_bench()     { step_copy >/dev/null; remote bench; }
 step_hello_dry() { step_copy; remote hello-dry; }
 step_hello_go()  { need_available; step_copy; remote hello-go; }
 
@@ -73,6 +78,7 @@ step_fetch() {
   mkdir -p logs/dog test_photos/dog_cam
   pi_scp -r "$TARGET:$R/logs/." logs/dog/ 2>/dev/null || echo "no logs on the dog yet"
   pi_scp "$TARGET:$R/dog_photos/*.jpg" test_photos/dog_cam/ 2>/dev/null || echo "no photos on the dog yet"
+  pi_scp -r "$TARGET:$R/dog_photos/sweep_*" test_photos/dog_cam/ 2>/dev/null || echo "no sweep folder on the dog yet"
 }
 
 step_deploy() {
@@ -125,7 +131,7 @@ main() {
        case "$1" in
          check) step_check ;; copy) step_copy ;; readonly) step_readonly ;;
          audio) step_audio "${2:-}" ;; sound) step_copy >/dev/null; remote sound-direction ;; camera) step_camera ;; hello-dry) step_hello_dry ;;
-         hello-go) step_hello_go ;; fetch) step_fetch ;; deploy) step_deploy ;;
+         bench) step_bench ;; hello-go) step_hello_go ;; fetch) step_fetch ;; deploy) step_deploy ;;
          remote) shift; remote "$@" ;;
          shell) pi_ssh -t "cd '$R' && exec bash -l" ;;
          *) step_help ;;

@@ -29,6 +29,7 @@ def main(argv=None):
     ap.add_argument("--model", default=str(ROOT / "models" / "recycling.onnx"))
     ap.add_argument("--classes", default=str(ROOT / "models" / "classes.json"))
     ap.add_argument("--photo")
+    ap.add_argument("--repeat", type=int, default=1, help="time N runs (on the dog: the CPU time per picture of TG-75)")
     a = ap.parse_args(argv)
     for f in (a.model, a.classes):
         if not Path(f).is_file():
@@ -47,14 +48,21 @@ def main(argv=None):
     inp = sess.get_inputs()[0]
     check("input shape", len(inp.shape) == 4 and list(inp.shape[1:]) == [3, imageprep.SIZE, imageprep.SIZE], str(inp.shape))
     x = imageprep.preprocess(a.photo)[None] if a.photo else np.zeros((1, 3, imageprep.SIZE, imageprep.SIZE), dtype=np.float32)
-    t0 = time.perf_counter()
-    out = np.asarray(sess.run(None, {inp.name: x.astype(np.float32)})[0])
-    ms = (time.perf_counter() - t0) * 1000
+    x = x.astype(np.float32)
+    times = []
+    for _ in range(max(1, a.repeat) + (1 if a.repeat > 1 else 0)):  # the first run is a warm-up when timing
+        t0 = time.perf_counter()
+        out = np.asarray(sess.run(None, {inp.name: x})[0])
+        times.append((time.perf_counter() - t0) * 1000)
+    if a.repeat > 1:
+        times = times[1:]
+        print(f"        {len(times)} runs: median {sorted(times)[len(times) // 2]:.0f} ms, min {min(times):.0f}, max {max(times):.0f} (model only, preprocessing not counted)")
+    ms = sorted(times)[len(times) // 2]
     check("one output value per class", out.shape == (1, len(classes)), f"{out.shape} vs {len(classes)} classes")
     p = metrics.softmax(out)[0]
     check("probabilities sum to 1", abs(float(p.sum()) - 1.0) < 1e-4)
     best = int(np.argmax(p))
-    print(f"        answer: {classes[best]} p={p[best]:.2f}, {ms:.0f} ms on this machine")
+    print(f"        answer: {classes[best]} p={p[best]:.2f}, {ms:.0f} ms per picture on this machine")
     check("torch not imported", "torch" not in sys.modules)
     return 0 if ok else 1
 

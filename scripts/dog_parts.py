@@ -15,6 +15,8 @@ import time
 
 SPEED_MAX = 60                      # Student Guide: speed never above 60
 YAW_LIMIT, PITCH_LIMIT = 35, 20     # Student Guide: head yaw -35..35, pitch -20..20
+ROLL_LIMIT = 20                     # head tilt: not in the guide, our own prudent limit (owner may lower it)
+CAMERA_PITCH = -15                  # measured by the owner on 2026-12-11: the camera looks horizontally
 HEAD_PINS = [4, 6, 5]               # yaw, roll, pitch
 TAIL_PIN = [9]
 HEAD_PITCH_OFFSET = 45
@@ -33,7 +35,7 @@ def clamp_speed(speed):
 
 def head_angles(yaw, pitch, roll=0):
     """Servo angles [yaw, roll, pitch + offset] for a head pose, cut to the limits."""
-    return [clamp(yaw, YAW_LIMIT), roll, clamp(pitch, PITCH_LIMIT) + HEAD_PITCH_OFFSET]
+    return [clamp(yaw, YAW_LIMIT), clamp(roll, ROLL_LIMIT), clamp(pitch, PITCH_LIMIT) + HEAD_PITCH_OFFSET]
 
 
 def default_config_file():
@@ -75,9 +77,9 @@ class HeadTail:
         self.tail.servo_move([0], clamp_speed(speed))
 
 
-def bark(path=BARK_FILE):
-    """Play one bark with mpg123 (no sudo, no key). Returns False if the file or the player is missing."""
-    path = os.path.expanduser(path)
+def play(path):
+    """Play a sound file: .mp3 with mpg123, .wav with aplay (no sudo, no key). Returns False if the file or the player is missing."""
+    path = os.path.expanduser(str(path))
     if not os.path.isfile(path):
         return False
     try:                                             # the speaker amplifier: best effort, Pidog() would do it at start
@@ -85,11 +87,29 @@ def bark(path=BARK_FILE):
         utils.enable_speaker()
     except Exception:
         pass
+    cmd = ["aplay", "-q", path] if path.lower().endswith(".wav") else ["mpg123", "-q", path]
     try:
-        subprocess.run(["mpg123", "-q", path], check=False)
+        subprocess.run(cmd, check=False)
     except FileNotFoundError:
         return False
     return True
+
+
+def bark(path=BARK_FILE):
+    """One bark of the SunFounder library."""
+    return play(path)
+
+
+def take_photo(out, width=640, height=480):
+    """One picture of the camera with rpicam-still (or libcamera-still). Returns True when the file exists."""
+    for tool in ("rpicam-still", "libcamera-still"):
+        try:
+            subprocess.run([tool, "--nopreview", "--width", str(width), "--height", str(height), "-t", "1500", "-o", str(out)],
+                           check=False, capture_output=True)
+        except FileNotFoundError:
+            continue
+        return os.path.isfile(out) and os.path.getsize(out) > 0
+    return False
 
 
 def other_programs_running(own_name):

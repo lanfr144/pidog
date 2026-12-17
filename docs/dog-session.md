@@ -1,0 +1,24 @@
+# Dog session before the break (2026-12-17): everything that needs the dog
+
+The dog is not available for 18 days (until about 2027-01-04; demo 2027-01-07). This list is what can be done on the dog today with
+head, tail, voice and camera only (the legs never move, one servo is burnt). Order matters. Write each result in `docs/environment-dog.md`
+and in the Taiga task. Every command is run from the repo (`pwd | grep ...` guard of CLAUDE.md), key loaded with
+`eval "$(ssh-agent -s)" && ssh-add ~/.ssh/pidog_ed25519`. On the dog: in a normal ssh session (`./todo_wsl.sh shell`), Buddy stopped,
+`sudo -v` typed first (robot_hat asks for a password in the background, see environment-dog.md).
+
+| # | What | Command | Taiga |
+|---|---|---|---|
+| 1 | Copy the new files (scripts, model, voice) | `./todo_wsl.sh copy` | TG-117 |
+| 2 | Voice files from the school TTS (at school, on the PC) | `python3 scripts/make_voice.py` then `./todo_wsl.sh copy` | TG-112, 113 |
+| 3 | One voice file on the speaker | on the dog: `python3 dog_gesture.py --voice voice/blue.<ext> --go --no-wag` | TG-114 |
+| 4 | Time of the classifier on the Pi | `./todo_wsl.sh bench` (needs `models/recycling.onnx`) | TG-75 |
+| 5 | Free space and storage place on the Pi | `./todo_wsl.sh remote info` | TG-134 |
+| 6 | Camera field of view: object in front, sweep of the head | on the dog: `python3 dog_sweep.py --go`, then `./todo_wsl.sh fetch` | TG-172 |
+| 7 | Turn the head to each bin, say its name, wag the tail | on the dog: `python3 dog_gesture.py --yaw -19 --voice voice/blue.<ext> --go` (then `0` white, `19` yellow) | TG-109 |
+| 8 | Real yaw of each bin at the real place: change `--yaw` until the head points to the printed bin, write the values in `BIN_YAWS` of `.env` | `python3 dog_gesture.py --yaw <value> --no-wag --go` | TG-110 |
+| 9 | Head tilt for "not sure": try `--roll 8`, `12`, `16` (limit 20), keep the value that looks like a tilt | `python3 dog_gesture.py --roll <value> --voice voice/unsure.<ext> --no-wag --go` | spec 5.2 |
+| 10 | Camera pose: compare colours of the dog photo with the laptop | `./todo_wsl.sh camera` | TG-99, 100 |
+
+Not possible now (code not written yet, or needs the legs): GESTURE=dog with the application (TG-109 as a program, TG-119), centring
+(TG-173), reset with two snaps (TG-181), Buddy and the SunFounder examples (TG-59, 60). Photos of real waste: after the break (laptop
+webcam or phone photos can be taken during the break and kept apart from the dog photos).

@@ -34,7 +34,7 @@ saved as `data/raw/<label>/<label>_<object>_<nnn>.jpg` (numbering continues if t
 then follow "After the session".
 
 ## After the session
-1. `python3 scripts/check_no_people.py data/raw`, then look at every flagged photo and at a contact sheet of the others (TG-56).
+1. `/usr/bin/python3 scripts/check_no_people.py data/raw` (the system Python has OpenCV; the miniforge one does not), then look at every flagged photo and at a contact sheet of the others (TG-56).
 2. `python3 scripts/split_dataset.py` -> `data/train/<label>/`, `test_photos/<label>/` (the test set, about a fifth, never trained on) and `data/split.json` with the count per label (TG-55). It is repeatable (`--seed`).
 3. Commit `data/split.json` only; photos stay out of Git (`.gitignore`).
 

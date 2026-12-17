@@ -56,7 +56,7 @@ run() {
     fi
   done
   echo
-  echo "Next: look at the photos (sharp? colours? object alone?), then python3 scripts/check_no_people.py $dest ;  split with python3 scripts/split_dataset.py"
+  echo "Next: look at the photos (sharp? colours? object alone?), then /usr/bin/python3 scripts/check_no_people.py $dest ;  split with python3 scripts/split_dataset.py"
 }
 
 run 2>&1 | "$PY" scripts/infra_guard.py --filter
