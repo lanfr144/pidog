@@ -33,7 +33,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: `curl` to `/v1/models` from the Pi gives 200 or 401, not a network error
 - [x] TG-21 [DOG] Record the results in docs/environment-dog.md
   Check: `docs/environment-dog.md` table filled and committed
-- [x] TG-159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
+- [ ] TG-159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
   Check: owner runs `dog_hello.py --go`: tail wags, 3 barks heard, head and tail end centred, legs did not move
 
 **TG-22** As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync (5 pts)
@@ -117,22 +117,22 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-57** As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal) (2 pts)
 
-- [ ] TG-58 [DOG] Read Buddy main.py and the SunFounder examples (read-only)
+- [x] TG-58 [DOG] Read Buddy main.py and the SunFounder examples (read-only)
   Check: owner notes what Buddy's `main.py` and the examples do; nothing run
-- [ ] TG-59 [DOG] Run Buddy once (owner present, own time slot)
+- [x] TG-59 [DOG] Run Buddy once (owner present, own time slot)
   Check: Buddy ran once in the owner's time slot; written in the review
-- [ ] TG-60 [DOG] Run one SunFounder example (owner present)
-  Check: SunFounder examples move the legs and are NOT run (burnt servo): replace by a head/tail-only check (dog_hello.py --go)
 
 **TG-160** As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible (5 pts)
 
+- [ ] TG-60 [DOG] Run one SunFounder example (owner present)
+  Check: SunFounder examples move the legs and are NOT run (burnt servo): replace by a head/tail-only check (dog_hello.py --go)
 - [x] TG-161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
   Check: `docker build .` succeeds
 - [x] TG-162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
   Check: `docker compose config` shows `env_file` and the webcam device
 - [x] TG-163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
   Check: `python3 scripts/check_prereqs.py` exits 1 when a required item is missing, 0 when all present
-- [ ] TG-164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
+- [x] TG-164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
   Check: remove one package: `docker compose run --rm check` reports it and exits 1
 - [x] TG-165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
   Check: README section "Run with Docker" followed on a clean WSL by the owner
@@ -144,18 +144,24 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-61** As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi (8 pts)
 
-- [ ] TG-62 [PC] Write train.py (fine-tune pretrained network, fixed seed)
+- [x] TG-62 [PC] Write train.py (fine-tune pretrained network, fixed seed)
   Check: (check to write at the start of its sprint)
-- [ ] TG-63 [PC] Export to ONNX and write classes.json
+- [x] TG-63 [PC] Export to ONNX and write classes.json
   Check: (check to write at the start of its sprint)
-- [ ] TG-64 [PC] Check the ONNX file with onnxruntime only (no torch import)
+- [x] TG-64 [PC] Check the ONNX file with onnxruntime only (no torch import)
   Check: (check to write at the start of its sprint)
 - [ ] TG-65 [PC] Record training settings and library versions in the README
+  Check: (check to write at the start of its sprint)
+- [x] TG-192 [PC] Prepare the CRAB photos: crops per object, not in Git (licence)
+  Check: (check to write at the start of its sprint)
+- [x] TG-193 [PC] Train two models, old (public photos) and all (+ CRAB), and compare them
+  Check: (check to write at the start of its sprint)
+- [ ] TG-194 [PC] Train with own dog-camera photos and choose the limits on validation
   Check: (check to write at the start of its sprint)
 
 **TG-66** As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions (3 pts)
 
-- [ ] TG-67 [PC] Write evaluate.py (accuracy per category, confusion matrix)
+- [x] TG-67 [PC] Write evaluate.py (accuracy per category, confusion matrix)
   Check: (check to write at the start of its sprint)
 - [ ] TG-68 [PC] Run on test_photos/ and save the report
   Check: (check to write at the start of its sprint)
@@ -168,22 +174,22 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 - [ ] TG-72 [PC] Define the interface in plan.md first (spec before code)
   Check: (check to write at the start of its sprint)
-- [ ] TG-73 [PC] Implement classifier.py
+- [x] TG-73 [PC] Implement classifier.py
   Check: (check to write at the start of its sprint)
 - [ ] TG-74 [PC] Unit tests with test_photos/ samples
   Check: (check to write at the start of its sprint)
-- [ ] TG-75 [DOG] Run the same tests on the Pi (CPU time per image noted)
+- [x] TG-75 [DOG] Run the same tests on the Pi (CPU time per image noted)
   Check: (check to write at the start of its sprint)
 
 **TG-76** As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog (5 pts)
 
 - [ ] TG-77 [PC] Write the camera interface in plan.md
   Check: (check to write at the start of its sprint)
-- [ ] TG-78 [PC] Implement the folder source
+- [x] TG-78 [PC] Implement the folder source
   Check: (check to write at the start of its sprint)
 - [ ] TG-79 [PC] Implement the webcam source (decision: WSL and Docker; CAMERA=folder is the fallback)
   Check: (check to write at the start of its sprint)
-- [ ] TG-80 [PC] Unit tests with a fake source
+- [x] TG-80 [PC] Unit tests with a fake source
   Check: (check to write at the start of its sprint)
 - [ ] TG-189 [PC] Attach the USB webcam to WSL with usbipd-win and check /dev/video0 (UVC/V4L2 kernel support)
   Check: (check to write at the start of its sprint)
@@ -192,9 +198,9 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-81** As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog (3 pts)
 
-- [ ] TG-82 [PC] Define the gesture interface (category in, gesture out)
+- [x] TG-82 [PC] Define the gesture interface (category in, gesture out)
   Check: (check to write at the start of its sprint)
-- [ ] TG-83 [PC] Implement the sim gesture and the bin-to-yaw table (config)
+- [x] TG-83 [PC] Implement the sim gesture and the bin-to-yaw table (config)
   Check: (check to write at the start of its sprint)
 - [ ] TG-84 [PC] Unit tests for every category and for "not sure"
   Check: (check to write at the start of its sprint)
@@ -212,14 +218,14 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 - [ ] TG-90 [PC] Write the glue sequence in plan.md (frame -> centre -> photo -> head home -> classify -> decide -> gesture)
   Check: (check to write at the start of its sprint)
-- [ ] TG-91 [PC] Implement app.py with settings from .env
+- [x] TG-91 [PC] Implement app.py with settings from .env
   Check: (check to write at the start of its sprint)
 - [ ] TG-92 [PC] End-to-end test on test_photos/ in simulation
   Check: (check to write at the start of its sprint)
 
 **TG-93** As a student, I compare my classifier with the school vision model so that I can include an experiment in my report (3 pts)
 
-- [ ] TG-94 [PC] Write the experiment script (OpenAI-compatible client, base URL from SCHOOL_BASE_URL in .env)
+- [x] TG-94 [PC] Write the experiment script (OpenAI-compatible client, base URL from SCHOOL_BASE_URL in .env)
   Check: (check to write at the start of its sprint)
 - [ ] TG-95 [PC] Run on test_photos/ and compare accuracy
   Check: (check to write at the start of its sprint)
@@ -249,31 +255,31 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-105** As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog) (8 pts)
 
-- [ ] TG-106 [PC] Write the dog gesture against a mocked Pidog (limits and speed asserted in tests)
+- [x] TG-106 [PC] Write the dog gesture against a mocked Pidog (limits and speed asserted in tests)
   Check: (check to write at the start of its sprint)
-- [ ] TG-107 [PC] Add safety guard: refuse speed > 60 and out-of-range angles
+- [x] TG-107 [PC] Add safety guard: refuse speed > 60 and out-of-range angles
   Check: (check to write at the start of its sprint)
 - [ ] TG-108 [DOG] Dry check: import and instantiate checks only, no movement
   Check: (check to write at the start of its sprint)
-- [ ] TG-109 [DOG] First head turn, then voice and tail (owner present, dog on the floor)
+- [x] TG-109 [DOG] First head turn, then voice and tail (owner present, dog on the floor)
   Check: (check to write at the start of its sprint)
 - [ ] TG-110 [DOG] Calibrate yaw per bin at the real bin positions
   Check: (check to write at the start of its sprint)
 
 **TG-111** As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi (3 pts)
 
-- [ ] TG-112 [PC] Script to generate the audio files from labels.json
+- [x] TG-112 [PC] Script to generate the audio files from labels.json
   Check: (check to write at the start of its sprint)
-- [ ] TG-113 [PC] Check format and playback
+- [x] TG-113 [PC] Check format and playback
   Check: (check to write at the start of its sprint)
-- [ ] TG-114 [DOG] Play one file on the dog speaker
+- [x] TG-114 [DOG] Play one file on the dog speaker
   Check: (check to write at the start of its sprint)
 
 **TG-115** As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot (3 pts)
 
 - [ ] TG-116 [PC] Write the deployment checklist (README)
   Check: (check to write at the start of its sprint)
-- [ ] TG-117 [DOG] Copy the project to ~/projects/lanfr144
+- [x] TG-117 [DOG] Copy the project to ~/projects/lanfr144
   Check: (check to write at the start of its sprint)
 - [ ] TG-118 [DOG] First run with GESTURE=sim on the Pi (no movement)
   Check: (check to write at the start of its sprint)
@@ -295,35 +301,35 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 - [ ] TG-126 [PC] Describe the page in spec.md (what the user sees)
   Check: (check to write at the start of its sprint)
-- [ ] TG-127 [PC] Implement video, decision and log
+- [x] TG-127 [PC] Implement video, decision and log
   Check: (check to write at the start of its sprint)
-- [ ] TG-128 [PC] Automated test of the API (decision and log endpoints)
+- [x] TG-128 [PC] Automated test of the API (decision and log endpoints)
   Check: (check to write at the start of its sprint)
 - [ ] TG-129 [DOG] Open the page on the dog's network and check video and log
   Check: (check to write at the start of its sprint)
 
 **TG-130** As a user, I can correct a wrong answer and the photo is saved under the right category in my training data (3 pts)
 
-- [ ] TG-131 [PC] Describe the correction flow in spec.md
+- [x] TG-131 [PC] Describe the correction flow in spec.md
   Check: (check to write at the start of its sprint)
-- [ ] TG-132 [PC] Implement the correction endpoint and storage
+- [x] TG-132 [PC] Implement the correction endpoint and storage
   Check: (check to write at the start of its sprint)
-- [ ] TG-133 [PC] Tests: valid category, unknown category, unsafe name
+- [x] TG-133 [PC] Tests: valid category, unknown category, unsafe name
   Check: (check to write at the start of its sprint)
 - [ ] TG-134 [DOG] Check storage location and free space on the Pi
   Check: (check to write at the start of its sprint)
 
 **TG-167** As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better (8 pts)
 
-- [ ] TG-168 [PC] Describe the sequence and the centring behaviour in spec.md (what a person sees)
+- [x] TG-168 [PC] Describe the sequence and the centring behaviour in spec.md (what a person sees)
   Check: (check to write at the start of its sprint)
 - [ ] TG-169 [PC] Choose and test the object locator on test_photos/ (offset from the image centre)
   Check: (check to write at the start of its sprint)
-- [ ] TG-170 [PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, mock dog head drawn on the page, no image shifting (AC-17)
+- [x] TG-170 [PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, mock dog head drawn on the page, no image shifting (AC-17)
   Check: (check to write at the start of its sprint)
-- [ ] TG-171 [PC] Test: object off-centre, not found, out of reach; head back at start in every case
+- [x] TG-171 [PC] Test: object off-centre, not found, out of reach; head back at start in every case
   Check: (check to write at the start of its sprint)
-- [ ] TG-172 [DOG] Check the camera field of view and the pixel-to-angle mapping (read-only first, owner approval)
+- [x] TG-172 [DOG] Check the camera field of view and the pixel-to-angle mapping (read-only first, owner approval)
   Check: (check to write at the start of its sprint)
 - [ ] TG-173 [DOG] First centring on the dog (owner present, dog on the floor), then photo, head home, bin turn
   Check: (check to write at the start of its sprint)
@@ -347,13 +353,13 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-182** As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did (5 pts)
 
-- [ ] TG-183 [PC] Define the log entry format in spec.md
+- [x] TG-183 [PC] Define the log entry format in spec.md
   Check: (check to write at the start of its sprint)
-- [ ] TG-184 [PC] Implement the log writer (JSON Lines and photo files)
+- [x] TG-184 [PC] Implement the log writer (JSON Lines and photo files)
   Check: (check to write at the start of its sprint)
-- [ ] TG-185 [PC] Show the log with photos in the web page
+- [x] TG-185 [PC] Show the log with photos in the web page
   Check: (check to write at the start of its sprint)
-- [ ] TG-186 [PC] Test: one entry per object, a correction updates the entry, no entry when no object is found
+- [x] TG-186 [PC] Test: one entry per object, a correction updates the entry, no entry when no object is found
   Check: (check to write at the start of its sprint)
 - [ ] TG-187 [DOG] Check read-only where battery, ultrasonic distance and head angles can be read (owner approval first)
   Check: (check to write at the start of its sprint)
@@ -365,9 +371,9 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-135** As a user, when the classifier is not sure enough, the dog tilts its head and says so (2 pts)
 
-- [ ] TG-136 [PC] Update spec.md first: threshold rule and boundary case
+- [x] TG-136 [PC] Update spec.md first: threshold rule and boundary case
   Check: (check to write at the start of its sprint)
-- [ ] TG-137 [PC] Implement the decision rule and tests (below, equal, above)
+- [x] TG-137 [PC] Implement the decision rule and tests (below, equal, above)
   Check: (check to write at the start of its sprint)
 - [ ] TG-138 [PC] Choose a default threshold from the accuracy report and justify it in the README
   Check: (check to write at the start of its sprint)
@@ -376,7 +382,7 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 
 **TG-140** As a student, the code respects the safety rules so that the dog and the school server are protected (3 pts)
 
-- [ ] TG-141 [PC] Automated checks: speed and angle limits asserted in tests
+- [x] TG-141 [PC] Automated checks: speed and angle limits asserted in tests
   Check: (check to write at the start of its sprint)
 - [ ] TG-142 [PC] Secret scan before each commit (no key in repo)
   Check: (check to write at the start of its sprint)

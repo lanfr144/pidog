@@ -45,7 +45,7 @@
 - [x] #19 [DOG] Verify imports: pidog, cv2, onnxruntime, picamera2 (no movement)
 - [x] #20 [DOG] Verify the school AI server is reachable from the Pi (/v1/models)
 - [x] #21 [DOG] Record the results in docs/environment-dog.md
-- [x] #159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
+- [ ] #159 [DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)
 
 
 ### #22 As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync  [New, 5 pts]
@@ -187,9 +187,8 @@
 
 > **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate "go".
 
-- [ ] #58 [DOG] Read Buddy main.py and the SunFounder examples (read-only)
-- [ ] #59 [DOG] Run Buddy once (owner present, own time slot)
-- [ ] #60 [DOG] Run one SunFounder example (owner present)
+- [x] #58 [DOG] Read Buddy main.py and the SunFounder examples (read-only)
+- [x] #59 [DOG] Run Buddy once (owner present, own time slot)
 
 
 ### #160 As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible  [New, 5 pts]
@@ -209,10 +208,11 @@
 
 **Decision (owner, 2026-12-04):** the project is put in Docker on the PC; the PiDog has no Docker and will not use it.
 
+- [ ] #60 [DOG] Run one SunFounder example (owner present)
 - [x] #161 [PC] Write requirements.txt (PC dependencies only) and the Dockerfile
 - [x] #162 [PC] docker-compose.yml with env_file .env, and docker-compose.webcam.yml for /dev/video0
 - [x] #163 [PC] scripts/check_prereqs.py: Python, packages, .env names, folders, camera device, school server; exit code not zero if something is missing
-- [ ] #164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
+- [x] #164 [PC] Test: docker compose run --rm check passes; remove one package and see it detected
 - [x] #165 [PC] README section "Run with Docker" (PC only, the Pi does not use Docker)
 - [x] #166 [DOG] Run scripts/check_prereqs.py on the Pi without Docker (read-only, owner approval first)
 
@@ -229,10 +229,13 @@
 
 **Validation:** PC.
 
-- [ ] #62 [PC] Write train.py (fine-tune pretrained network, fixed seed)
-- [ ] #63 [PC] Export to ONNX and write classes.json
-- [ ] #64 [PC] Check the ONNX file with onnxruntime only (no torch import)
+- [x] #62 [PC] Write train.py (fine-tune pretrained network, fixed seed)
+- [x] #63 [PC] Export to ONNX and write classes.json
+- [x] #64 [PC] Check the ONNX file with onnxruntime only (no torch import)
 - [ ] #65 [PC] Record training settings and library versions in the README
+- [x] #192 [PC] Prepare the CRAB photos: crops per object, not in Git (licence)
+- [x] #193 [PC] Train two models, old (public photos) and all (+ CRAB), and compare them
+- [ ] #194 [PC] Train with own dog-camera photos and choose the limits on validation
 
 
 ### #66 As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions  [New, 3 pts]
@@ -243,7 +246,7 @@
 - Report in the README (graded: Data and classifier, 4 points).
 - Week 2 checkpoint: model tested on laptop.
 
-- [ ] #67 [PC] Write evaluate.py (accuracy per category, confusion matrix)
+- [x] #67 [PC] Write evaluate.py (accuracy per category, confusion matrix)
 - [ ] #68 [PC] Run on test_photos/ and save the report
 - [ ] #69 [PC] Analyse the confusions and write the explanation in the README
 - [ ] #70 [PC] Write the Week 2 review (pass/fail)
@@ -260,9 +263,9 @@
 **Validation:** PC, then dog (same tests).
 
 - [ ] #72 [PC] Define the interface in plan.md first (spec before code)
-- [ ] #73 [PC] Implement classifier.py
+- [x] #73 [PC] Implement classifier.py
 - [ ] #74 [PC] Unit tests with test_photos/ samples
-- [ ] #75 [DOG] Run the same tests on the Pi (CPU time per image noted)
+- [x] #75 [DOG] Run the same tests on the Pi (CPU time per image noted)
 
 
 ### #76 As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog  [New, 5 pts]
@@ -279,9 +282,9 @@
 **Decision (owner, 2026-12-04, replaces the decision of 2026-12-03):** the PC webcam is used in WSL and in Docker, not on native Windows. Same code, only the setting changes. Prerequisites to verify: usbipd-win on Windows and a WSL kernel with UVC/V4L2 camera drivers (the stock WSL kernel may not have them).
 
 - [ ] #77 [PC] Write the camera interface in plan.md
-- [ ] #78 [PC] Implement the folder source
+- [x] #78 [PC] Implement the folder source
 - [ ] #79 [PC] Implement the webcam source (decision: WSL and Docker; CAMERA=folder is the fallback)
-- [ ] #80 [PC] Unit tests with a fake source
+- [x] #80 [PC] Unit tests with a fake source
 - [ ] #189 [PC] Attach the USB webcam to WSL with usbipd-win and check /dev/video0 (UVC/V4L2 kernel support)
 - [ ] #190 [PC] Test the webcam inside the Docker container with docker-compose.webcam.yml
 
@@ -296,8 +299,8 @@
 
 **Validation:** PC.
 
-- [ ] #82 [PC] Define the gesture interface (category in, gesture out)
-- [ ] #83 [PC] Implement the sim gesture and the bin-to-yaw table (config)
+- [x] #82 [PC] Define the gesture interface (category in, gesture out)
+- [x] #83 [PC] Implement the sim gesture and the bin-to-yaw table (config)
 - [ ] #84 [PC] Unit tests for every category and for "not sure"
 
 
@@ -328,7 +331,7 @@
 **Validation:** PC.
 
 - [ ] #90 [PC] Write the glue sequence in plan.md (frame -> centre -> photo -> head home -> classify -> decide -> gesture)
-- [ ] #91 [PC] Implement app.py with settings from .env
+- [x] #91 [PC] Implement app.py with settings from .env
 - [ ] #92 [PC] End-to-end test on test_photos/ in simulation
 
 
@@ -342,7 +345,7 @@
 
 **Validation:** PC.
 
-- [ ] #94 [PC] Write the experiment script (OpenAI-compatible client, base URL from SCHOOL_BASE_URL in .env)
+- [x] #94 [PC] Write the experiment script (OpenAI-compatible client, base URL from SCHOOL_BASE_URL in .env)
 - [ ] #95 [PC] Run on test_photos/ and compare accuracy
 - [ ] #96 [PC] Write the findings in the README
 
@@ -395,10 +398,10 @@
 
 > **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate "go".
 
-- [ ] #106 [PC] Write the dog gesture against a mocked Pidog (limits and speed asserted in tests)
-- [ ] #107 [PC] Add safety guard: refuse speed > 60 and out-of-range angles
+- [x] #106 [PC] Write the dog gesture against a mocked Pidog (limits and speed asserted in tests)
+- [x] #107 [PC] Add safety guard: refuse speed > 60 and out-of-range angles
 - [ ] #108 [DOG] Dry check: import and instantiate checks only, no movement
-- [ ] #109 [DOG] First head turn, then voice and tail (owner present, dog on the floor)
+- [x] #109 [DOG] First head turn, then voice and tail (owner present, dog on the floor)
 - [ ] #110 [DOG] Calibrate yaw per bin at the real bin positions
 
 
@@ -411,9 +414,9 @@
 
 **Validation:** PC (playback), dog (speaker).
 
-- [ ] #112 [PC] Script to generate the audio files from labels.json
-- [ ] #113 [PC] Check format and playback
-- [ ] #114 [DOG] Play one file on the dog speaker
+- [x] #112 [PC] Script to generate the audio files from labels.json
+- [x] #113 [PC] Check format and playback
+- [x] #114 [DOG] Play one file on the dog speaker
 
 
 ### #115 As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot  [New, 3 pts]
@@ -428,7 +431,7 @@
 > **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate "go".
 
 - [ ] #116 [PC] Write the deployment checklist (README)
-- [ ] #117 [DOG] Copy the project to ~/projects/lanfr144
+- [x] #117 [DOG] Copy the project to ~/projects/lanfr144
 - [ ] #118 [DOG] First run with GESTURE=sim on the Pi (no movement)
 - [ ] #119 [DOG] First run with GESTURE=dog (owner present)
 - [ ] #120 [PC] Write the Week 3 review (pass/fail)
@@ -458,8 +461,8 @@
 **Validation:** PC, then dog.
 
 - [ ] #126 [PC] Describe the page in spec.md (what the user sees)
-- [ ] #127 [PC] Implement video, decision and log
-- [ ] #128 [PC] Automated test of the API (decision and log endpoints)
+- [x] #127 [PC] Implement video, decision and log
+- [x] #128 [PC] Automated test of the API (decision and log endpoints)
 - [ ] #129 [DOG] Open the page on the dog's network and check video and log
 
 
@@ -474,9 +477,9 @@
 
 **Validation:** PC, then dog.
 
-- [ ] #131 [PC] Describe the correction flow in spec.md
-- [ ] #132 [PC] Implement the correction endpoint and storage
-- [ ] #133 [PC] Tests: valid category, unknown category, unsafe name
+- [x] #131 [PC] Describe the correction flow in spec.md
+- [x] #132 [PC] Implement the correction endpoint and storage
+- [x] #133 [PC] Tests: valid category, unknown category, unsafe name
 - [ ] #134 [DOG] Check storage location and free space on the Pi
 
 
@@ -501,11 +504,11 @@
 
 > **Dog rule:** no command to the PiDog without the owner's explicit approval.
 
-- [ ] #168 [PC] Describe the sequence and the centring behaviour in spec.md (what a person sees)
+- [x] #168 [PC] Describe the sequence and the centring behaviour in spec.md (what a person sees)
 - [ ] #169 [PC] Choose and test the object locator on test_photos/ (offset from the image centre)
-- [ ] #170 [PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, mock dog head drawn on the page, no image shifting (AC-17)
-- [ ] #171 [PC] Test: object off-centre, not found, out of reach; head back at start in every case
-- [ ] #172 [DOG] Check the camera field of view and the pixel-to-angle mapping (read-only first, owner approval)
+- [x] #170 [PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, mock dog head drawn on the page, no image shifting (AC-17)
+- [x] #171 [PC] Test: object off-centre, not found, out of reach; head back at start in every case
+- [x] #172 [DOG] Check the camera field of view and the pixel-to-angle mapping (read-only first, owner approval)
 - [ ] #173 [DOG] First centring on the dog (owner present, dog on the floor), then photo, head home, bin turn
 
 
@@ -553,10 +556,10 @@
 
 **Decision (owner, 2026-12-04):** save a log with the photo of the object shown, the date, other useful dog information and the bin where the dog puts the object.
 
-- [ ] #183 [PC] Define the log entry format in spec.md
-- [ ] #184 [PC] Implement the log writer (JSON Lines and photo files)
-- [ ] #185 [PC] Show the log with photos in the web page
-- [ ] #186 [PC] Test: one entry per object, a correction updates the entry, no entry when no object is found
+- [x] #183 [PC] Define the log entry format in spec.md
+- [x] #184 [PC] Implement the log writer (JSON Lines and photo files)
+- [x] #185 [PC] Show the log with photos in the web page
+- [x] #186 [PC] Test: one entry per object, a correction updates the entry, no entry when no object is found
 - [ ] #187 [DOG] Check read-only where battery, ultrasonic distance and head angles can be read (owner approval first)
 - [ ] #188 [DOG] Validate on the dog: entries filled with real dog information
 
@@ -576,8 +579,8 @@
 
 > **Dog rule:** never send a command to the PiDog without the owner's explicit approval. Checks (read-only) are allowed when the owner says the dog is available. No movement without a separate "go".
 
-- [ ] #136 [PC] Update spec.md first: threshold rule and boundary case
-- [ ] #137 [PC] Implement the decision rule and tests (below, equal, above)
+- [x] #136 [PC] Update spec.md first: threshold rule and boundary case
+- [x] #137 [PC] Implement the decision rule and tests (below, equal, above)
 - [ ] #138 [PC] Choose a default threshold from the accuracy report and justify it in the README
 - [ ] #139 [DOG] Test the not-sure reaction with an unclear object (owner present)
 
@@ -593,7 +596,7 @@
 
 **Validation:** PC (automated checks) and dog.
 
-- [ ] #141 [PC] Automated checks: speed and angle limits asserted in tests
+- [x] #141 [PC] Automated checks: speed and angle limits asserted in tests
 - [ ] #142 [PC] Secret scan before each commit (no key in repo)
 - [ ] #143 [PC] Clean-stop test (SIGINT) with mocked Pidog
 - [ ] #144 [DOG] Check clean stop on the real dog (owner present)

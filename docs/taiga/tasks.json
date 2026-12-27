@@ -3930,17 +3930,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-15T06:30:20.837Z",
     "generated_user_stories": null,
     "id": 149,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:32.047Z",
+    "modified_date": "2026-12-15T06:30:20.832Z",
     "neighbors": {
       "next": {
         "id": 150,
@@ -3971,11 +3971,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 58,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Read Buddy main.py and the SunFounder examples (read-only)",
     "tags": [
@@ -3985,9 +3985,9 @@
       ]
     ],
     "taskboard_order": 1796307632001,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307632001,
     "user_story": 136,
     "user_story_extra_info": {
@@ -4008,8 +4008,10 @@
       "ref": 57,
       "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
     },
-    "version": 1,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4025,17 +4027,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-15T06:33:45.033Z",
     "generated_user_stories": null,
     "id": 150,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:32.374Z",
+    "modified_date": "2026-12-15T06:33:45.029Z",
     "neighbors": {
       "next": {
         "id": 151,
@@ -4066,11 +4068,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 59,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Run Buddy once (owner present, own time slot)",
     "tags": [
@@ -4080,9 +4082,9 @@
       ]
     ],
     "taskboard_order": 1796307632329,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307632329,
     "user_story": 136,
     "user_story_extra_info": {
@@ -4103,8 +4105,10 @@
       "ref": 57,
       "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
     },
-    "version": 1,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4127,10 +4131,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-11T07:06:28.066Z",
+    "modified_date": "2026-12-15T08:38:56.327Z",
     "neighbors": {
       "next": {
         "id": 152,
@@ -4174,32 +4178,34 @@
         null
       ]
     ],
-    "taskboard_order": 1796307632695,
-    "total_comments": 0,
+    "taskboard_order": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307632695,
-    "user_story": 136,
+    "user_story": 158,
     "user_story_extra_info": {
       "epics": [
         {
-          "color": "#BF616A",
-          "id": 21,
+          "color": "#5E81AC",
+          "id": 15,
           "project": {
             "id": 20,
             "name": "PiDog Recycling Helper",
             "slug": "pidog-recycling-helper"
           },
-          "ref": 7,
-          "subject": "[EP7] Deployment and validation on the PiDog"
+          "ref": 1,
+          "subject": "[EP1] Environment setup (PC and PiDog)"
         }
       ],
-      "id": 136,
-      "ref": 57,
-      "subject": "As a student, I run Buddy and one SunFounder example on the dog so that I know how the dog behaves (week 1 goal)"
+      "id": 158,
+      "ref": 160,
+      "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 3,
-    "watchers": []
+    "version": 6,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4215,17 +4221,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:10.899Z",
     "generated_user_stories": null,
     "id": 152,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:08.650Z",
+    "modified_date": "2026-12-27T19:38:10.894Z",
     "neighbors": {
       "next": {
         "id": 153,
@@ -4256,11 +4262,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 62,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Write train.py (fine-tune pretrained network, fixed seed)",
     "tags": [
@@ -4274,9 +4280,9 @@
       ]
     ],
     "taskboard_order": 1796307668604,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307668604,
     "user_story": 137,
     "user_story_extra_info": {
@@ -4297,8 +4303,10 @@
       "ref": 61,
       "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4314,17 +4322,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:11.866Z",
     "generated_user_stories": null,
     "id": 153,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:08.979Z",
+    "modified_date": "2026-12-27T19:38:11.862Z",
     "neighbors": {
       "next": {
         "id": 154,
@@ -4355,11 +4363,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 63,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Export to ONNX and write classes.json",
     "tags": [
@@ -4373,9 +4381,9 @@
       ]
     ],
     "taskboard_order": 1796307668932,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307668932,
     "user_story": 137,
     "user_story_extra_info": {
@@ -4396,8 +4404,10 @@
       "ref": 61,
       "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4413,17 +4423,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:12.537Z",
     "generated_user_stories": null,
     "id": 154,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:09.310Z",
+    "modified_date": "2026-12-27T19:38:12.532Z",
     "neighbors": {
       "next": {
         "id": 155,
@@ -4454,11 +4464,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 64,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Check the ONNX file with onnxruntime only (no torch import)",
     "tags": [
@@ -4472,9 +4482,9 @@
       ]
     ],
     "taskboard_order": 1796307669263,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307669263,
     "user_story": 137,
     "user_story_extra_info": {
@@ -4495,8 +4505,10 @@
       "ref": 61,
       "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4519,10 +4531,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:09.639Z",
+    "modified_date": "2026-12-27T19:38:34.806Z",
     "neighbors": {
       "next": {
         "id": 156,
@@ -4571,9 +4583,9 @@
       ]
     ],
     "taskboard_order": 1796307669594,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307669594,
     "user_story": 137,
     "user_story_extra_info": {
@@ -4594,8 +4606,10 @@
       "ref": 61,
       "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4611,17 +4625,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:13.214Z",
     "generated_user_stories": null,
     "id": 156,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:10.550Z",
+    "modified_date": "2026-12-27T19:38:13.209Z",
     "neighbors": {
       "next": {
         "id": 157,
@@ -4652,11 +4666,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 67,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Write evaluate.py (accuracy per category, confusion matrix)",
     "tags": [
@@ -4670,9 +4684,9 @@
       ]
     ],
     "taskboard_order": 1796307670505,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307670505,
     "user_story": 138,
     "user_story_extra_info": {
@@ -4693,8 +4707,10 @@
       "ref": 66,
       "subject": "As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -5110,17 +5126,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:13.961Z",
     "generated_user_stories": null,
     "id": 161,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:12.765Z",
+    "modified_date": "2026-12-27T19:38:13.956Z",
     "neighbors": {
       "next": {
         "id": 162,
@@ -5151,11 +5167,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 73,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement classifier.py",
     "tags": [
@@ -5173,9 +5189,9 @@
       ]
     ],
     "taskboard_order": 1796307672719,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307672719,
     "user_story": 139,
     "user_story_extra_info": {
@@ -5196,8 +5212,10 @@
       "ref": 71,
       "subject": "As a developer, I use classifier.py (photo in, category and confidence out) so that the classifier knows nothing about the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -5316,17 +5334,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:14.623Z",
     "generated_user_stories": null,
     "id": 163,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:13.443Z",
+    "modified_date": "2026-12-27T19:38:14.619Z",
     "neighbors": {
       "next": {
         "id": 164,
@@ -5357,11 +5375,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 75,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Run the same tests on the Pi (CPU time per image noted)",
     "tags": [
@@ -5379,9 +5397,9 @@
       ]
     ],
     "taskboard_order": 1796307673397,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307673397,
     "user_story": 139,
     "user_story_extra_info": {
@@ -5402,8 +5420,10 @@
       "ref": 71,
       "subject": "As a developer, I use classifier.py (photo in, category and confidence out) so that the classifier knows nothing about the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -5518,17 +5538,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:15.291Z",
     "generated_user_stories": null,
     "id": 165,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:14.669Z",
+    "modified_date": "2026-12-27T19:38:15.286Z",
     "neighbors": {
       "next": {
         "id": 166,
@@ -5559,11 +5579,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 78,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement the folder source",
     "tags": [
@@ -5577,9 +5597,9 @@
       ]
     ],
     "taskboard_order": 1796307674623,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307674623,
     "user_story": 140,
     "user_story_extra_info": {
@@ -5600,8 +5620,10 @@
       "ref": 76,
       "subject": "As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -5716,17 +5738,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:15.959Z",
     "generated_user_stories": null,
     "id": 167,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:15.340Z",
+    "modified_date": "2026-12-27T19:38:15.955Z",
     "neighbors": {
       "next": {
         "id": 168,
@@ -5757,11 +5779,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 80,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Unit tests with a fake source",
     "tags": [
@@ -5775,9 +5797,9 @@
       ]
     ],
     "taskboard_order": 1796307675293,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307675293,
     "user_story": 140,
     "user_story_extra_info": {
@@ -5798,8 +5820,10 @@
       "ref": 76,
       "subject": "As a student, I can choose the picture source with CAMERA=webcam or CAMERA=folder so that I can test without the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -5815,17 +5839,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:16.619Z",
     "generated_user_stories": null,
     "id": 168,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:16.237Z",
+    "modified_date": "2026-12-27T19:38:16.615Z",
     "neighbors": {
       "next": {
         "id": 169,
@@ -5856,11 +5880,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 82,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Define the gesture interface (category in, gesture out)",
     "tags": [
@@ -5874,9 +5898,9 @@
       ]
     ],
     "taskboard_order": 1796307676189,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307676189,
     "user_story": 141,
     "user_story_extra_info": {
@@ -5897,8 +5921,10 @@
       "ref": 81,
       "subject": "As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -5914,17 +5940,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:17.306Z",
     "generated_user_stories": null,
     "id": 169,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:16.556Z",
+    "modified_date": "2026-12-27T19:38:17.301Z",
     "neighbors": {
       "next": {
         "id": 170,
@@ -5955,11 +5981,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 83,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement the sim gesture and the bin-to-yaw table (config)",
     "tags": [
@@ -5973,9 +5999,9 @@
       ]
     ],
     "taskboard_order": 1796307676510,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307676510,
     "user_story": 141,
     "user_story_extra_info": {
@@ -5996,8 +6022,10 @@
       "ref": 81,
       "subject": "As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -6020,10 +6048,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:16.889Z",
+    "modified_date": "2026-12-27T19:38:35.450Z",
     "neighbors": {
       "next": {
         "id": 171,
@@ -6072,9 +6100,9 @@
       ]
     ],
     "taskboard_order": 1796307676843,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307676843,
     "user_story": 141,
     "user_story_extra_info": {
@@ -6095,8 +6123,10 @@
       "ref": 81,
       "subject": "As a student, I can see what the dog would do with GESTURE=sim so that I can test the behaviour without the dog"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -6520,17 +6550,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:17.979Z",
     "generated_user_stories": null,
     "id": 175,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:24.433Z",
+    "modified_date": "2026-12-27T19:38:17.974Z",
     "neighbors": {
       "next": {
         "id": 176,
@@ -6561,11 +6591,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 91,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement app.py with settings from .env",
     "tags": [
@@ -6579,9 +6609,9 @@
       ]
     ],
     "taskboard_order": 1796307684386,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307684386,
     "user_story": 143,
     "user_story_extra_info": {
@@ -6602,8 +6632,10 @@
       "ref": 89,
       "subject": "As a developer, app.py joins camera, classifier and gesture so that the whole chain runs in simulation on the PC"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -6626,10 +6658,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:24.757Z",
+    "modified_date": "2026-12-27T19:38:36.109Z",
     "neighbors": {
       "next": {
         "id": 177,
@@ -6678,9 +6710,9 @@
       ]
     ],
     "taskboard_order": 1796307684711,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307684711,
     "user_story": 143,
     "user_story_extra_info": {
@@ -6701,8 +6733,10 @@
       "ref": 89,
       "subject": "As a developer, app.py joins camera, classifier and gesture so that the whole chain runs in simulation on the PC"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -6718,17 +6752,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:18.649Z",
     "generated_user_stories": null,
     "id": 177,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-10T13:45:34.864Z",
+    "modified_date": "2026-12-27T19:38:18.645Z",
     "neighbors": {
       "next": {
         "id": 178,
@@ -6759,11 +6793,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 94,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Write the experiment script (OpenAI-compatible client, base URL from SCHOOL_BASE_URL in .env)",
     "tags": [
@@ -6777,9 +6811,9 @@
       ]
     ],
     "taskboard_order": 1796307685586,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307685586,
     "user_story": 144,
     "user_story_extra_info": {
@@ -6800,8 +6834,10 @@
       "ref": 93,
       "subject": "As a student, I compare my classifier with the school vision model so that I can include an experiment in my report"
     },
-    "version": 3,
-    "watchers": []
+    "version": 4,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -6824,10 +6860,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:25.956Z",
+    "modified_date": "2026-12-27T19:38:36.750Z",
     "neighbors": {
       "next": {
         "id": 179,
@@ -6876,9 +6912,9 @@
       ]
     ],
     "taskboard_order": 1796307685909,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307685909,
     "user_story": 144,
     "user_story_extra_info": {
@@ -6899,8 +6935,10 @@
       "ref": 93,
       "subject": "As a student, I compare my classifier with the school vision model so that I can include an experiment in my report"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -7621,17 +7659,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:19.329Z",
     "generated_user_stories": null,
     "id": 186,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:30.314Z",
+    "modified_date": "2026-12-27T19:38:19.325Z",
     "neighbors": {
       "next": {
         "id": 187,
@@ -7662,11 +7700,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 106,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Write the dog gesture against a mocked Pidog (limits and speed asserted in tests)",
     "tags": [
@@ -7684,9 +7722,9 @@
       ]
     ],
     "taskboard_order": 1796307690268,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307690268,
     "user_story": 147,
     "user_story_extra_info": {
@@ -7707,8 +7745,10 @@
       "ref": 105,
       "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -7724,17 +7764,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:20.007Z",
     "generated_user_stories": null,
     "id": 187,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:30.639Z",
+    "modified_date": "2026-12-27T19:38:20.003Z",
     "neighbors": {
       "next": {
         "id": 188,
@@ -7765,11 +7805,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 107,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Add safety guard: refuse speed > 60 and out-of-range angles",
     "tags": [
@@ -7787,9 +7827,9 @@
       ]
     ],
     "taskboard_order": 1796307690593,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307690593,
     "user_story": 147,
     "user_story_extra_info": {
@@ -7810,8 +7850,10 @@
       "ref": 105,
       "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -7930,17 +7972,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:20.672Z",
     "generated_user_stories": null,
     "id": 189,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:31.316Z",
+    "modified_date": "2026-12-27T19:38:20.667Z",
     "neighbors": {
       "next": {
         "id": 190,
@@ -7971,11 +8013,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 109,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] First head turn, then voice and tail (owner present, dog on the floor)",
     "tags": [
@@ -7993,9 +8035,9 @@
       ]
     ],
     "taskboard_order": 1796307691268,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307691268,
     "user_story": 147,
     "user_story_extra_info": {
@@ -8016,8 +8058,10 @@
       "ref": 105,
       "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -8040,10 +8084,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:31.663Z",
+    "modified_date": "2026-12-27T19:38:37.409Z",
     "neighbors": {
       "next": {
         "id": 191,
@@ -8096,9 +8140,9 @@
       ]
     ],
     "taskboard_order": 1796307691616,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307691616,
     "user_story": 147,
     "user_story_extra_info": {
@@ -8119,8 +8163,10 @@
       "ref": 105,
       "subject": "As a student, the dog turns its head to the right bin, says its name and wags its tail (GESTURE=dog)"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -8136,17 +8182,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:21.335Z",
     "generated_user_stories": null,
     "id": 191,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:32.557Z",
+    "modified_date": "2026-12-27T19:38:21.330Z",
     "neighbors": {
       "next": {
         "id": 192,
@@ -8177,11 +8223,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 112,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Script to generate the audio files from labels.json",
     "tags": [
@@ -8195,9 +8241,9 @@
       ]
     ],
     "taskboard_order": 1796307692508,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307692508,
     "user_story": 148,
     "user_story_extra_info": {
@@ -8218,8 +8264,10 @@
       "ref": 111,
       "subject": "As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -8235,17 +8283,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:21.996Z",
     "generated_user_stories": null,
     "id": 192,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:32.877Z",
+    "modified_date": "2026-12-27T19:38:21.992Z",
     "neighbors": {
       "next": {
         "id": 193,
@@ -8276,11 +8324,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 113,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Check format and playback",
     "tags": [
@@ -8294,9 +8342,9 @@
       ]
     ],
     "taskboard_order": 1796307692831,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307692831,
     "user_story": 148,
     "user_story_extra_info": {
@@ -8317,8 +8365,10 @@
       "ref": 111,
       "subject": "As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -8334,17 +8384,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:22.735Z",
     "generated_user_stories": null,
     "id": 193,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:33.204Z",
+    "modified_date": "2026-12-27T19:38:22.731Z",
     "neighbors": {
       "next": {
         "id": 194,
@@ -8375,11 +8425,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 114,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Play one file on the dog speaker",
     "tags": [
@@ -8393,9 +8443,9 @@
       ]
     ],
     "taskboard_order": 1796307693157,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307693157,
     "user_story": 148,
     "user_story_extra_info": {
@@ -8416,8 +8466,10 @@
       "ref": 111,
       "subject": "As a student, I generate the dog's voice files with the school TTS so that no API key is needed on the Pi"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -8532,17 +8584,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:23.464Z",
     "generated_user_stories": null,
     "id": 195,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:34.407Z",
+    "modified_date": "2026-12-27T19:38:23.460Z",
     "neighbors": {
       "next": {
         "id": 196,
@@ -8573,11 +8625,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 117,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Copy the project to ~/projects/lanfr144",
     "tags": [
@@ -8591,9 +8643,9 @@
       ]
     ],
     "taskboard_order": 1796307694361,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307694361,
     "user_story": 149,
     "user_story_extra_info": {
@@ -8614,8 +8666,10 @@
       "ref": 115,
       "subject": "As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -9332,17 +9386,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:24.135Z",
     "generated_user_stories": null,
     "id": 203,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:38.177Z",
+    "modified_date": "2026-12-27T19:38:24.130Z",
     "neighbors": {
       "next": {
         "id": 204,
@@ -9373,11 +9427,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 127,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement video, decision and log",
     "tags": [
@@ -9387,9 +9441,9 @@
       ]
     ],
     "taskboard_order": 1796307698130,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307698130,
     "user_story": 151,
     "user_story_extra_info": {
@@ -9410,8 +9464,10 @@
       "ref": 125,
       "subject": "As a user, the web page shows the video, the decision (category and confidence) and a log"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -9427,17 +9483,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:24.791Z",
     "generated_user_stories": null,
     "id": 204,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:38.509Z",
+    "modified_date": "2026-12-27T19:38:24.786Z",
     "neighbors": {
       "next": {
         "id": 205,
@@ -9468,11 +9524,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 128,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Automated test of the API (decision and log endpoints)",
     "tags": [
@@ -9482,9 +9538,9 @@
       ]
     ],
     "taskboard_order": 1796307698462,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307698462,
     "user_story": 151,
     "user_story_extra_info": {
@@ -9505,8 +9561,10 @@
       "ref": 125,
       "subject": "As a user, the web page shows the video, the decision (category and confidence) and a log"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -9617,17 +9675,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:25.481Z",
     "generated_user_stories": null,
     "id": 206,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:39.501Z",
+    "modified_date": "2026-12-27T19:38:25.476Z",
     "neighbors": {
       "next": {
         "id": 207,
@@ -9658,11 +9716,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 131,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Describe the correction flow in spec.md",
     "tags": [
@@ -9676,9 +9734,9 @@
       ]
     ],
     "taskboard_order": 1796307699458,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307699458,
     "user_story": 152,
     "user_story_extra_info": {
@@ -9699,8 +9757,10 @@
       "ref": 130,
       "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -9716,17 +9776,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:26.162Z",
     "generated_user_stories": null,
     "id": 207,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:39.823Z",
+    "modified_date": "2026-12-27T19:38:26.157Z",
     "neighbors": {
       "next": {
         "id": 208,
@@ -9757,11 +9817,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 132,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement the correction endpoint and storage",
     "tags": [
@@ -9775,9 +9835,9 @@
       ]
     ],
     "taskboard_order": 1796307699776,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307699776,
     "user_story": 152,
     "user_story_extra_info": {
@@ -9798,8 +9858,10 @@
       "ref": 130,
       "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -9815,17 +9877,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:26.828Z",
     "generated_user_stories": null,
     "id": 208,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:40.165Z",
+    "modified_date": "2026-12-27T19:38:26.824Z",
     "neighbors": {
       "next": {
         "id": 209,
@@ -9856,11 +9918,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 133,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Tests: valid category, unknown category, unsafe name",
     "tags": [
@@ -9874,9 +9936,9 @@
       ]
     ],
     "taskboard_order": 1796307700119,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307700119,
     "user_story": 152,
     "user_story_extra_info": {
@@ -9897,8 +9959,10 @@
       "ref": 130,
       "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -9921,10 +9985,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:40.509Z",
+    "modified_date": "2026-12-27T19:38:38.071Z",
     "neighbors": {
       "next": {
         "id": 210,
@@ -9973,9 +10037,9 @@
       ]
     ],
     "taskboard_order": 1796307700462,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307700462,
     "user_story": 152,
     "user_story_extra_info": {
@@ -9996,8 +10060,10 @@
       "ref": 130,
       "subject": "As a user, I can correct a wrong answer and the photo is saved under the right category in my training data"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -10013,17 +10079,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:27.479Z",
     "generated_user_stories": null,
     "id": 210,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 7,
     "milestone_slug": "sprint-4-polish-and-show",
-    "modified_date": "2026-12-03T14:22:00.342Z",
+    "modified_date": "2026-12-27T19:38:27.474Z",
     "neighbors": {
       "next": {
         "id": 211,
@@ -10054,11 +10120,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 136,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Update spec.md first: threshold rule and boundary case",
     "tags": [
@@ -10072,9 +10138,9 @@
       ]
     ],
     "taskboard_order": 1796307720295,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307720295,
     "user_story": 153,
     "user_story_extra_info": {
@@ -10095,8 +10161,10 @@
       "ref": 135,
       "subject": "As a user, when the classifier is not sure enough, the dog tilts its head and says so"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -10112,17 +10180,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:28.147Z",
     "generated_user_stories": null,
     "id": 211,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 7,
     "milestone_slug": "sprint-4-polish-and-show",
-    "modified_date": "2026-12-03T14:22:00.668Z",
+    "modified_date": "2026-12-27T19:38:28.142Z",
     "neighbors": {
       "next": {
         "id": 212,
@@ -10153,11 +10221,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 137,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement the decision rule and tests (below, equal, above)",
     "tags": [
@@ -10171,9 +10239,9 @@
       ]
     ],
     "taskboard_order": 1796307720621,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307720621,
     "user_story": 153,
     "user_story_extra_info": {
@@ -10194,8 +10262,10 @@
       "ref": 135,
       "subject": "As a user, when the classifier is not sure enough, the dog tilts its head and says so"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -10409,17 +10479,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:28.820Z",
     "generated_user_stories": null,
     "id": 214,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 7,
     "milestone_slug": "sprint-4-polish-and-show",
-    "modified_date": "2026-12-03T14:22:02.200Z",
+    "modified_date": "2026-12-27T19:38:28.815Z",
     "neighbors": {
       "next": {
         "id": 215,
@@ -10450,11 +10520,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 141,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Automated checks: speed and angle limits asserted in tests",
     "tags": [
@@ -10468,9 +10538,9 @@
       ]
     ],
     "taskboard_order": 1796307722155,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307722155,
     "user_story": 154,
     "user_story_extra_info": {
@@ -10491,8 +10561,10 @@
       "ref": 140,
       "subject": "As a student, the code respects the safety rules so that the dog and the school server are protected"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -11850,17 +11922,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": "2026-12-11T06:59:54.432Z",
+    "finished_date": null,
     "generated_user_stories": null,
     "id": 229,
     "is_blocked": false,
-    "is_closed": true,
+    "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-11T07:28:09.493Z",
+    "modified_date": "2026-12-15T08:38:48.099Z",
     "neighbors": {
       "next": {
         "id": 231,
@@ -11891,11 +11963,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 159,
-    "status": 77,
+    "status": 78,
     "status_extra_info": {
-      "color": "#A8E440",
-      "is_closed": true,
-      "name": "Closed"
+      "color": "#5178D3",
+      "is_closed": false,
+      "name": "Needs Info"
     },
     "subject": "[DOG] Hardware smoke test: wag tail + 3 barks with scripts/dog_hello.py (owner runs it, Buddy stopped)",
     "tags": [
@@ -11912,7 +11984,7 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 0,
     "total_comments": 2,
     "total_voters": 0,
     "total_watchers": 1,
@@ -11936,7 +12008,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 4,
+    "version": 5,
     "watchers": [
       29
     ]
@@ -12017,11 +12089,11 @@
         null
       ]
     ],
-    "taskboard_order": 1,
+    "taskboard_order": 2,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
-    "us_order": 1796380132363,
+    "us_order": 1796380132364,
     "user_story": 158,
     "user_story_extra_info": {
       "epics": [
@@ -12120,11 +12192,11 @@
         null
       ]
     ],
-    "taskboard_order": 1796380132547,
+    "taskboard_order": 1796380132548,
     "total_comments": 1,
     "total_voters": 0,
     "total_watchers": 1,
-    "us_order": 1796380132547,
+    "us_order": 1796380132548,
     "user_story": 158,
     "user_story_extra_info": {
       "epics": [
@@ -12225,11 +12297,11 @@
         null
       ]
     ],
-    "taskboard_order": 0,
+    "taskboard_order": 1,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
-    "us_order": 1796380132729,
+    "us_order": 1796380132730,
     "user_story": 158,
     "user_story_extra_info": {
       "epics": [
@@ -12266,17 +12338,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-15T06:29:44.259Z",
     "generated_user_stories": null,
     "id": 234,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-04T10:28:52.951Z",
+    "modified_date": "2026-12-15T06:29:44.254Z",
     "neighbors": {
       "next": {
         "id": 235,
@@ -12307,11 +12379,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 164,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Test: docker compose run --rm check passes; remove one package and see it detected",
     "tags": [
@@ -12328,11 +12400,11 @@
         null
       ]
     ],
-    "taskboard_order": 1796380132922,
-    "total_comments": 0,
+    "taskboard_order": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
-    "us_order": 1796380132922,
+    "total_watchers": 1,
+    "us_order": 1796380132923,
     "user_story": 158,
     "user_story_extra_info": {
       "epics": [
@@ -12352,8 +12424,10 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 1,
-    "watchers": []
+    "version": 4,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -12431,11 +12505,11 @@
         null
       ]
     ],
-    "taskboard_order": 3,
+    "taskboard_order": 4,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
-    "us_order": 1796380133122,
+    "us_order": 1796380133123,
     "user_story": 158,
     "user_story_extra_info": {
       "epics": [
@@ -12534,11 +12608,11 @@
         null
       ]
     ],
-    "taskboard_order": 2,
+    "taskboard_order": 3,
     "total_comments": 0,
     "total_voters": 0,
     "total_watchers": 0,
-    "us_order": 1796380133410,
+    "us_order": 1796380133411,
     "user_story": 158,
     "user_story_extra_info": {
       "epics": [
@@ -12575,17 +12649,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:29.468Z",
     "generated_user_stories": null,
     "id": 237,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:07.715Z",
+    "modified_date": "2026-12-27T19:38:29.464Z",
     "neighbors": {
       "next": {
         "id": 238,
@@ -12616,11 +12690,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 168,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Describe the sequence and the centring behaviour in spec.md (what a person sees)",
     "tags": [
@@ -12638,9 +12712,9 @@
       ]
     ],
     "taskboard_order": 1796380147660,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380147660,
     "user_story": 159,
     "user_story_extra_info": {
@@ -12661,8 +12735,10 @@
       "ref": 167,
       "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -12685,10 +12761,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:08.059Z",
+    "modified_date": "2026-12-27T19:38:38.735Z",
     "neighbors": {
       "next": {
         "id": 239,
@@ -12741,9 +12817,9 @@
       ]
     ],
     "taskboard_order": 1796380148006,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380148006,
     "user_story": 159,
     "user_story_extra_info": {
@@ -12764,8 +12840,10 @@
       "ref": 167,
       "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -12781,17 +12859,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:30.128Z",
     "generated_user_stories": null,
     "id": 239,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-10T13:45:54.547Z",
+    "modified_date": "2026-12-27T19:38:30.124Z",
     "neighbors": {
       "next": {
         "id": 240,
@@ -12822,11 +12900,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 170,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement centring in the gesture layer: limits, maximum steps, head back to start, mock dog head drawn on the page, no image shifting (AC-17)",
     "tags": [
@@ -12844,9 +12922,9 @@
       ]
     ],
     "taskboard_order": 1796380148342,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380148342,
     "user_story": 159,
     "user_story_extra_info": {
@@ -12867,8 +12945,10 @@
       "ref": 167,
       "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
     },
-    "version": 2,
-    "watchers": []
+    "version": 3,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -12884,17 +12964,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:30.804Z",
     "generated_user_stories": null,
     "id": 240,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:08.741Z",
+    "modified_date": "2026-12-27T19:38:30.799Z",
     "neighbors": {
       "next": {
         "id": 241,
@@ -12925,11 +13005,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 171,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Test: object off-centre, not found, out of reach; head back at start in every case",
     "tags": [
@@ -12947,9 +13027,9 @@
       ]
     ],
     "taskboard_order": 1796380148684,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380148684,
     "user_story": 159,
     "user_story_extra_info": {
@@ -12970,8 +13050,10 @@
       "ref": 167,
       "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -12987,17 +13069,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:31.466Z",
     "generated_user_stories": null,
     "id": 241,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:09.099Z",
+    "modified_date": "2026-12-27T19:38:31.462Z",
     "neighbors": {
       "next": {
         "id": 242,
@@ -13028,11 +13110,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 172,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[DOG] Check the camera field of view and the pixel-to-angle mapping (read-only first, owner approval)",
     "tags": [
@@ -13050,9 +13132,9 @@
       ]
     ],
     "taskboard_order": 1796380149045,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380149045,
     "user_story": 159,
     "user_story_extra_info": {
@@ -13073,8 +13155,10 @@
       "ref": 167,
       "subject": "As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -13914,17 +13998,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:32.123Z",
     "generated_user_stories": null,
     "id": 250,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:13.445Z",
+    "modified_date": "2026-12-27T19:38:32.119Z",
     "neighbors": {
       "next": {
         "id": 251,
@@ -13955,11 +14039,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 183,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Define the log entry format in spec.md",
     "tags": [
@@ -13977,9 +14061,9 @@
       ]
     ],
     "taskboard_order": 1796380153392,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380153392,
     "user_story": 161,
     "user_story_extra_info": {
@@ -14000,8 +14084,10 @@
       "ref": 182,
       "subject": "As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -14017,17 +14103,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:32.806Z",
     "generated_user_stories": null,
     "id": 251,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:13.795Z",
+    "modified_date": "2026-12-27T19:38:32.801Z",
     "neighbors": {
       "next": {
         "id": 252,
@@ -14058,11 +14144,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 184,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Implement the log writer (JSON Lines and photo files)",
     "tags": [
@@ -14080,9 +14166,9 @@
       ]
     ],
     "taskboard_order": 1796380153742,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380153742,
     "user_story": 161,
     "user_story_extra_info": {
@@ -14103,8 +14189,10 @@
       "ref": 182,
       "subject": "As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -14120,17 +14208,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:33.470Z",
     "generated_user_stories": null,
     "id": 252,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:14.133Z",
+    "modified_date": "2026-12-27T19:38:33.466Z",
     "neighbors": {
       "next": {
         "id": 253,
@@ -14161,11 +14249,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 185,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Show the log with photos in the web page",
     "tags": [
@@ -14183,9 +14271,9 @@
       ]
     ],
     "taskboard_order": 1796380154080,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380154080,
     "user_story": 161,
     "user_story_extra_info": {
@@ -14206,8 +14294,10 @@
       "ref": 182,
       "subject": "As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -14223,17 +14313,17 @@
     "due_date_reason": "",
     "due_date_status": "not_set",
     "external_reference": null,
-    "finished_date": null,
+    "finished_date": "2026-12-27T19:38:34.139Z",
     "generated_user_stories": null,
     "id": 253,
     "is_blocked": false,
-    "is_closed": false,
+    "is_closed": true,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-04T10:29:14.475Z",
+    "modified_date": "2026-12-27T19:38:34.134Z",
     "neighbors": {
       "next": {
         "id": 254,
@@ -14264,11 +14354,11 @@
       "slug": "pidog-recycling-helper"
     },
     "ref": 186,
-    "status": 74,
+    "status": 77,
     "status_extra_info": {
-      "color": "#70728F",
-      "is_closed": false,
-      "name": "New"
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
     },
     "subject": "[PC] Test: one entry per object, a correction updates the entry, no entry when no object is found",
     "tags": [
@@ -14286,9 +14376,9 @@
       ]
     ],
     "taskboard_order": 1796380154422,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796380154422,
     "user_story": 161,
     "user_story_extra_info": {
@@ -14309,8 +14399,10 @@
       "ref": 182,
       "subject": "As a user, I get a saved log with the photo of the object, the date, dog information and the bin chosen so that I can check what the dog did"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -14742,7 +14834,11 @@
     "milestone_slug": "sprint-1-set-up-and-collect",
     "modified_date": "2026-12-10T12:32:53.893Z",
     "neighbors": {
-      "next": null,
+      "next": {
+        "id": 349,
+        "ref": 192,
+        "subject": "[PC] Prepare the CRAB photos: crops per object, not in Git (licence)"
+      },
       "previous": {
         "id": 257,
         "ref": 190,
@@ -14813,6 +14909,272 @@
       "subject": "As a student, I can version the project in Git and export Taiga to Git so that specs, tasks and code stay in sync"
     },
     "version": 2,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "comment": "",
+    "created_date": "2026-12-27T19:38:39.371Z",
+    "description": "scripts/prepare_crab.py: polygons to square crops, plastic and metal only, real photos first, 1500 per class. Zips and crops stay outside Git (docs/datasets.md).",
+    "description_html": "<p>scripts/prepare_crab.py: polygons to square crops, plastic and metal only, real photos first, 1500 per class. Zips and crops stay outside Git (docs/datasets.md).</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "external_reference": null,
+    "finished_date": "2026-12-27T19:38:39.397Z",
+    "generated_user_stories": null,
+    "id": 349,
+    "is_blocked": false,
+    "is_closed": true,
+    "is_iocaine": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "milestone": 5,
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-27T19:38:39.394Z",
+    "neighbors": {
+      "next": {
+        "id": 350,
+        "ref": 193,
+        "subject": "[PC] Train two models, old (public photos) and all (+ CRAB), and compare them"
+      },
+      "previous": {
+        "id": 258,
+        "ref": 191,
+        "subject": "[PC] Add .gitattributes: text files use LF, no CR (development in WSL)"
+      }
+    },
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 192,
+    "status": 77,
+    "status_extra_info": {
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
+    },
+    "subject": "[PC] Prepare the CRAB photos: crops per object, not in Git (licence)",
+    "tags": [],
+    "taskboard_order": 1798400319345,
+    "total_comments": 0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "us_order": 1798400319345,
+    "user_story": 137,
+    "user_story_extra_info": {
+      "epics": [
+        {
+          "color": "#A3BE8C",
+          "id": 17,
+          "project": {
+            "id": 20,
+            "name": "PiDog Recycling Helper",
+            "slug": "pidog-recycling-helper"
+          },
+          "ref": 3,
+          "subject": "[EP3] Data and classifier"
+        }
+      ],
+      "id": 137,
+      "ref": 61,
+      "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
+    },
+    "version": 1,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "comment": "",
+    "created_date": "2026-12-27T19:38:40.054Z",
+    "description": "train.py --extra-dir, compare_models.py, docs/reports/model_comparison.md. Result 2026-12-27: equal on public photos, only all is good on CRAB crops, both weak on the dog-camera photos (0.22 / 0.24): own photos needed.",
+    "description_html": "<p>train.py --extra-dir, compare_models.py, docs/reports/model_comparison.md. Result 2026-12-27: equal on public photos, only all is good on CRAB crops, both weak on the dog-camera photos (0.22 / 0.24): own photos needed.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "external_reference": null,
+    "finished_date": "2026-12-27T19:38:40.080Z",
+    "generated_user_stories": null,
+    "id": 350,
+    "is_blocked": false,
+    "is_closed": true,
+    "is_iocaine": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "milestone": 5,
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-27T19:38:40.077Z",
+    "neighbors": {
+      "next": {
+        "id": 351,
+        "ref": 194,
+        "subject": "[PC] Train with own dog-camera photos and choose the limits on validation"
+      },
+      "previous": {
+        "id": 349,
+        "ref": 192,
+        "subject": "[PC] Prepare the CRAB photos: crops per object, not in Git (licence)"
+      }
+    },
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 193,
+    "status": 77,
+    "status_extra_info": {
+      "color": "#A8E440",
+      "is_closed": true,
+      "name": "Closed"
+    },
+    "subject": "[PC] Train two models, old (public photos) and all (+ CRAB), and compare them",
+    "tags": [],
+    "taskboard_order": 1798400320027,
+    "total_comments": 0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "us_order": 1798400320027,
+    "user_story": 137,
+    "user_story_extra_info": {
+      "epics": [
+        {
+          "color": "#A3BE8C",
+          "id": 17,
+          "project": {
+            "id": 20,
+            "name": "PiDog Recycling Helper",
+            "slug": "pidog-recycling-helper"
+          },
+          "ref": 3,
+          "subject": "[EP3] Data and classifier"
+        }
+      ],
+      "id": 137,
+      "ref": 61,
+      "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
+    },
+    "version": 1,
+    "watchers": []
+  },
+  {
+    "assigned_to": null,
+    "assigned_to_extra_info": null,
+    "attachments": [],
+    "blocked_note": "",
+    "blocked_note_html": "",
+    "comment": "",
+    "created_date": "2026-12-27T19:38:40.727Z",
+    "description": "Own photos in data/train (split_dataset.py), at least 10 objects per class; retrain, then pick CONF_THRESHOLDS on the validation set.",
+    "description_html": "<p>Own photos in data/train (split_dataset.py), at least 10 objects per class; retrain, then pick CONF_THRESHOLDS on the validation set.</p>",
+    "due_date": null,
+    "due_date_reason": "",
+    "due_date_status": "not_set",
+    "external_reference": null,
+    "finished_date": null,
+    "generated_user_stories": null,
+    "id": 351,
+    "is_blocked": false,
+    "is_closed": false,
+    "is_iocaine": false,
+    "is_voter": false,
+    "is_watcher": false,
+    "milestone": 5,
+    "milestone_slug": "sprint-2-train-and-test",
+    "modified_date": "2026-12-27T19:38:40.747Z",
+    "neighbors": {
+      "next": null,
+      "previous": {
+        "id": 350,
+        "ref": 193,
+        "subject": "[PC] Train two models, old (public photos) and all (+ CRAB), and compare them"
+      }
+    },
+    "owner": 29,
+    "owner_extra_info": {
+      "big_photo": null,
+      "full_name_display": "François Lange",
+      "gravatar_id": "38d18d29a4020e1f26fa64ea5814217b",
+      "id": 29,
+      "is_active": true,
+      "photo": null,
+      "username": "lanfr"
+    },
+    "project": 20,
+    "project_extra_info": {
+      "id": 20,
+      "logo_small_url": null,
+      "name": "PiDog Recycling Helper",
+      "slug": "pidog-recycling-helper"
+    },
+    "ref": 194,
+    "status": 74,
+    "status_extra_info": {
+      "color": "#70728F",
+      "is_closed": false,
+      "name": "New"
+    },
+    "subject": "[PC] Train with own dog-camera photos and choose the limits on validation",
+    "tags": [],
+    "taskboard_order": 1798400320703,
+    "total_comments": 0,
+    "total_voters": 0,
+    "total_watchers": 0,
+    "us_order": 1798400320703,
+    "user_story": 137,
+    "user_story_extra_info": {
+      "epics": [
+        {
+          "color": "#A3BE8C",
+          "id": 17,
+          "project": {
+            "id": 20,
+            "name": "PiDog Recycling Helper",
+            "slug": "pidog-recycling-helper"
+          },
+          "ref": 3,
+          "subject": "[EP3] Data and classifier"
+        }
+      ],
+      "id": 137,
+      "ref": 61,
+      "subject": "As a student, I train an image classifier on my laptop and export it to ONNX so that it runs on the PC and on the Pi"
+    },
+    "version": 1,
     "watchers": []
   }
 ]
