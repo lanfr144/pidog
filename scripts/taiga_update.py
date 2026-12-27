@@ -4,6 +4,7 @@
     set -a; . ./.env; set +a
     python3 scripts/taiga_update.py docs/taiga_updates/2026-12-27.json            # dry run: says what it WOULD do, changes nothing
     python3 scripts/taiga_update.py docs/taiga_updates/2026-12-27.json --go       # really changes Taiga
+    ... --insecure       # the Taiga certificate is not checked (it expired on 2026-12-26); use it only on the school network
 
 Plan file (JSON):  {"id": "2026-12-27", "close": {"112": "comment", ...}, "comment": {"95": "comment", ...},
                     "create": [{"story": 61, "subject": "...", "description": "...", "close": false}]}
@@ -34,7 +35,7 @@ def request(base, path, token, method="GET", body=None):
         base.rstrip("/") + "/api/v1" + path, method=method,
         data=json.dumps(body).encode() if body is not None else None,
         headers={"Content-Type": "application/json", "x-disable-pagination": "True", "Authorization": f"Bearer {token}"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=30, context=export_taiga.SSL_CONTEXT) as resp:
         return json.load(resp)
 
 
@@ -127,7 +128,8 @@ def run(plan, base, project, token, go, state_path, call=request, out=print):
             remember(key)
             done += 1
         except (urllib.error.URLError, KeyError, RuntimeError, ValueError) as exc:
-            reason = exc.code if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+            reason = exc.code if isinstance(exc, urllib.error.HTTPError) else (
+                "certificate refused: add --insecure" if "CERTIFICATE" in str(exc).upper() else type(exc).__name__)
             out(f"FAILED {kind:7} {label}: {reason}")
             failed += 1
     out(f"{'done' if go else 'dry run'}: {done} step(s), {skipped} skipped, {failed} failed" + ("" if go else "  (nothing was changed; add --go)"))
@@ -138,6 +140,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plan")
     ap.add_argument("--go", action="store_true", help="really change Taiga (without it: dry run)")
+    ap.add_argument("--insecure", action="store_true", help="do not check the TLS certificate of the Taiga server (expired certificate)")
     ap.add_argument("--state", default=os.path.join(os.path.expanduser(os.environ.get("DATA_DIR", "~/pidog_data")), "taiga_update_state.json"))
     a = ap.parse_args(argv)
     try:
@@ -145,6 +148,9 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         print("STOP: plan file:", exc)
         return 2
+    if a.insecure:
+        export_taiga.SSL_CONTEXT = export_taiga.insecure_context()
+        print("WARNING: the certificate of the Taiga server is not checked")
     base = os.environ.get("TAIGA_URL", "")
     if not base:
         print("STOP: set TAIGA_URL in .env (address of the Taiga server).")

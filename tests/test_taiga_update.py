@@ -74,6 +74,20 @@ class Update(unittest.TestCase):
         self.assertIn("FAILED", text)
         self.assertEqual(done, 2)
 
+    def test_insecure_context_skips_the_certificate_check_only_when_asked(self):
+        import export_taiga
+        import ssl
+        self.assertIsNone(export_taiga.SSL_CONTEXT)                  # default: normal verification
+        ctx = export_taiga.insecure_context()
+        self.assertEqual((ctx.check_hostname, ctx.verify_mode), (False, ssl.CERT_NONE))
+
+    def test_certificate_error_names_the_remedy(self):
+        def bad(*a, **k):
+            raise urllib.error.URLError("[SSL: CERTIFICATE_VERIFY_FAILED] certificate has expired")
+        lines = []
+        taiga_update.run(taiga_update.Plan({"id": "c", "close": {"1": "x"}}), "http://x", "20", "t", False, Path(tempfile.mkdtemp()) / "s", call=bad, out=lines.append)
+        self.assertIn("add --insecure", "\n".join(lines))
+
     def test_bad_plans_are_refused(self):
         with self.assertRaises(ValueError):
             taiga_update.Plan({"close": {}})

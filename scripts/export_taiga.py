@@ -19,6 +19,7 @@ import datetime
 import json
 import os
 import sys
+import ssl
 import urllib.request
 from pathlib import Path
 
@@ -26,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import infra_guard  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+SSL_CONTEXT = None  # set by --insecure: the Taiga certificate is not checked (it expired on 2026-12-26, owner's decision 2026-12-27)
 RESOURCES = {  # file name -> API path (project filter added)
     "milestones": "/milestones?project={p}",
     "epics": "/epics?project={p}",
@@ -44,8 +46,16 @@ def api(base: str, path: str, token: str, body: dict | None = None):
                  **({"Authorization": f"Bearer {token}"} if token else {})},
         method="POST" if body is not None else "GET",
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=30, context=SSL_CONTEXT) as resp:
         return json.load(resp)
+
+
+def insecure_context():
+    """TLS without certificate check, for the Taiga server whose certificate expired. Only used when --insecure is given."""
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
 
 
 def get_token(base: str) -> str:
@@ -192,8 +202,13 @@ def main() -> None:
     ap.add_argument("--from-json", metavar="FOLDER", help="rebuild the .md files from saved JSON, no network")
     ap.add_argument("--backup-dir", metavar="FOLDER",
                     help="daily backup: write only the JSON into FOLDER/taiga_<0..6>/ (day of the week); touches nothing in the repository")
+    ap.add_argument("--insecure", action="store_true", help="do not check the TLS certificate of the Taiga server (expired certificate)")
     ap.add_argument("--missing-checks", metavar="SPRINT", help="list tasks without a check up to this sprint name, e.g. 'Sprint 1', no network")
     args = ap.parse_args()
+    if args.insecure:
+        global SSL_CONTEXT
+        SSL_CONTEXT = insecure_context()
+        print("WARNING: the certificate of the Taiga server is not checked")
     if args.missing_checks:
         data = load_json(ROOT / "docs" / "taiga")
         print(missing_checks(data, load_checks(), args.missing_checks + "\uffff") or "every task has a check")
