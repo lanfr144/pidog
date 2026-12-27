@@ -93,7 +93,7 @@ Then one line is added to `logs/log.jsonl` and the photo is saved in `logs/photo
 ### 5.7 Correction by a human
 Given a log entry,
 When a person picks the right answer in the page (one of the active labels, or "not a waste"),
-Then `human_label` and `corrected_at` are written, and the photo is also saved under that category in `data/corrections/<label>/` for retraining.
+Then `human_label` and `corrected_at` are written, and the photo is also saved under that category in `data/corrections/<label>/` for retraining. `scripts/train.py` reads `data/corrections/<class>/` as own training photos (option `--corrections-dir`, counted like the others by `--own-repeat`); "not a waste" (`rien`) is not a class and is left out. Corrected photos are training data only: a physical object that is in `test_photos/` must not be corrected into the training data (section 12, rule "never test on training data").
 
 ### 5.8 Export for retraining
 Given corrected entries exist,
@@ -299,3 +299,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-27 | v2.9 application chain written (sprint 2/3): settings `MODEL_DIR`, `LOG_DIR`, `CENTRE_PX_PER_DEG`, `CENTRE_TOLERANCE_PX`, `TILT_ROLL` (section 6); the head yaw of centring follows the measured direction: a positive yaw moves the scene to the right in the image, so an object right of the centre needs a negative step (to confirm by eye on the dog); only the yaw is centred, the sign of the pitch servo is not verified |
 | 2026-12-27 | v2.10 page: button to clear the log and start again from the first photo (section 9); photos without an object are shown as "no object" and never logged |
 | 2026-12-27 | v2.11 probabilities calibrated by temperature scaling (`temperature` in `classes.json`, `scripts/calibrate.py`), limits per class proposed from the own photos (section 7 rules 4 and 5); `scripts/export_dataset.py` (AC-10) also reads the logs moved by the page button; `train.py --own-repeat` and `--aug strong` for the own photos of the dog camera (section 12) |
+| 2026-12-27 | v2.12 the photos corrected in the page are read by `train.py` (`--corrections-dir`, default `data/corrections`), as the Student Guide asks (a corrected photo is saved in the training data under the right category) (5.7) |
