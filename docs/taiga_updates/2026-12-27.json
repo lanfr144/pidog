@@ -1,0 +1,69 @@
+{
+ "id": "2026-12-27",
+ "close": {
+  "112": "make_voice.py writes one voice file per bin + unsure + none with the school TTS (WAV, repaired header). Done 2026-12-17.",
+  "113": "Format and playback checked: valid WAV files, played on the PC and on the dog. Done 2026-12-17.",
+  "114": "Played on the dog speaker (card voiceHAT, Master volume 100 %). Done 2026-12-17, owner present.",
+  "117": "Project copied to ~/projects/lanfr144 with todo_wsl.sh copy. Done 2026-12-17.",
+  "75": "Measured on the Pi 5: ONNX inference median 6 ms per image (min 6, max 9), check_onnx.py --repeat. Done 2026-12-17.",
+  "172": "Camera sweep measured: 13.3 px per degree of head yaw (12.8 to 14.2), horizontal field of view about 48 degrees. Direction of the yaw still to confirm by eye. Done 2026-12-17.",
+  "94": "scripts/llm_classify.py: OpenAI-compatible client, retries, answers kept, replay. Tested (tests/test_llm_classify.py).",
+  "62": "scripts/train.py: MobileNetV3-Small pretrained, seed 42, 8 epochs, optional --extra-dir. Run on 2026-12-27: provisional validation accuracy 0.935 (old) and 0.927 (all).",
+  "63": "train.py exports recycling.onnx (6.1 MB) and classes.json with the training settings and library versions. Done 2026-12-27.",
+  "64": "scripts/check_onnx.py checks the ONNX file with onnxruntime only, no torch import (6 ms on the Pi).",
+  "67": "scripts/evaluate.py (accuracy, confusion matrix, per-class metrics) and scripts/compare_models.py (two models side by side). Done.",
+  "73": "src/pidog_recycling/classifier.py: image in, probability per class out, onnxruntime only. Tested with a fake session (tests/test_chain.py).",
+  "78": "FolderCamera in src/pidog_recycling/camera.py (sub-folders, loop). Tested.",
+  "80": "Folder and webcam sources tested with fakes (tests/test_chain.py).",
+  "82": "Gesture interface in src/pidog_recycling/gesture.py: head_to, act(decision), cannot_see, reset, state.",
+  "83": "SimActuator prints [SIM] lines and keeps the head state; bin yaws come from config (BINS, BIN_YAWS). Tested.",
+  "106": "DogActuator tested against a fake HeadTail (voice file, head, tail, speed <= 60, centre at the end). The legs are never used (tests/test_no_legs.py).",
+  "107": "Safety guard: pose beyond yaw 35 / pitch 20 refused (ValueError), speed capped at 60. Tested.",
+  "91": "app.py wires camera, classifier, actuator, log and web page from .env settings (python3 app.py --check). Tested with fakes.",
+  "127": "Web page: live picture, decision with percentage, head drawn, log table, reset button and Esc key (src/pidog_recycling/web.py).",
+  "128": "API tested with the Flask test client: state, run, log, correct, reset, photo (tests/test_chain.py).",
+  "131": "Correction flow is in spec section 5.7 and section 8.",
+  "132": "POST /api/correct writes human_label and corrected_at and copies the photo to data/corrections/<label>/. Done.",
+  "133": "Tests: valid label, unknown label, unsafe ids and names, 'rien' (tests/test_chain.py).",
+  "136": "Threshold rule and boundary case in spec sections 5.10 and 7.",
+  "137": "decision.decide(): below, equal and above the limit, limit per class, class without bin. Tested.",
+  "141": "Limits asserted in tests: speed <= 60, yaw 35, pitch 20 (test_config, test_no_legs, test_chain).",
+  "168": "Sequence and centring behaviour in spec section 5.4 and AC-17.",
+  "170": "Centring in src/pidog_recycling/pipeline.py: at most 5 head moves, yaw only, measured direction (negative step for an object at the right), refused beyond the limits.",
+  "171": "Tests: off-centre, out of reach, never converging (5 moves), no object, reset (tests/test_chain.py).",
+  "183": "Log entry format in spec section 8.",
+  "184": "LogStore writes logs/log.jsonl and logs/photos/ (src/pidog_recycling/logstore.py). Tested.",
+  "185": "The page shows the log with the photo, date, dog, AI answer, decision and a drop-down to correct.",
+  "186": "Tests: one entry per decision, a correction updates the entry, nothing logged without an object.",
+  "109": "Done by the owner on 2026-12-17: blue bin head turn, voice and tail, legs still. White and yellow gestures also run; the yaw values are not recorded yet."
+ },
+ "comment": {
+  "95": "school-fast: accuracy 0.915 on 59 of 60 photos (provisional validation sample). school-general: answers were empty (300-token limit with a thinking model); fixed in llm_classify (2000 tokens), series to redo when the school server is reachable.",
+  "84": "Tests cover a sure decision, not sure, the folding of cardboard into the paper bin and the limit boundary; not yet one test per bin colour.",
+  "92": "The chain runs end to end in simulation on generated pictures and with the real model (tests/test_chain.py, python3 app.py --once). Still to do on real photos once test_photos/ is filled.",
+  "169": "Locator implemented (largest object on a plain background, OpenCV) and tested on generated pictures. To test on real dog-camera photos.",
+  "65": "classes.json records training settings, photo counts and library versions; the README section is still to write from the final model.",
+  "110": "Waiting for the owner's values of BIN_YAWS (calibration at the real bin positions).",
+  "134": "Free space on the Pi measured on 2026-12-17: 45 GB free of 57. The log location (LOG_DIR) is still to validate on the dog."
+ },
+ "create": [
+  {
+   "story": 61,
+   "subject": "[PC] Prepare the CRAB photos: crops per object, not in Git (licence)",
+   "description": "scripts/prepare_crab.py: polygons to square crops, plastic and metal only, real photos first, 1500 per class. Zips and crops stay outside Git (docs/datasets.md).",
+   "close": true
+  },
+  {
+   "story": 61,
+   "subject": "[PC] Train two models, old (public photos) and all (+ CRAB), and compare them",
+   "description": "train.py --extra-dir, compare_models.py, docs/reports/model_comparison.md. Result 2026-12-27: equal on public photos, only all is good on CRAB crops, both weak on the dog-camera photos (0.22 / 0.24): own photos needed.",
+   "close": true
+  },
+  {
+   "story": 61,
+   "subject": "[PC] Train with own dog-camera photos and choose the limits on validation",
+   "description": "Own photos in data/train (split_dataset.py), at least 10 objects per class; retrain, then pick CONF_THRESHOLDS on the validation set.",
+   "close": false
+  }
+ ]
+}

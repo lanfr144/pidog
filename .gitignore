@@ -58,3 +58,6 @@ external/
 *.zip
 *.part
 docs/teacher/
+
+# state of scripts/taiga_update.py (which steps of a plan were already done)
+taiga_update_state.json

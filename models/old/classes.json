@@ -1,0 +1,107 @@
+{
+  "classes": [
+    "paper",
+    "cardboard",
+    "glass",
+    "plastic",
+    "metal",
+    "inconnu"
+  ],
+  "unsure": "inconnu",
+  "input": "input",
+  "output": "logits (softmax in the application)",
+  "img_size": 224,
+  "resize": 256,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "network": "mobilenet_v3_small, ImageNet weights",
+  "settings": {
+    "epochs": 8,
+    "batch": 32,
+    "lr": 0.0005,
+    "seed": 42,
+    "val_ratio": 0.2,
+    "max_per_class": 0,
+    "label_smoothing": 0.05,
+    "optimizer": "AdamW",
+    "schedule": "cosine"
+  },
+  "photos": {
+    "train": {
+      "cardboard": 691,
+      "glass": 737,
+      "inconnu": 1438,
+      "metal": 960,
+      "paper": 875,
+      "plastic": 1122
+    },
+    "validation": {
+      "cardboard": 173,
+      "glass": 184,
+      "inconnu": 359,
+      "metal": 240,
+      "paper": 219,
+      "plastic": 281
+    }
+  },
+  "extra_photos_in_train": 0,
+  "extra_dirs": [],
+  "best_provisional_validation_accuracy": 0.9348,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9001,
+      "validation_accuracy": 0.8159
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5974,
+      "validation_accuracy": 0.8249
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4933,
+      "validation_accuracy": 0.8537
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4337,
+      "validation_accuracy": 0.9045
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3823,
+      "validation_accuracy": 0.9114
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3467,
+      "validation_accuracy": 0.9265
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3306,
+      "validation_accuracy": 0.9293
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3208,
+      "validation_accuracy": 0.9348
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5"
+  },
+  "trained_on": "2026-12-27"
+}
