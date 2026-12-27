@@ -44,6 +44,9 @@ data/*
 test_photos/*
 !test_photos/.gitkeep
 dataset_export/
+# CRAB photos (sorting company): licence, never in Git (docs/datasets.md). The folder the company's zips are kept in, and the crops made from them.
+data/crab/
+crab_crops/
 # Editor / OS
 # The trained model IS tracked (models/*.onnx, small) so the demo is reproducible.
 wsl_doctor_report.txt

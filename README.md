@@ -62,6 +62,17 @@ python3 scripts/evaluate.py --csv models/validation.csv               # provisio
 python3 scripts/evaluate.py --folder test_photos                      # the real test, once the own photos exist (TG-68)
 ```
 
+Two models, with and without the CRAB photos (licence: not in Git, see `docs/datasets.md`; zips in `data/crab/`):
+
+```bash
+python3 scripts/prepare_crab.py --dry-run                               # counts per class, writes nothing
+python3 scripts/prepare_crab.py                                         # crops -> $DATA_DIR/crab_crops
+.venv313/bin/python scripts/train.py --out models/old                   # public + own photos only
+.venv313/bin/python scripts/train.py --out models/all --extra-dir "$DATA_DIR/crab_crops/train"
+.venv313/bin/python scripts/compare_models.py --model old=models/old --model all=models/all \
+    --public-csv models/validation.csv --crab-val "$DATA_DIR/crab_crops/val" --own data/raw   # -> docs/reports/model_comparison.md
+```
+
 `models/classes.json` records the training settings, the number of photos per class and the library versions (TG-65). Network:
 MobileNetV3-Small pretrained on ImageNet, all layers fine-tuned, seed 42.
 

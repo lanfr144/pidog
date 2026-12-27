@@ -12,6 +12,11 @@ PROVISIONAL VALIDATION: 20 % of the public photos are kept aside (list in models
 and to choose the best epoch. It is NOT the test: public photos are cleaner than the pictures of the dog camera. The test is
 `python3 scripts/evaluate.py --folder test_photos` on the own photos of the dog, which the model never saw (spec section 12).
 
+Extra training photos (e.g. the crops of the CRAB photos, scripts/prepare_crab.py): `--extra-dir DIR` (repeatable), folders `DIR/<class>/*.jpg`,
+added to the TRAINING list only; the provisional validation stays the same, so two models can be compared:
+    python3 scripts/train.py --out models/old                                            # public + own photos only
+    python3 scripts/train.py --out models/all --extra-dir $DATA_DIR/crab_crops/train     # the same + the CRAB crops
+
 Network: MobileNetV3-Small pretrained on ImageNet (small and fast on the Pi CPU), the last layer is replaced, all layers are
 fine-tuned. Fixed seed. Result: models/recycling.onnx (input `input` 1x3x224x224, output `logits`) and models/classes.json
 (classes, preprocessing, settings, library versions, photo counts).
@@ -49,7 +54,14 @@ def build_lists(a, classes):
     public, missing = dataset.collect_public(data_dir, classes)
     train_pub, val = dataset.split_validation(public, a.val_ratio, a.seed)
     own = dataset.collect_own(Path(a.own_dir), classes)
-    train = [(str(data_dir / n), c) for n, c in train_pub] + own
+    extra = []
+    for d in a.extra_dir or []:
+        got = dataset.collect_own(Path(d).expanduser(), classes)
+        if not got:
+            raise FileNotFoundError(f"no photo in {d}/<class>/ for the classes {', '.join(classes)}")
+        extra += got
+    a.n_extra = len(extra)
+    train = [(str(data_dir / n), c) for n, c in train_pub] + own + extra
     val_abs = [(str(data_dir / n), c) for n, c in val]
     return (dataset.cap_per_class(train, a.max_per_class, a.seed), dataset.cap_per_class(val_abs, a.max_per_class, a.seed),
             val, missing, len(own), data_dir)
@@ -114,7 +126,7 @@ def train_and_export(a, classes, train, val):
             loss = loss_fn(net(x), y)
             loss.backward()
             opt.step()
-            total += float(loss) * len(y)
+            total += loss.item() * len(y)
             n += len(y)
         sched.step()
         net.eval()
@@ -146,6 +158,7 @@ def train_and_export(a, classes, train, val):
         "settings": {"epochs": a.epochs, "batch": a.batch, "lr": a.lr, "seed": a.seed, "val_ratio": a.val_ratio,
                      "max_per_class": a.max_per_class, "label_smoothing": 0.05, "optimizer": "AdamW", "schedule": "cosine"},
         "photos": {"train": dataset.count(train), "validation": dataset.count(val)},
+        "extra_photos_in_train": getattr(a, "n_extra", 0), "extra_dirs": [Path(d).name for d in (a.extra_dir or [])],
         "best_provisional_validation_accuracy": round(best, 4), "history": history,
         "versions": {"python": platform.python_version(), "torch": torch.__version__, "torchvision": torchvision.__version__,
                      "numpy": np.__version__},
@@ -165,6 +178,7 @@ def main(argv=None):
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--val-ratio", type=float, default=0.2)
+    ap.add_argument("--extra-dir", action="append", help="more TRAINING photos in DIR/<class>/ (repeatable), e.g. the CRAB crops")
     ap.add_argument("--max-per-class", type=int, default=0, help="smoke test: at most this many photos per class (0 = all)")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--no-pretrained", action="store_true", help="random weights (no download), for tests")
@@ -178,6 +192,8 @@ def main(argv=None):
         return 2
     print("classes:", ", ".join(classes))
     print_counts(classes, train, val, missing, n_own)
+    if a.n_extra:
+        print(f"extra photos in train ({', '.join(Path(d).name for d in a.extra_dir)}): {a.n_extra}")
     if not train or not val:
         print("STOP: no photos to train or validate on.", file=sys.stderr)
         return 2

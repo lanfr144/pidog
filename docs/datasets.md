@@ -53,3 +53,27 @@ to no active label are not used for training; they test the "not sure" answer.
 - Both datasets were photographed in other places and lighting than the classroom: the model must be checked on own photos.
 - A bag or a plastic film is not PMC in Luxembourg and TrashNet/RealWaste do not say so; drink cartons are absent.
 - RealWaste photos come from a landfill, TrashNet photos have a plain white background: neither looks like the dog camera.
+
+## CRAB photos (sorting company): NOT in Git
+
+The sorting company CRAB gave a dataset of packaging (`valor_10`): 21 classes, polygon labels (YOLO segmentation), `config.yaml`, `labels.zip`,
+`train_part1..6.zip` (3,097 images: 793 real photographs in parts 1 to 4, 2,304 synthetic 640x640 renderings in parts 5 and 6) and
+`val.zip` (775 images). **The licence does not allow it in Git**: the zips live in `data/crab/` (ignored by Git, like `data/*`), the
+crops made from them in `$DATA_DIR/crab_crops/` (outside the repository, also ignored). `tests/test_crab.py` fails if a file of these
+folders, a `crab-*` crop, a `.zip` or a `.cache` is ever tracked. Ask the company for the licence text and put its wording here before
+the final report; until then the data are used for the experiment only and the report states the source (CRAB, Luxembourg).
+
+What the data bring and do not bring:
+
+| | |
+|---|---|
+| Classes of this project covered | `plastic` (about 9,500 objects) and `metal` (about 8,100). **No paper, cardboard or glass.** |
+| Not used | `beverage_carton_composite` (1,745): no carton class here, the sorting guide of the teacher decides; `bag_plastic_packaging` (7) and `wrapper_composite` (2). The table is `DEFAULT_MAP` in `src/pidog_recycling/crab.py`. |
+| Kind of photos | belts, floors and gardens (real) and Blender-like renderings (synthetic). Neither looks like the dog camera: the model must be checked on own photos. |
+| One crop per object | the polygon gives a bounding box, the crop is the square around it (+10 %), at most 256 px; objects smaller than 40 px are dropped. A crop can show a part of a neighbour (label noise). |
+
+Two models are trained and compared (`scripts/train.py --out models/old` = public and own photos only; `--out models/all --extra-dir
+$DATA_DIR/crab_crops/train` = the same plus the crops), then `scripts/compare_models.py` writes `docs/reports/model_comparison.md`
+(provisional validation, CRAB validation crops, own photos). The new data are optional: the application uses the model chosen from that
+report (copy its two files to `models/recycling.onnx` and `models/classes.json`).
+
