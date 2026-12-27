@@ -91,6 +91,15 @@ class Pipeline:
         self.last_image = photo
         return self.last
 
+    def restart(self):
+        """Start again: the folder camera goes back to its first photo, the page forgets the last picture and result,
+        the head goes home. Waits for a round in progress to end."""
+        with self.lock:
+            if hasattr(self.camera, "restart"):
+                self.camera.restart()
+            self.last_image, self.last = None, Round("start")
+            self.actuator.reset()
+
     def reset(self):
         """AC-07: stop the gesture, head straight, tail centred. Never waits for the round lock."""
         self.actuator.reset()

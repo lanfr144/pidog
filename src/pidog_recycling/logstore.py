@@ -56,6 +56,21 @@ class LogStore:
                 f.write(json.dumps(entry, ensure_ascii=False) + "\n")
             return entry
 
+    def archive(self, now=None):
+        """Clear the log of the page: log.jsonl and photos/ are MOVED to <log dir>/archive/<time>/, nothing is deleted
+        (the corrected photos in data/corrections/ stay where they are). Returns the number of entries moved."""
+        with self.lock:
+            n = len(self.entries())
+            if n == 0 and not any(self.photos.iterdir()):
+                return 0
+            target = self.dir / "archive" / (now or datetime.now().astimezone()).strftime("%Y%m%d-%H%M%S")
+            target.mkdir(parents=True, exist_ok=True)
+            if self.file.is_file():
+                shutil.move(str(self.file), str(target / "log.jsonl"))
+            shutil.move(str(self.photos), str(target / "photos"))
+            self.photos.mkdir(parents=True, exist_ok=True)
+            return n
+
     def photo_path(self, entry_id):
         if not ID_RE.match(entry_id or ""):
             raise LogError("unsafe photo name")

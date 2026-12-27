@@ -17,7 +17,8 @@ td img{height:48px;border-radius:4px}.chip{display:inline-block;width:.9rem;heig
 </style><h1>PiDog Recycling Helper</h1>
 <div class="top">
 <div class="card"><img class="view" id="frame" alt="camera"><div><button id="run">Look at the object</button>
-<label><input type="checkbox" id="auto"> auto (every 6 s)</label> <button id="reset">Back to start position (Esc)</button></div></div>
+<label><input type="checkbox" id="auto"> auto (every 6 s)</label> <button id="reset">Back to start position (Esc)</button>
+<button id="restart">Clear the log and start again</button></div></div>
 <div class="card"><div id="big">-</div><div id="detail"></div><div id="said" style="color:#555"></div>
 <svg id="head" width="220" height="120" viewBox="-110 -60 220 120"><line x1="-100" y1="45" x2="100" y2="45" stroke="#999"/>
 <g id="bins"></g><g id="neck"><circle r="26" fill="#c9a37a" stroke="#555"/><circle cx="9" cy="-6" r="3"/><circle cx="-9" cy="-6" r="3"/>
@@ -30,7 +31,7 @@ function post(url,body){return j(url,{method:'POST',headers:{'Content-Type':'app
 function drawHead(s,bins){$('neck').setAttribute('transform',`translate(${s.yaw*2.2},0) rotate(${s.roll})`);
 $('bins').innerHTML=(bins||[]).map(b=>`<rect x="${b.yaw*2.2-14}" y="20" width="28" height="25" fill="${b.hex}" stroke="#555"/>`).join('')}
 function show(st){const l=st.last||{};let t='-';
-if(l.state==='aucun')t='no object';else if(l.state==='no_image')t='no picture';
+if(l.state==='start')t='-';else if(l.state==='aucun')t='no object';else if(l.state==='no_image')t='no picture';
 else if(l.state==='decision')t=`${l.bin_name} (${l.predicted} ${(l.p*100).toFixed(0)} %)`;
 else if(l.state==='inconnu')t=l.predicted?`not sure (${l.predicted} ${(l.p*100).toFixed(0)} %)`:'not sure (object not centred)';
 $('big').textContent=t;$('detail').textContent=l.note||'';$('said').textContent=st.head.said?'says: '+st.head.said:'';
@@ -40,6 +41,9 @@ async function loadLog(){const rows=await j('/api/log');$('log').innerHTML=rows.
 return `<tr><td><img src="/photo/${e.id}.jpg"></td><td>${e.time.replace('T',' ')}</td><td>${e.dog} (${e.mode})</td><td>${e.predicted||'-'} ${e.predicted?(100*(e.probs[e.predicted]||0)).toFixed(0)+' %':''}</td><td>${e.decision}</td><td><select data-id="${e.id}">${opts}</select></td></tr>`}).join('');
 document.querySelectorAll('select[data-id]').forEach(s=>s.onchange=async()=>{if(s.value){await post('/api/correct',{id:s.dataset.id,label:s.value});loadLog()}})}
 $('run').onclick=async()=>{$('run').disabled=true;try{await post('/api/run')}finally{$('run').disabled=false}refresh()};
+$('restart').onclick=async()=>{if(!confirm('Move the log to logs/archive/ and start again from the first picture?'))return;
+const r=await post('/api/restart');if(r.error){alert(r.error);return}$('auto').checked=false;refresh()};
+$('frame').onerror=()=>{$('frame').style.visibility='hidden'};$('frame').onload=()=>{$('frame').style.visibility='visible'};
 $('reset').onclick=async()=>{await post('/api/reset');refresh()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('reset').click()});
 setInterval(()=>{if($('auto').checked)$('run').click()},6000);refresh();
@@ -88,6 +92,17 @@ def create_app(pipeline, store, settings):
     def reset():
         pipeline.reset()
         return jsonify({"ok": True, "head": pipeline.actuator.state})
+
+    @app.post("/api/restart")
+    def restart():
+        if not busy.acquire(blocking=False):
+            return jsonify({"error": "a round is running, try again in a moment"}), 409
+        try:
+            pipeline.restart()
+            archived = store.archive()
+        finally:
+            busy.release()
+        return jsonify({"ok": True, "archived": archived})
 
     @app.get("/api/log")
     def log():

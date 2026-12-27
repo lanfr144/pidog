@@ -88,7 +88,7 @@ python3 app.py --once         # one round on the console
 One round = frame -> locate the object on the plain background -> centre it by head yaw (at most 5 moves) -> photo -> head home ->
 classify (`models/recycling.onnx`) -> decision (limit per class) -> head to the bin, voice, tail (or tilt and "not sure") -> log
 (`logs/log.jsonl` + `logs/photos/`, kept out of Git). No object: nothing moves, nothing is logged. `Esc` (page or ssh terminal) or the
-button = back to the start position. `CAMERA=folder` walks `test_photos/` (needs photos), `webcam` the PC webcam, `dog` the dog camera.
+button = back to the start position. "Clear the log and start again" moves the log to `logs/archive/` and restarts the folder walk. `CAMERA=folder` walks `test_photos/` (needs photos), `webcam` the PC webcam, `dog` the dog camera.
 `GESTURE=sim` prints `[SIM]` lines and draws the head; `GESTURE=dog` (Pi only, `PIDOG_STATUS=available`, owner present, Buddy stopped) drives
 head and tail through `scripts/dog_parts.py`: **the legs never move**. Settings: spec section 6 (`MODEL_DIR`, `LOG_DIR`, `CENTRE_PX_PER_DEG`,
 `CENTRE_TOLERANCE_PX`, `TILT_ROLL`). Not done yet: the vertical centring (pitch sign not verified), finger-snap reset, `scripts/export_dataset.py`.

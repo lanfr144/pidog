@@ -164,6 +164,51 @@ class Cameras(unittest.TestCase):
         self.assertEqual(WebcamCamera(capture=Cap()).grab().getpixel((0, 0)), (255, 0, 0))
 
 
+class Restart(unittest.TestCase):
+    def test_folder_camera_goes_back_to_the_first_photo(self):
+        d = Path(tempfile.mkdtemp())
+        for name, colour in (("a.jpg", (255, 0, 0)), ("b.jpg", (0, 255, 0))):
+            Image.new("RGB", (8, 8), colour).save(d / name)
+        cam = FolderCamera(d)
+        first = cam.grab().getpixel((0, 0))
+        cam.grab()
+        cam.restart()
+        self.assertEqual(cam.grab().getpixel((0, 0)), first)
+
+    def test_archive_moves_the_log_and_deletes_nothing(self):
+        st = LogStore(tempfile.mkdtemp(), tempfile.mkdtemp(), ["paper"])
+        e = st.add(picture(), "paper", {"paper": .9}, 0.8, "paper")
+        st.correct(e["id"], "paper")
+        self.assertEqual(st.archive(), 1)
+        self.assertEqual(st.entries(), [])
+        self.assertEqual(list(st.photos.iterdir()), [])
+        moved = list((st.dir / "archive").iterdir())
+        self.assertEqual(len(moved), 1)
+        self.assertEqual(len(moved[0].joinpath("log.jsonl").read_text().splitlines()), 1)
+        self.assertTrue((moved[0] / "photos" / f"{e['id']}.jpg").is_file())
+        self.assertTrue((st.corrections / "paper" / f"{e['id']}.jpg").is_file())     # corrections stay
+        self.assertEqual(st.archive(), 0)                                           # empty log: nothing to move
+        self.assertEqual(len(list((st.dir / "archive").iterdir())), 1)
+
+    def test_page_restart_clears_log_and_restarts_the_walk(self):
+        d = Path(tempfile.mkdtemp())
+        picture(cx=None).save(d / "a_empty.jpg")                  # a photo without object first
+        picture().save(d / "b_object.jpg")
+        s = settings()
+        store = LogStore(tempfile.mkdtemp(), tempfile.mkdtemp(), ["paper", "cardboard", "glass", "plastic", "metal"])
+        pipe = Pipeline(s, FolderCamera(d), FakeClassifier("glass", 0.95), SimActuator(s, out=lambda x: None), store)
+        client = create_app(pipe, store, s).test_client()
+        self.assertEqual(client.post("/api/run").get_json()["state"], "aucun")     # empty photo: nothing logged
+        self.assertEqual(client.post("/api/run").get_json()["state"], "decision")
+        self.assertEqual(len(client.get("/api/log").get_json()), 1)
+        r = client.post("/api/restart").get_json()
+        self.assertEqual((r["ok"], r["archived"]), (True, 1))
+        self.assertEqual(client.get("/api/log").get_json(), [])
+        self.assertEqual(client.get("/api/state").get_json()["last"]["state"], "start")
+        self.assertEqual(client.post("/api/run").get_json()["state"], "aucun")     # back to the first photo
+        self.assertIn("Clear the log and start again", client.get("/").get_data(as_text=True))
+
+
 class Gestures(unittest.TestCase):
     def test_sure_turns_says_wags_and_returns(self):
         s, lines = settings(), []

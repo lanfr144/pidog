@@ -33,6 +33,10 @@ class FolderCamera:
         with Image.open(self.current) as im:
             return im.convert("RGB")
 
+    def restart(self):
+        """Walk the photos again from the first one."""
+        self.i, self.current = 0, None
+
     def close(self):
         pass
 

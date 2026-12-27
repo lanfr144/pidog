@@ -177,7 +177,7 @@ A wrong value stops the application at start with a clear message (`ConfigError`
 
 ## 9. Web page
 
-One page: live video (or the photo from the folder), the last decision with its percentage, the head position drawn on the page (from the state of the mock dog in simulation), the reset button, and the log table with a drop-down for the right answer per entry. The page does not ask for a password; it listens on the PC or the Pi inside the school network only.
+One page: live video (or the photo from the folder), the last decision with its percentage, the head position drawn on the page (from the state of the mock dog in simulation), the reset button, a button "Clear the log and start again" (the log and its photos are moved to `logs/archive/<time>/`, nothing is deleted; the folder camera goes back to its first photo), and the log table with a drop-down for the right answer per entry. The page does not ask for a password; it listens on the PC or the Pi inside the school network only.
 
 ## 10. Actuator interface (readiness for a robot arm)
 
@@ -297,3 +297,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-10 | v2.7 the teacher accepted v2.6 (3.5/4) and the external LLM for tests only; demo day uses the school servers only: setting `DEMO`, AC-21, open point 11 closed (sections 6, 15) |
 | 2026-12-10 | v2.8 one leg servo is burnt: the legs never move; the dog is placed by hand; head and tail only through `robot_hat.Robot` (`scripts/dog_parts.py`); the real `Pidog()` is refused (`PIDOG_LEGS_OK`); tilt for "not sure" by the head roll servo; AC-04 and AC-07 reworded (sections 3, 5, 14) |
 | 2026-12-27 | v2.9 application chain written (sprint 2/3): settings `MODEL_DIR`, `LOG_DIR`, `CENTRE_PX_PER_DEG`, `CENTRE_TOLERANCE_PX`, `TILT_ROLL` (section 6); the head yaw of centring follows the measured direction: a positive yaw moves the scene to the right in the image, so an object right of the centre needs a negative step (to confirm by eye on the dog); only the yaw is centred, the sign of the pitch servo is not verified |
+| 2026-12-27 | v2.10 page: button to clear the log and start again from the first photo (section 9); photos without an object are shown as "no object" and never logged |
