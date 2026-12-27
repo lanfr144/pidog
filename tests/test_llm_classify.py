@@ -135,6 +135,23 @@ class Run(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("answered: 6", (Path(d) / "r.md").read_text())
 
+    def test_a_thinking_model_gets_more_tokens_than_the_fast_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder, cj = tree(d)
+            self.data = str(Path(d) / "data")
+            seen = []
+
+            def call(base, path, key, payload, style="openai", **k):
+                seen.append(payload["max_tokens"])
+                return 200, {"choices": [{"message": {"content": "glass"}}]}, ""
+            base = ["--folder", folder, "--classes", cj, "--limit", "1", "--onnx", "/none", "--out", str(Path(d) / "r.md")]
+            self.run_main(base, call)                                           # model m = AI_MODEL_FAST
+            self.run_main(base + ["--model", "other", "--data-dir", str(Path(d) / "d2")], call)
+            self.run_main(base + ["--model", "third", "--tokens", "700", "--data-dir", str(Path(d) / "d3")], call)
+        self.assertEqual(set(seen[:6]), {300})
+        self.assertEqual(set(seen[6:12]), {2000})
+        self.assertEqual(set(seen[12:]), {700})
+
     def test_demo_day_refuses_the_external_llm(self):
         with tempfile.TemporaryDirectory() as d:
             folder, cj = tree(d)

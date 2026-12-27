@@ -109,6 +109,7 @@ def main(argv=None, call=check_llm.call, sleep=time.sleep):
     ap.add_argument("--onnx", default=str(ROOT / "models" / "recycling.onnx"))
     ap.add_argument("--out", default=str(ROOT / "docs" / "reports" / "llm_experiment.md"))
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--tokens", type=int, help="max answer tokens (default 300 for the fast model, 2000 for the others: a model that thinks first returns an empty answer when 300 are used up by the thinking)")
     ap.add_argument("--delay", type=float, default=0.5, help="seconds between two photos (the school server limits the rate)")
     ap.add_argument("--replay", action="store_true", help="no server: rebuild the report from the kept answers of this provider and model")
     ap.add_argument("--dry-run", action="store_true")
@@ -134,14 +135,15 @@ def main(argv=None, call=check_llm.call, sleep=time.sleep):
     env = check_llm.load_env()
     if a.provider == "school":
         base, key = env.get("SCHOOL_BASE_URL", ""), env.get("SCHOOL_API_KEY", "")
-        model, style, tokens = a.model or env.get("AI_MODEL_FAST") or "school-fast", "openai", 300
+        model, style = a.model or env.get("AI_MODEL_FAST") or "school-fast", "openai"
+        tokens = a.tokens or (300 if model == (env.get("AI_MODEL_FAST") or "school-fast") else 2000)
     else:
         if (env.get("DEMO") or "0").strip() == "1":
             print("STOP: DEMO=1, no external LLM on demo day.", file=sys.stderr)
             return 2
         base, key = env.get("EXTERNAL_LLM_BASE_URL", ""), env.get("EXTERNAL_LLM_API_KEY", "")
         model = a.model or env.get("EXTERNAL_LLM_MODEL_FAST") or ""
-        style, tokens = check_llm.api_style(base, env.get("EXTERNAL_LLM_API_STYLE", "")), 300
+        style, tokens = check_llm.api_style(base, env.get("EXTERNAL_LLM_API_STYLE", "")), a.tokens or 300
     answers_file = Path(a.data_dir).expanduser() / "llm" / f"answers_{a.provider}_{re.sub(r'[^A-Za-z0-9._-]', '_', model)}.csv"
     kept = load_answers(answers_file)
     todo = [(p, c) for p, c in items if p not in kept]
