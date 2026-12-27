@@ -73,6 +73,15 @@ python3 scripts/prepare_crab.py                                         # crops 
     --public-csv models/validation.csv --crab-val "$DATA_DIR/crab_crops/val" --own data/raw   # -> docs/reports/model_comparison.md
 ```
 
+With own photos of the dog camera (`data/raw/<class>/` -> `python3 scripts/split_dataset.py` -> `data/train/` and `test_photos/`):
+
+```bash
+.venv313/bin/python scripts/train.py --out models/own --own-repeat 5 --aug strong --workers 8      # own photos counted 5 times, public photos degraded like the dog camera
+.venv313/bin/python scripts/calibrate.py --model-dir models/own --public-csv models/validation.csv --own test_photos --write   # temperature + suggested CONF_THRESHOLDS
+.venv313/bin/python scripts/evaluate.py --model models/own/recycling.onnx --classes models/own/classes.json --folder test_photos
+python3 scripts/export_dataset.py                                       # photos corrected in the page -> dataset_export/ (retraining)
+```
+
 `models/classes.json` records the training settings, the number of photos per class and the library versions (TG-65). Network:
 MobileNetV3-Small pretrained on ImageNet, all layers fine-tuned, seed 42.
 

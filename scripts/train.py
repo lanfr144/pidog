@@ -16,6 +16,8 @@ Extra training photos (e.g. the crops of the CRAB photos, scripts/prepare_crab.p
 added to the TRAINING list only; the provisional validation stays the same, so two models can be compared:
     python3 scripts/train.py --out models/old                                            # public + own photos only
     python3 scripts/train.py --out models/all --extra-dir $DATA_DIR/crab_crops/train     # the same + the CRAB crops
+With own photos (data/train/<class>/, from scripts/split_dataset.py): `--own-repeat 5 --aug strong` counts each own photo 5 times and makes the
+public photos look like the dog camera; then `python3 scripts/calibrate.py ... --write` (temperature) and `scripts/evaluate.py --folder test_photos`.
 
 Network: MobileNetV3-Small pretrained on ImageNet (small and fast on the Pi CPU), the last layer is replaced, all layers are
 fine-tuned. Fixed seed. Result: models/recycling.onnx (input `input` 1x3x224x224, output `logits`) and models/classes.json
@@ -41,6 +43,24 @@ if str(SRC) not in sys.path:
 
 from pidog_recycling import config, dataset, imageprep  # noqa: E402
 
+class Degrade:
+    """Makes a clean photo look like a picture of the small dog camera: smaller, then enlarged again, sometimes blurred (torch not needed)."""
+
+    def __init__(self, p=0.6):
+        self.p = p
+
+    def __call__(self, img):
+        from PIL import Image, ImageFilter
+        if random.random() > self.p:
+            return img
+        w, h = img.size
+        k = random.uniform(0.3, 0.7)
+        img = img.resize((max(16, int(w * k)), max(16, int(h * k))), Image.BILINEAR).resize((w, h), Image.BILINEAR)
+        if random.random() < 0.5:
+            img = img.filter(ImageFilter.GaussianBlur(random.uniform(0.3, 1.5)))
+        return img
+
+
 YAW_FOR_LABELS = 35.0  # only used to read the class names; angles are not needed here
 
 
@@ -61,7 +81,7 @@ def build_lists(a, classes):
             raise FileNotFoundError(f"no photo in {d}/<class>/ for the classes {', '.join(classes)}")
         extra += got
     a.n_extra = len(extra)
-    train = [(str(data_dir / n), c) for n, c in train_pub] + own + extra
+    train = [(str(data_dir / n), c) for n, c in train_pub] + own * max(1, a.own_repeat) + extra   # own photos counted `own_repeat` times
     val_abs = [(str(data_dir / n), c) for n, c in val]
     return (dataset.cap_per_class(train, a.max_per_class, a.seed), dataset.cap_per_class(val_abs, a.max_per_class, a.seed),
             val, missing, len(own), data_dir)
@@ -89,8 +109,12 @@ def train_and_export(a, classes, train, val):
     np.random.seed(a.seed)
     torch.manual_seed(a.seed)
     index = {c: i for i, c in enumerate(classes)}
-    tf_train = T.Compose([T.RandomResizedCrop(imageprep.SIZE, scale=(0.6, 1.0)), T.RandomHorizontalFlip(),
-                          T.ColorJitter(0.3, 0.3, 0.3, 0.05), T.ToTensor(), T.Normalize(imageprep.MEAN, imageprep.STD)])
+    if a.aug == "strong":      # public photos are cleaner than the dog camera: degrade them, wider colours, small rotations
+        tf_train = T.Compose([Degrade(), T.RandomResizedCrop(imageprep.SIZE, scale=(0.5, 1.0)), T.RandomHorizontalFlip(), T.RandomRotation(12),
+                              T.ColorJitter(0.5, 0.5, 0.4, 0.08), T.RandomGrayscale(0.05), T.ToTensor(), T.Normalize(imageprep.MEAN, imageprep.STD)])
+    else:
+        tf_train = T.Compose([T.RandomResizedCrop(imageprep.SIZE, scale=(0.6, 1.0)), T.RandomHorizontalFlip(),
+                              T.ColorJitter(0.3, 0.3, 0.3, 0.05), T.ToTensor(), T.Normalize(imageprep.MEAN, imageprep.STD)])
 
     class Photos(Dataset):
         def __init__(self, items, training):
@@ -156,7 +180,7 @@ def train_and_export(a, classes, train, val):
         "img_size": imageprep.SIZE, "resize": imageprep.RESIZE, "mean": list(imageprep.MEAN), "std": list(imageprep.STD),
         "network": "mobilenet_v3_small, ImageNet weights" if weights else "mobilenet_v3_small, random weights",
         "settings": {"epochs": a.epochs, "batch": a.batch, "lr": a.lr, "seed": a.seed, "val_ratio": a.val_ratio,
-                     "max_per_class": a.max_per_class, "label_smoothing": 0.05, "optimizer": "AdamW", "schedule": "cosine"},
+                     "max_per_class": a.max_per_class, "own_repeat": a.own_repeat, "aug": a.aug, "label_smoothing": 0.05, "optimizer": "AdamW", "schedule": "cosine"},
         "photos": {"train": dataset.count(train), "validation": dataset.count(val)},
         "extra_photos_in_train": getattr(a, "n_extra", 0), "extra_dirs": [Path(d).name for d in (a.extra_dir or [])],
         "best_provisional_validation_accuracy": round(best, 4), "history": history,
@@ -179,6 +203,8 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--val-ratio", type=float, default=0.2)
     ap.add_argument("--extra-dir", action="append", help="more TRAINING photos in DIR/<class>/ (repeatable), e.g. the CRAB crops")
+    ap.add_argument("--own-repeat", type=int, default=1, help="count the own photos of the dog camera this many times in the training list (few photos, the real target)")
+    ap.add_argument("--aug", choices=("normal", "strong"), default="normal", help="strong = degrade photos like the dog camera (smaller, blurred, wider colours)")
     ap.add_argument("--max-per-class", type=int, default=0, help="smoke test: at most this many photos per class (0 = all)")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--no-pretrained", action="store_true", help="random weights (no download), for tests")

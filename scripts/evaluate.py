@@ -33,13 +33,23 @@ def load_session(model):
     return ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
 
 
-def predict(session, paths, batch=32):
-    """Probabilities (N, classes) for the photos."""
+def logits_of(session, paths, batch=32):
+    """Raw network output (N, classes) for the photos."""
     name = session.get_inputs()[0].name
     out = []
     for i in range(0, len(paths), batch):
         x = np.stack([imageprep.preprocess(p) for p in paths[i:i + batch]]).astype(np.float32)
-        out.append(metrics.softmax(np.asarray(session.run(None, {name: x})[0])))
+        out.append(np.asarray(session.run(None, {name: x})[0]))
+    return np.concatenate(out) if out else np.zeros((0, 0), dtype=np.float32)
+
+
+def predict(session, paths, batch=32, temperature=1.0):
+    """Probabilities (N, classes) for the photos; `temperature` comes from classes.json (scripts/calibrate.py)."""
+    name = session.get_inputs()[0].name
+    out = []
+    for i in range(0, len(paths), batch):
+        x = np.stack([imageprep.preprocess(p) for p in paths[i:i + batch]]).astype(np.float32)
+        out.append(metrics.softmax(np.asarray(session.run(None, {name: x})[0]) / temperature))
     return np.concatenate(out) if out else np.zeros((0, 0), dtype=np.float32)
 
 
@@ -71,8 +81,8 @@ def thresholds_from_env():
         return float(os.environ.get("CONF_THRESHOLD") or 0.80), {}
 
 
-def run(session, items, classes, default, thresholds):
-    probs = predict(session, [p for p, _ in items])
+def run(session, items, classes, default, thresholds, temperature=1.0):
+    probs = predict(session, [p for p, _ in items], temperature=temperature)
     true = [c for _, c in items]
     pred = [metrics.decide(row, classes, thresholds, default)[0] for row in probs]
     return metrics.summary(true, pred, classes), true, pred
@@ -114,7 +124,8 @@ def main(argv=None):
         if not Path(f).is_file():
             print(f"STOP: {f} not found. Train first: python3 scripts/train.py", file=sys.stderr)
             return 2
-    classes = json.loads(Path(a.classes).read_text(encoding="utf-8"))["classes"]
+    info = json.loads(Path(a.classes).read_text(encoding="utf-8"))
+    classes, temperature = info["classes"], float(info.get("temperature", 1.0))
     if a.folder:
         items, skipped = items_from_folder(a.folder, classes)
         kind = "test"
@@ -127,7 +138,7 @@ def main(argv=None):
         print("STOP: no photos found.", file=sys.stderr)
         return 2
     default, thresholds = thresholds_from_env()
-    res, _, _ = run(load_session(a.model), items, classes, default, thresholds)
+    res, _, _ = run(load_session(a.model), items, classes, default, thresholds, temperature)
     title = a.title or ("Evaluation on the test photos (own photos of the dog camera)" if kind == "test"
                         else "PROVISIONAL validation on public photos (not the test)")
     text = render(res, classes, f"{title} - {time.strftime('%Y-%m-%d')}", default, thresholds)
