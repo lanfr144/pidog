@@ -76,6 +76,23 @@ python3 scripts/prepare_crab.py                                         # crops 
 `models/classes.json` records the training settings, the number of photos per class and the library versions (TG-65). Network:
 MobileNetV3-Small pretrained on ImageNet, all layers fine-tuned, seed 42.
 
+## Run the application
+
+```bash
+set -a; . ./.env; set +a
+python3 app.py --check        # builds everything, prints the settings (camera, gesture, bins, limits), starts nothing
+python3 app.py                # page on http://localhost:$PORT (8101): picture, decision + percentage, head drawn, log, reset button
+python3 app.py --once         # one round on the console
+```
+
+One round = frame -> locate the object on the plain background -> centre it by head yaw (at most 5 moves) -> photo -> head home ->
+classify (`models/recycling.onnx`) -> decision (limit per class) -> head to the bin, voice, tail (or tilt and "not sure") -> log
+(`logs/log.jsonl` + `logs/photos/`, kept out of Git). No object: nothing moves, nothing is logged. `Esc` (page or ssh terminal) or the
+button = back to the start position. `CAMERA=folder` walks `test_photos/` (needs photos), `webcam` the PC webcam, `dog` the dog camera.
+`GESTURE=sim` prints `[SIM]` lines and draws the head; `GESTURE=dog` (Pi only, `PIDOG_STATUS=available`, owner present, Buddy stopped) drives
+head and tail through `scripts/dog_parts.py`: **the legs never move**. Settings: spec section 6 (`MODEL_DIR`, `LOG_DIR`, `CENTRE_PX_PER_DEG`,
+`CENTRE_TOLERANCE_PX`, `TILT_ROLL`). Not done yet: the vertical centring (pitch sign not verified), finger-snap reset, `scripts/export_dataset.py`.
+
 ## Rules in one minute
 
 - Commits: `TG-<ref> short text` (ref = Taiga number). Version tags `X.Y.Z` (1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2.0.0 demo).

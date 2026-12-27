@@ -135,6 +135,8 @@ Every setting is an environment variable (names in `.env.example`). Order of pri
 | `LABELS`, `BIN_COLORS` | the old way, one bin per class (preset or list of class ids, `class=colour` pairs); empty when `BINS` is used | empty |
 | `BIN_YAWS` | `colour=degrees` pairs (`class=degrees` with `LABELS`), within `PIDOG_HEAD_YAW_LIMIT` | empty = computed from the number of bins |
 | `CONF_THRESHOLDS` | `class=limit` pairs, 0..1 | empty = `CONF_THRESHOLD` for every class |
+| `MODEL_DIR`, `LOG_DIR` | folder of `recycling.onnx` + `classes.json`; folder of `log.jsonl`, `photos/` and `corrections/` (spec 5.6, 5.7, 8) | `models`, `logs` |
+| `CENTRE_PX_PER_DEG`, `CENTRE_TOLERANCE_PX`, `TILT_ROLL` | image pixels per degree of head yaw (measured on the dog 2026-12-17: 13.3, camera 640 px wide); tolerance of the centring in pixels; head roll of "not sure" in degrees (chosen 16, limit 20) | `13.3`, `40`, `16` |
 | `DATA_DIR` | root folder of the data tree (datasets, voice test files), outside the Git folder | `~/pidog_data` |
 | `UNSURE_POLICY` | `ask`, `residual` | `ask` |
 | `ARM_URL` | URL | empty |
@@ -294,3 +296,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-08 | v2.6 a bin has a colour and one or several classes (`BINS`); the classifier learns the classes; no cardboard bin: cardboard goes with paper; a class in no bin is "not sure"; `inconnu` is trained with the other public photos (sections 4, 5, 6, 12, AC-18) |
 | 2026-12-10 | v2.7 the teacher accepted v2.6 (3.5/4) and the external LLM for tests only; demo day uses the school servers only: setting `DEMO`, AC-21, open point 11 closed (sections 6, 15) |
 | 2026-12-10 | v2.8 one leg servo is burnt: the legs never move; the dog is placed by hand; head and tail only through `robot_hat.Robot` (`scripts/dog_parts.py`); the real `Pidog()` is refused (`PIDOG_LEGS_OK`); tilt for "not sure" by the head roll servo; AC-04 and AC-07 reworded (sections 3, 5, 14) |
+| 2026-12-27 | v2.9 application chain written (sprint 2/3): settings `MODEL_DIR`, `LOG_DIR`, `CENTRE_PX_PER_DEG`, `CENTRE_TOLERANCE_PX`, `TILT_ROLL` (section 6); the head yaw of centring follows the measured direction: a positive yaw moves the scene to the right in the image, so an object right of the centre needs a negative step (to confirm by eye on the dog); only the yaw is centred, the sign of the pitch servo is not verified |
