@@ -158,6 +158,27 @@ class Export(unittest.TestCase):
 
 
 class TrainOptions(unittest.TestCase):
+    def test_corrected_photos_join_the_own_photos(self):
+        import argparse
+        import train
+        root = Path(tempfile.mkdtemp())
+        for d, n in (("own/glass", 1), ("corr/glass", 2), ("corr/rien", 1), ("corr/paper", 1)):
+            (root / d).mkdir(parents=True)
+            for i in range(n):
+                Image.new("RGB", (8, 8)).save(root / d / f"{i}.jpg")
+        (root / "data").mkdir()
+        (root / "data" / "external").mkdir()
+        (root / "data" / "external" / "manifest.csv").write_text("source,source_class,file,label,licence\n")
+        a = argparse.Namespace(data_dir=str(root / "data"), val_ratio=0.2, seed=42, own_dir=str(root / "own"), corrections_dir=str(root / "corr"),
+                               extra_dir=None, own_repeat=2, max_per_class=0)
+        train_list, _, _, _, n_own, _ = train.build_lists(a, ["paper", "glass", "inconnu"])
+        self.assertEqual(a.n_corrected, 3)                       # `rien` is not a class: left out
+        self.assertEqual(n_own, 4)
+        self.assertEqual(sorted(c for _, c in train_list).count("glass"), 6)   # (1 own + 2 corrected) x 2
+        a.corrections_dir = ""
+        train.build_lists(a, ["paper", "glass", "inconnu"])
+        self.assertEqual(a.n_corrected, 0)
+
     def test_own_repeat_and_degrade(self):
         import random
         import train

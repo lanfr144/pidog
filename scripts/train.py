@@ -7,7 +7,8 @@
 
 Classes = the active classes of .env (BINS or LABELS) + `inconnu` (not sure). Training photos:
   - public photos listed in $DATA_DIR/external/manifest.csv (empty label = a kind of waste without a bin -> `inconnu`);
-  - own photos of the dog camera in data/train/<class>/ when they exist.
+  - own photos of the dog camera in data/train/<class>/ when they exist;
+  - photos corrected in the web page, data/corrections/<class>/ (`--corrections-dir`, spec 5.7), treated as own photos.
 PROVISIONAL VALIDATION: 20 % of the public photos are kept aside (list in models/validation.csv) to see that the training works
 and to choose the best epoch. It is NOT the test: public photos are cleaner than the pictures of the dog camera. The test is
 `python3 scripts/evaluate.py --folder test_photos` on the own photos of the dog, which the model never saw (spec section 12).
@@ -74,6 +75,10 @@ def build_lists(a, classes):
     public, missing = dataset.collect_public(data_dir, classes)
     train_pub, val = dataset.split_validation(public, a.val_ratio, a.seed)
     own = dataset.collect_own(Path(a.own_dir), classes)
+    corrected = dataset.collect_own(Path(a.corrections_dir), classes) if a.corrections_dir else []   # photos corrected in the page (spec 5.7)
+    seen = {p for p, _ in own}
+    own += [x for x in corrected if x[0] not in seen]
+    a.n_corrected = len(corrected)
     extra = []
     for d in a.extra_dir or []:
         got = dataset.collect_own(Path(d).expanduser(), classes)
@@ -182,7 +187,7 @@ def train_and_export(a, classes, train, val):
         "settings": {"epochs": a.epochs, "batch": a.batch, "lr": a.lr, "seed": a.seed, "val_ratio": a.val_ratio,
                      "max_per_class": a.max_per_class, "own_repeat": a.own_repeat, "aug": a.aug, "label_smoothing": 0.05, "optimizer": "AdamW", "schedule": "cosine"},
         "photos": {"train": dataset.count(train), "validation": dataset.count(val)},
-        "extra_photos_in_train": getattr(a, "n_extra", 0), "extra_dirs": [Path(d).name for d in (a.extra_dir or [])],
+        "corrected_photos_in_train": getattr(a, "n_corrected", 0), "extra_photos_in_train": getattr(a, "n_extra", 0), "extra_dirs": [Path(d).name for d in (a.extra_dir or [])],
         "best_provisional_validation_accuracy": round(best, 4), "history": history,
         "versions": {"python": platform.python_version(), "torch": torch.__version__, "torchvision": torchvision.__version__,
                      "numpy": np.__version__},
@@ -203,6 +208,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--val-ratio", type=float, default=0.2)
     ap.add_argument("--extra-dir", action="append", help="more TRAINING photos in DIR/<class>/ (repeatable), e.g. the CRAB crops")
+    ap.add_argument("--corrections-dir", default=str(ROOT / "data" / "corrections"), help="photos corrected in the web page, DIR/<class>/ (spec 5.7); empty string = ignore them")
     ap.add_argument("--own-repeat", type=int, default=1, help="count the own photos of the dog camera this many times in the training list (few photos, the real target)")
     ap.add_argument("--aug", choices=("normal", "strong"), default="normal", help="strong = degrade photos like the dog camera (smaller, blurred, wider colours)")
     ap.add_argument("--max-per-class", type=int, default=0, help="smoke test: at most this many photos per class (0 = all)")

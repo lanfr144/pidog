@@ -100,7 +100,7 @@ classify (`models/recycling.onnx`) -> decision (limit per class) -> head to the 
 button = back to the start position. "Clear the log and start again" moves the log to `logs/archive/` and restarts the folder walk. `CAMERA=folder` walks `test_photos/` (needs photos), `webcam` the PC webcam, `dog` the dog camera.
 `GESTURE=sim` prints `[SIM]` lines and draws the head; `GESTURE=dog` (Pi only, `PIDOG_STATUS=available`, owner present, Buddy stopped) drives
 head and tail through `scripts/dog_parts.py`: **the legs never move**. Settings: spec section 6 (`MODEL_DIR`, `LOG_DIR`, `CENTRE_PX_PER_DEG`,
-`CENTRE_TOLERANCE_PX`, `TILT_ROLL`). Not done yet: the vertical centring (pitch sign not verified), finger-snap reset, `scripts/export_dataset.py`.
+`CENTRE_TOLERANCE_PX`, `TILT_ROLL`). Not done yet: the vertical centring (pitch sign not verified), finger-snap reset.
 
 ## Rules in one minute
 
