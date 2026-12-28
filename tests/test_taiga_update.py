@@ -1,10 +1,12 @@
 """scripts/taiga_update.py with a fake Taiga: dry run changes nothing, --go closes/comments/creates, a second run repeats nothing."""
 import json
+import os
 import sys
 import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -108,6 +110,22 @@ class Update(unittest.TestCase):
             self.assertIn(int(r), tasks, f"TG-{r} is not in the last Taiga export")
         for r in (59, 60, 54, 56):                                # not really done: never closed by the plan
             self.assertNotIn(str(r), plan.close)
+
+
+class Reasons(unittest.TestCase):
+    def test_http_error_shows_the_server_message_and_nothing_else(self):
+        import io
+        import urllib.error
+        err = urllib.error.HTTPError("http://x", 400, "Bad", {}, io.BytesIO(b'{"_error_message": "Invalid token header", "x": 1}'))
+        self.assertEqual(taiga_update.reason_of(err), "400 (Invalid token header)")
+        err = urllib.error.HTTPError("http://x", 401, "No", {}, io.BytesIO(b"not json"))
+        self.assertEqual(taiga_update.reason_of(err), 401)
+        self.assertEqual(taiga_update.reason_of(urllib.error.URLError("CERTIFICATE_VERIFY_FAILED")), "certificate refused: add --insecure")
+
+    def test_token_quotes_are_removed(self):
+        import export_taiga
+        with mock.patch.dict(os.environ, {"TAIGA_TOKEN": ' "abc" '}):
+            self.assertEqual(export_taiga.get_token("http://x"), "abc")
 
 
 if __name__ == "__main__":

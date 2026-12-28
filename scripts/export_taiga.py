@@ -59,13 +59,13 @@ def insecure_context():
 
 
 def get_token(base: str) -> str:
-    token = os.environ.get("TAIGA_TOKEN", "")
+    token = os.environ.get("TAIGA_TOKEN", "").strip().strip("\"'")      # localStorage.token is copied with its quotes
     if token:
         return token
     if not sys.stdin.isatty():
         sys.exit("Set TAIGA_TOKEN in .env (copy it from the browser: localStorage.token), or run the script in a terminal.")
     import getpass
-    token = getpass.getpass("Taiga token (input hidden, not stored): ").strip()
+    token = getpass.getpass("Taiga token (input hidden, not stored): ").strip().strip("\"'")
     if not token:
         sys.exit("No token given.")
     return token

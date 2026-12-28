@@ -55,6 +55,18 @@ class Plan:
                 raise ValueError("each created task needs a story ref and a subject")
 
 
+def reason_of(exc):
+    """Why a call failed, short and without any secret: the HTTP code and the message of the Taiga server when it gives one."""
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            data = json.loads(exc.read().decode("utf-8", "replace"))
+            msg = str(data.get("_error_message") or data.get("detail") or "")[:100]
+        except (OSError, ValueError, AttributeError):
+            msg = ""
+        return f"{exc.code} ({msg})" if msg else exc.code
+    return "certificate refused: add --insecure" if "CERTIFICATE" in str(exc).upper() else type(exc).__name__
+
+
 def load_state(path):
     try:
         return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -128,9 +140,7 @@ def run(plan, base, project, token, go, state_path, call=request, out=print):
             remember(key)
             done += 1
         except (urllib.error.URLError, KeyError, RuntimeError, ValueError) as exc:
-            reason = exc.code if isinstance(exc, urllib.error.HTTPError) else (
-                "certificate refused: add --insecure" if "CERTIFICATE" in str(exc).upper() else type(exc).__name__)
-            out(f"FAILED {kind:7} {label}: {reason}")
+            out(f"FAILED {kind:7} {label}: {reason_of(exc)}")
             failed += 1
     out(f"{'done' if go else 'dry run'}: {done} step(s), {skipped} skipped, {failed} failed" + ("" if go else "  (nothing was changed; add --go)"))
     return done, skipped, failed
