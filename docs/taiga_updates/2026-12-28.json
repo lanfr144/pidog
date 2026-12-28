@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-28",
+  "close": {
+    "122": "docs/validation.md written: the 22 acceptance criteria with the PC evidence (test file) and the dog status ('not tested' where the dog is needed). Done 2026-12-28."
+  },
+  "comment": {
+    "123": "PC column filled in docs/validation.md. Not all green: AC-13 is partial (no final test set, numeric targets not written in plan.md) and AC-16 (rehearsal) is open. Stays open.",
+    "150": "Demo guide written (docs/demo.md): minute-by-minute script, honest limits, map of the code for the teacher's questions. The list of unseen items is still to do (objects to choose and keep out of data/ and test_photos/). Stays open.",
+    "119": "Tooling ready and tested on the PC: dog.conf from allowed names only, todo_wsl.sh app-copy / app-once / app-run (go typed by the owner), docs/day-one.md. Not run on the dog yet (the dog is at the school until about 2027-01-04); DogCamera (picamera2) is untested on the Pi. Stays open.",
+    "110": "Procedure written (docs/day-one.md step D2). Waiting for the dog and the owner's values of BIN_YAWS; the sign of the yaw is still to confirm by eye.",
+    "138": "scripts/calibrate.py written (temperature scaling, limit per class). First run on public photos: T = 0.78, calibration error 0.040 -> 0.008, limits around 0.40 proposed. NOT adopted: on the 46 dog-camera photos a limit of 0.40 gave 17 % wrong bins. The default limit is chosen after the second model, on dog-camera photos. Stays open.",
+    "103": "Retraining tools ready: train.py --own-repeat and --aug strong, corrected photos from the page are read from data/corrections. The photos themselves are still missing (phone photos by object, then dog-camera photos on the first day with the dog).",
+    "146": "README: run section, training section and dog commands written. Missing: the final settings and the honest limits with real numbers.",
+    "147": "Test report waits for the second model and for the test photos of the dog camera (accuracy per class, confusions). Structure in docs/validation.md and docs/reports/model_comparison.md.",
+    "178": "Not started on purpose: it is not asked by the Student Guide, and Esc plus the web button already bring the head back. Done last, if time remains."
+  },
+  "create": [
+    {"story": 115, "subject": "[PC] Deployment tooling for the dog: make_dog_env.py, todo_wsl.sh app-copy / app-once / app-run", "description": "dog.conf with allowed names only (no key, no address), .env never copied, app-once takes a photo with the dog camera and moves nothing, app-run asks for 'go'. Tests: tests/test_make_dog_env.py (AC-22). Spec 5.12.", "close": true},
+    {"story": 149, "subject": "[PC] Day-one procedure for the dog (docs/day-one.md)", "description": "Steps A to H in order with commands, what moves, results to write down, days 2027-01-04 to 2027-01-07 and a table 'if something fails'.", "close": true},
+    {"story": 130, "subject": "[PC] train.py reads the corrected photos; scripts/export_dataset.py (AC-10)", "description": "data/corrections/<class>/ is read as own photos (--corrections-dir); export_dataset.py writes dataset_export/<label>/ and manifest.csv from the log and the archived logs, same result when run twice. Tests in tests/test_calibration.py.", "close": true},
+    {"story": 135, "subject": "[PC] Calibration of the probabilities (temperature) and limits per class: scripts/calibrate.py", "description": "Temperature in classes.json read by the classifier; report docs/reports/calibration.md; limits are only suggested, never written. First run on public photos done 2026-12-27.", "close": true},
+    {"story": 61, "subject": "[PC] Training options for the dog-camera photos: --own-repeat and --aug strong", "description": "Own photos counted N times; public photos degraded (down-scaling, blur, colour changes) to look like the dog camera. Ready; used once the own photos exist.", "close": true}
+  ]
+}
