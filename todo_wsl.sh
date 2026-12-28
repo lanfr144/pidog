@@ -4,7 +4,7 @@
 # and lists every question to answer while the dog is available.
 #
 # usage:  ./todo_wsl.sh help | questions | check | copy | readonly | audio [--record] | camera | hello-dry | hello-go
-#                       | bench | fetch | deploy | remote <step> | shell
+#                       | bench | fetch | app-copy | app-once | app-run | remote <step> | shell
 #
 # Rules: PIDOG_STATUS must be 'available' (echo available > PIDOG_STATUS; it only says the dog can be reached: there is no lock,
 # the two students tell each other when they use the dog). Everything uses the variables of .env
@@ -82,15 +82,41 @@ step_fetch() {
   pi_scp -r "$TARGET:$R/dog_photos/sweep_*" test_photos/dog_cam/ 2>/dev/null || echo "no sweep folder on the dog yet"
 }
 
-step_deploy() {
-  hr "deploy: application files to the dog (sprint 3)"
-  FILES=(app.py camera.py classifier.py gesture.py settings.py classes.json requirements.txt)
-  DIRS=(models static templates)
-  pi_ssh "mkdir -p '$R'"
-  for f in "${FILES[@]}"; do [ -f "$f" ] && pi_scp "$f" "$TARGET:$R/" || echo "skip: $f"; done
-  for d in "${DIRS[@]}"; do [ -d "$d" ] && pi_scp -r "$d" "$TARGET:$R/" || echo "skip: $d/"; done
-  echo "Then on the dog:  CAMERA=dog GESTURE=dog python app.py  (dry run first), and open $PIDOG_BASE_URL"
+step_app_copy() {  # [copies files] the application (never .env) + dog.conf from the allowed names; $1 = sim (default) or dog
+  need_available
+  local gesture="${1:-sim}"
+  hr "app-copy: application to the dog ($R), dog.conf with CAMERA=dog GESTURE=$gesture"
+  python3 scripts/make_dog_env.py --env .env --out dog.conf --camera dog --gesture "$gesture" || return 1
+  pi_ssh "mkdir -p '$R/src/pidog_recycling' '$R/models' '$R/voice' '$R/logs'" || return 1
+  pi_scp app.py labels.json dog.conf scripts/dog_parts.py "$TARGET:$R/" || return 1
+  pi_scp src/pidog_recycling/*.py "$TARGET:$R/src/pidog_recycling/" || return 1
+  for f in models/recycling.onnx models/classes.json; do if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/models/"; else echo "MISSING: $f"; return 1; fi; done
+  if ls voice/* >/dev/null 2>&1; then pi_scp voice/* "$TARGET:$R/voice/"; else echo "MISSING: voice/ (python3 scripts/make_voice.py)"; return 1; fi
+  [ -f PIDOG_STATUS ] && pi_scp PIDOG_STATUS "$TARGET:$R/"
+  echo "(.env was not copied. dog.conf holds only the allowed names, see scripts/make_dog_env.py.)"
 }
+
+step_app_once() {  # [uses the camera, NOTHING MOVES] one round on the dog: its camera, GESTURE=sim
+  need_available
+  hr "app-once: who holds the camera?"
+  remote procs
+  step_app_copy sim || return 1
+  hr "app-once: check, then one round with the dog camera and GESTURE=sim (nothing moves)"
+  pi_ssh -t "cd '$R' && set -a && . ./dog.conf && set +a && python3 app.py --check && python3 app.py --once"
+}
+
+step_app_run() {  # [MOVES the head and the tail, never the legs] the application with GESTURE=dog, after the owner has typed go
+  need_available
+  echo "The head and the tail will move. Owner present, dog on the floor placed by hand, Buddy stopped, nothing in the way of the head?"
+  read -r -p "Type go to continue: " answer
+  [ "$answer" = "go" ] || { echo "cancelled: nothing was sent"; return 1; }
+  remote procs
+  step_app_copy dog || return 1
+  echo "Page: $PIDOG_BASE_URL (port 8101 or 8102 as in PORT). Esc in this window or the page button = back to the start position. Ctrl+C stops."
+  pi_ssh -t "cd '$R' && set -a && . ./dog.conf && set +a && python3 app.py"
+}
+
+step_deploy() { step_app_copy sim; }   # old name
 
 step_questions() {
   cat <<'TXT'
@@ -133,6 +159,7 @@ main() {
          check) step_check ;; copy) step_copy ;; readonly) step_readonly ;;
          audio) step_audio "${2:-}" ;; sound) step_copy >/dev/null; remote sound-direction ;; camera) step_camera ;; hello-dry) step_hello_dry ;;
          bench) step_bench ;; hello-go) step_hello_go ;; fetch) step_fetch ;; deploy) step_deploy ;;
+         app-copy) step_app_copy "${2:-sim}" ;; app-once) step_app_once ;; app-run) step_app_run ;;
          remote) shift; remote "$@" ;;
          shell) pi_ssh -t "cd '$R' && exec bash -l" ;;
          *) step_help ;;
