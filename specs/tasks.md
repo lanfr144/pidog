@@ -158,6 +158,8 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: (check to write at the start of its sprint)
 - [ ] TG-194 [PC] Train with own dog-camera photos and choose the limits on validation
   Check: (check to write at the start of its sprint)
+- [x] TG-199 [PC] Training options for the dog-camera photos: --own-repeat and --aug strong
+  Check: (check to write at the start of its sprint)
 
 **TG-66** As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions (3 pts)
 
@@ -287,10 +289,12 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: (check to write at the start of its sprint)
 - [ ] TG-120 [PC] Write the Week 3 review (pass/fail)
   Check: (check to write at the start of its sprint)
+- [x] TG-195 [PC] Deployment tooling for the dog: make_dog_env.py, todo_wsl.sh app-copy / app-once / app-run
+  Check: (check to write at the start of its sprint)
 
 **TG-121** As a student, every part is validated on the PC and then on the dog so that nothing is only tested in one place (3 pts)
 
-- [ ] TG-122 [PC] Create docs/validation.md with the matrix
+- [x] TG-122 [PC] Create docs/validation.md with the matrix
   Check: (check to write at the start of its sprint)
 - [ ] TG-123 [PC] Fill the PC column (all green before going to the dog)
   Check: (check to write at the start of its sprint)
@@ -317,6 +321,8 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 - [x] TG-133 [PC] Tests: valid category, unknown category, unsafe name
   Check: (check to write at the start of its sprint)
 - [ ] TG-134 [DOG] Check storage location and free space on the Pi
+  Check: (check to write at the start of its sprint)
+- [x] TG-197 [PC] train.py reads the corrected photos; scripts/export_dataset.py (AC-10)
   Check: (check to write at the start of its sprint)
 
 **TG-167** As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better (8 pts)
@@ -379,6 +385,8 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
   Check: (check to write at the start of its sprint)
 - [ ] TG-139 [DOG] Test the not-sure reaction with an unclear object (owner present)
   Check: (check to write at the start of its sprint)
+- [x] TG-198 [PC] Calibration of the probabilities (temperature) and limits per class: scripts/calibrate.py
+  Check: (check to write at the start of its sprint)
 
 **TG-140** As a student, the code respects the safety rules so that the dog and the school server are protected (3 pts)
 
@@ -411,6 +419,8 @@ Rule: change `spec.md` first, then `plan.md` and this list, then the code.
 - [ ] TG-153 [PC] Prepare the accuracy comparison with the other student
   Check: (check to write at the start of its sprint)
 - [ ] TG-154 [PC] Write the Week 4 review (pass/fail)
+  Check: (check to write at the start of its sprint)
+- [x] TG-196 [PC] Day-one procedure for the dog (docs/day-one.md)
   Check: (check to write at the start of its sprint)
 
 **TG-155** As a student, I show that the spec changed before the code every time so that the SDD process is traceable (2 pts)

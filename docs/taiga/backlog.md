@@ -236,6 +236,7 @@
 - [x] #192 [PC] Prepare the CRAB photos: crops per object, not in Git (licence)
 - [x] #193 [PC] Train two models, old (public photos) and all (+ CRAB), and compare them
 - [ ] #194 [PC] Train with own dog-camera photos and choose the limits on validation
+- [x] #199 [PC] Training options for the dog-camera photos: --own-repeat and --aug strong
 
 
 ### #66 As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions  [New, 3 pts]
@@ -435,6 +436,7 @@
 - [ ] #118 [DOG] First run with GESTURE=sim on the Pi (no movement)
 - [ ] #119 [DOG] First run with GESTURE=dog (owner present)
 - [ ] #120 [PC] Write the Week 3 review (pass/fail)
+- [x] #195 [PC] Deployment tooling for the dog: make_dog_env.py, todo_wsl.sh app-copy / app-once / app-run
 
 
 ### #121 As a student, every part is validated on the PC and then on the dog so that nothing is only tested in one place  [New, 3 pts]
@@ -444,7 +446,7 @@
 - Each cell: command, expected result, actual result, date.
 - Anything that fails on the dog is fixed in the spec first, then plan/tasks, then the code.
 
-- [ ] #122 [PC] Create docs/validation.md with the matrix
+- [x] #122 [PC] Create docs/validation.md with the matrix
 - [ ] #123 [PC] Fill the PC column (all green before going to the dog)
 - [ ] #124 [DOG] Fill the dog column during own time slots
 
@@ -481,6 +483,7 @@
 - [x] #132 [PC] Implement the correction endpoint and storage
 - [x] #133 [PC] Tests: valid category, unknown category, unsafe name
 - [ ] #134 [DOG] Check storage location and free space on the Pi
+- [x] #197 [PC] train.py reads the corrected photos; scripts/export_dataset.py (AC-10)
 
 
 ### #167 As a user, the dog centres the object in the camera image before taking the photo so that it looks at the right object and the photo is better  [New, 8 pts]
@@ -583,6 +586,7 @@
 - [x] #137 [PC] Implement the decision rule and tests (below, equal, above)
 - [ ] #138 [PC] Choose a default threshold from the accuracy report and justify it in the README
 - [ ] #139 [DOG] Test the not-sure reaction with an unclear object (owner present)
+- [x] #198 [PC] Calibration of the probabilities (temperature) and limits per class: scripts/calibrate.py
 
 
 ### #140 As a student, the code respects the safety rules so that the dog and the school server are protected  [New, 3 pts]
@@ -633,6 +637,7 @@
 - [ ] #152 [DOG] Rehearse on the dog (own slot, owner present)
 - [ ] #153 [PC] Prepare the accuracy comparison with the other student
 - [ ] #154 [PC] Write the Week 4 review (pass/fail)
+- [x] #196 [PC] Day-one procedure for the dog (docs/day-one.md)
 
 
 ### #155 As a student, I show that the spec changed before the code every time so that the SDD process is traceable  [New, 2 pts]
