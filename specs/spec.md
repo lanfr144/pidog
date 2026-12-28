@@ -121,6 +121,13 @@ Given `GESTURE=arm` and `ARM_URL` set,
 When a sure decision is taken,
 Then the application sends one `POST $ARM_URL/sort` (section 10) and waits for the HTTP code; on error or after 10 s it behaves like "not sure" and sends nothing more.
 
+### 5.12 Application on the dog
+Given the application works on the PC and the dog is reachable (`PIDOG_STATUS=available`),
+When `./todo_wsl.sh app-copy` is run,
+Then `app.py`, `labels.json`, `src/pidog_recycling/`, `scripts/dog_parts.py`, `models/`, `voice/` and the flag file are copied to the dog, and a file `dog.conf` made by `scripts/make_dog_env.py` from a list of allowed names only (bins, yaws, limits, centring, tilt, speed and head limits, voice format, port; never a key, a token, an address, a path of the PC). `.env` is never copied. `dog.conf` always has `CAMERA=dog` and `GESTURE=sim` unless the owner asks for `dog`.
+When `./todo_wsl.sh app-once` is run, one round runs on the dog with its camera and `GESTURE=sim` (a photo is taken, nothing moves).
+When `./todo_wsl.sh app-run` is run, the owner must type `go` (dog on the floor, Buddy stopped, owner present) before the application starts with `GESTURE=dog`.
+
 ## 6. Configuration (`.env`)
 
 Every setting is an environment variable (names in `.env.example`). Order of priority: environment variable, then the default chosen from `PIDOG_STATUS`.
@@ -261,6 +268,7 @@ A story is accepted when its criteria below are met on the PC and, for the dog c
 | AC-19 | Flags: `PIDOG_STATUS` and `LLM_STATUS` are separate; the LLM route is school when `LLM_STATUS=available`, else external when a key is set, else none; `LLM_PROVIDER=school` or `external` never falls back; keys are never printed | 5.9 | unit tests `test_config`, `test_check_llm` | not applicable |
 | AC-20 | `scripts/fetch_datasets.py` fills `$DATA_DIR/external/` with the 4752 RealWaste and 2527 TrashNet photos (prefixes `rw-`, `tn-`), writes `manifest.csv` and the licence files, can be run again without downloading twice, and `--remap` follows a change of `LABELS` | 12 | unit tests with small fake zips; counts printed | not applicable |
 | AC-21 | Demo day uses only the school LLM server: with `DEMO=1` the application and `check_prereqs.py` refuse to run unless `LLM_PROVIDER=school` and `EXTERNAL_LLM_API_KEY` is empty; `DEMO` other than 0 or 1 gives `ConfigError` | 6, 15 | unit tests `test_config` (demo day) and `test_check_prereqs_demo` | `check_prereqs.py` shows `DEMO=1 school LLM only` OK before the demo |
+| AC-22 | `scripts/make_dog_env.py` writes `dog.conf` with allowed names only, quoted for the shell; a value that looks like an address or a URL stops it; `GESTURE` is `sim` or `dog`; `todo_wsl.sh` never copies `.env` and asks for `go` before `GESTURE=dog` | 5.12 | `tests/test_make_dog_env.py` | `app-once` (nothing moves), then `app-run` with the owner |
 
 Rules: a criterion that cannot be checked is rewritten until it can; a changed behaviour changes its criterion in the same commit; the weekly review lists which criteria passed, failed or were not checked.
 
@@ -300,3 +308,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-27 | v2.10 page: button to clear the log and start again from the first photo (section 9); photos without an object are shown as "no object" and never logged |
 | 2026-12-27 | v2.11 probabilities calibrated by temperature scaling (`temperature` in `classes.json`, `scripts/calibrate.py`), limits per class proposed from the own photos (section 7 rules 4 and 5); `scripts/export_dataset.py` (AC-10) also reads the logs moved by the page button; `train.py --own-repeat` and `--aug strong` for the own photos of the dog camera (section 12) |
 | 2026-12-27 | v2.12 the photos corrected in the page are read by `train.py` (`--corrections-dir`, default `data/corrections`), as the Student Guide asks (a corrected photo is saved in the training data under the right category) (5.7) |
+| 2026-12-28 | v2.13 deployment of the application to the dog: `scripts/make_dog_env.py` (`dog.conf`, allowed names only), `todo_wsl.sh app-copy`, `app-once`, `app-run` (`go` typed by the owner), AC-22 (5.12, 13) |
