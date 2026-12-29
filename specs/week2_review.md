@@ -1,8 +1,8 @@
 # Weekly review - Week 2 (2026-12-10 to 2026-12-16)
 
 Sprint 2 - Train and test. Checkpoint: model trained; chain runs on the PC with the mock dog (head drawn on the page).
-STATUS: DRAFT written on 2026-12-29 from the Git history (commit dates) and the Taiga export of 2026-12-28. It is a late review: nothing was written
-during the week. Lines marked **OWNER** need his memory or his decision; nothing is "pass" until he confirms it.
+STATUS: written on 2026-12-29 from the Git history (commit dates) and the Taiga export of 2026-12-28, then checked with the owner's answers of the same day. It is a late review:
+nothing was written during the week. Nothing is "pass" that is not backed by a commit or a test.
 
 ## 1. Planned vs done
 
@@ -21,7 +21,7 @@ spec v2.7 and v2.8), the first dog test of `dog_hello.py`, and `train.py`, `eval
 | #93 compare with the school vision model | 3 | yes | no in week 2: `llm_classify.py` is from 2026-12-17 | `TG-94 fix35` |
 
 Points planned: 35. Points done at the end of the week (stories with every task closed): **0**. Even on 2026-12-28 no story of sprint 2 is complete in Taiga.
-**OWNER:** is there work of this week that was done on your PC and not committed (training run, mock-dog tests)? If yes, give the date and I add it.
+The owner confirms on 2026-12-29 that there is no other work of this week (no time): nothing uncommitted to add.
 
 ## 2. Tests on the PC and on the dog
 
@@ -30,7 +30,7 @@ Points planned: 35. Points done at the end of the week (stories with every task 
 | Unit tests | 89 tests at the week-1 review (2026-12-09); the count of 2026-12-16 is not recorded | not applicable | 257 on 2026-12-28, 268 on 2026-12-29 |
 | Training and evaluation scripts | written 2026-12-15; the first training run is 2026-12-27 | not applicable | `check_onnx.py` reports 6 ms per photo on the Pi (measured 2026-12-17) |
 | Chain on the PC with the mock dog | not yet (first run 2026-12-27) | not applicable | sprint-2 checkpoint reached **late** |
-| Dog hardware smoke test (`dog_hello.py`: head, tail, voice) | not applicable | tested 2026-12-11 with head and tail only (`docs/environment-dog.md`) | **OWNER:** confirm what the dog did that day. In Taiga TG-159 is still "Needs Info" |
+| Dog hardware smoke test (`dog_hello.py`: head, tail, voice) | not applicable | tested 2026-12-11 with head and tail only (`docs/environment-dog.md`) | the owner does not remember more details; in Taiga TG-159 is still "Needs Info" and its real run is planned on day one |
 | Docker | `check` passes (34 OK), reports a removed package (2026-12-15) | not applicable | |
 
 ## 3. What changed in the spec this week
@@ -45,10 +45,11 @@ Both changes are also listed in the week-1 review. No other spec change until 20
 ## 4. Problems and risks
 
 - The sprint is empty of application code: the chain (`classifier`, `decision`, `locator`, cameras, gestures, `pipeline`, log, page, `app.py`) was committed in one block on 2026-12-27.
-  Process defect (template, section 3): behaviour was not committed week by week. Proposed decision (**OWNER** to confirm): from now on one commit per task with its `TG-<ref>`, Taiga closed the same day.
+  Process defect (template, section 3): behaviour was not committed week by week. Decision (owner's yes of 2026-12-29): from now on one commit per task with its `TG-<ref>`, Taiga closed the same day.
 - Taiga: many tasks were closed in blocks (2026-12-10 for sprint 1, 2026-12-27 and 2026-12-28 for sprints 2 and 3) with a comment, not on the day of the work.
   The dates in Taiga are therefore the date of the update, not of the work; the commit dates are the reference.
-- One leg servo is burnt (2026-12-10): no leg movement; Buddy and the SunFounder examples (TG-59, TG-60) are not run.
+- One leg servo is burnt (2026-12-10): no leg movement; Buddy and the SunFounder examples (TG-59, TG-60) are not run. The servo was repaired later (the owner does not remember the date).
+- The owner had little time for the project in these weeks (owner's word, 2026-12-29).
 - The teacher accepted spec v2.6 on 2026-12-10 (3.5/4).
 
 ## 5. Next week (sprint 3)
