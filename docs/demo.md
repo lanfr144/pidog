@@ -23,6 +23,11 @@ the dog put in place by hand (the legs do not move), objects on a plain backgrou
 | 4:00 | Comparison | my accuracy next to the other student's and to `school-general` (`docs/reports/llm_experiment*.md`) |
 | 4:30 | Questions | any file; see the map below |
 
+## CRAB (use agreement, `docs/datasets.md`)
+- Say it once at the start of the training minute: "Part of the image data used in this work was provided by CRAB Traceability Systems S.à r.l., Luxembourg."
+- Show no CRAB image (no crop, no contact sheet) unless CRAB agreed by e-mail; the numbers of the comparison may be shown.
+- The dog runs `models/recycling.onnx` (without CRAB data); `models/all/` is not on the dog and not on GitHub.
+
 ## Honest limits (also in the README)
 - The legs never move: the dog is put in place by hand; only head, tail and voice work.
 - One object at a time on a plain background, about 35 cm; no object, nothing happens.

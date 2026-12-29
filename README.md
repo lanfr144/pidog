@@ -62,7 +62,7 @@ python3 scripts/evaluate.py --csv models/validation.csv               # provisio
 python3 scripts/evaluate.py --folder test_photos                      # the real test, once the own photos exist (TG-68)
 ```
 
-Two models, with and without the CRAB photos (licence: not in Git, see `docs/datasets.md`; zips in `data/crab/`):
+Part of the image data used in this work was provided by CRAB Traceability Systems S.à r.l., Luxembourg. Two models, with and without the CRAB photos (use agreement: not in Git, the model `models/all/` stays on the PC and is not committed, see `docs/datasets.md`; zips in `data/crab/`):
 
 ```bash
 python3 scripts/prepare_crab.py --dry-run                               # counts per class, writes nothing

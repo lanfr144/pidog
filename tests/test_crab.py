@@ -268,14 +268,15 @@ class NotInGit(unittest.TestCase):
         text = (ROOT / ".gitignore").read_text()
         self.assertIn("data/crab/", text)
         self.assertIn("crab_crops/", text)
+        self.assertIn("models/all/", text)                       # weights trained with the CRAB photos: use agreement, clause 1
         try:
             tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
         except (OSError, subprocess.CalledProcessError):
             self.skipTest("not a git checkout")
-        bad = [f for f in tracked if f.startswith(("data/crab/", "crab_crops/")) or Path(f).name.startswith("crab-")
+        bad = [f for f in tracked if f.startswith(("data/crab/", "crab_crops/", "models/all/")) or Path(f).name.startswith("crab-")
                or (f.endswith((".zip", ".cache")) and not f.startswith("docs/"))]
         self.assertEqual(bad, [])
-        for path in ("data/crab/train_part1.zip", "data/crab/images/a.jpg", "crab_crops/a.jpg"):
+        for path in ("data/crab/train_part1.zip", "data/crab/images/a.jpg", "crab_crops/a.jpg", "models/all/recycling.onnx"):
             self.assertEqual(subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT).returncode, 0, path)
 
 

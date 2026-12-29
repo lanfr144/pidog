@@ -60,8 +60,32 @@ The sorting company CRAB gave a dataset of packaging (`valor_10`): 21 classes, p
 `train_part1..6.zip` (3,097 images: 793 real photographs in parts 1 to 4, 2,304 synthetic 640x640 renderings in parts 5 and 6) and
 `val.zip` (775 images). **The licence does not allow it in Git**: the zips live in `data/crab/` (ignored by Git, like `data/*`), the
 crops made from them in `$DATA_DIR/crab_crops/` (outside the repository, also ignored). `tests/test_crab.py` fails if a file of these
-folders, a `crab-*` crop, a `.zip` or a `.cache` is ever tracked. Ask the company for the licence text and put its wording here before
-the final report; until then the data are used for the experiment only and the report states the source (CRAB, Luxembourg).
+folders, a `crab-*` crop, a `.zip`, a `.cache` or a file of `models/all/` is ever tracked.
+
+### The Data Use Agreement (CRAB Traceability Systems S.à r.l., Luxembourg, represented by Dr. Jeff Mangers)
+
+The text is the **draft of 2026-12-17** (`CRAB_DataUseAgreement_FrancoisLange.pdf`, kept by the owner, not in Git). In the copy seen on 2026-12-29 the fields
+[BTS programme], [address], [Project title] and [30.09.2027] are still in brackets and **neither party has signed**: it must be completed and signed
+(student: "read and approved") before the data are used again. What it asks, in short (the text of the agreement is the reference):
+
+| Clause | What it means for this project |
+|---|---|
+| 1 Permitted use | The data only for this project. **A model trained on them may only be used in the project**; any other use, publication or commercial exploitation of the data or of such a model needs CRAB's written consent. |
+| 2 Ownership | The data stay CRAB's property. |
+| 3 Confidentiality | The student is the only person who may access the data: not shared with teachers, fellow students or the school; **not uploaded to public repositories, dataset platforms or AI services that may reuse them (GitHub, Kaggle, Roboflow Universe, Hugging Face...)** without CRAB's written consent; stored only on password-protected devices or accounts the student controls. |
+| 4 Acknowledgement | The sentence below in the final work and in every presentation; **single images are shown only with CRAB's approval** (e-mail); a copy of the final work goes to CRAB. |
+| 5 Personal data | A person, a name or an address in a picture: do not use it, tell CRAB, delete the picture. |
+| 6 Deletion | At the end of the term (30.09.2027 at the latest) or when CRAB asks: delete all copies, backups included, and confirm by e-mail. |
+
+> Part of the image data used in this work was provided by CRAB Traceability Systems S.à r.l., Luxembourg.
+
+What this changes in the repository: the zips, the crops and **the model trained with them (`models/all/`) are not in Git** and not on the dog; the
+README, the report and the slides carry the sentence and show no CRAB image; the demo uses `models/recycling.onnx`, trained without them. Open questions
+for CRAB (e-mail): whether the weights `models/all/` that were pushed on 2026-12-27 (commit `5fe0f44`) may stay in the history of the public repository, and
+whether the names of the 21 classes in `src/pidog_recycling/crab.py` and this file may stay public.
+
+Where the data may be (check each one at the end of the term and before any computer leaves your hands): the zips in `data/crab/` and the crops in `$DATA_DIR/crab_crops/`
+(the WSL of the new PC), nothing else. Not in Downloads, not in OneDrive, not in a backup or a copy of an old PC, not on the dog, not in a chat.
 
 What the data bring and do not bring:
 
