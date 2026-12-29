@@ -4136,7 +4136,7 @@
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-29T16:37:31.561Z",
+    "modified_date": "2026-12-29T21:29:27.823Z",
     "neighbors": {
       "next": {
         "id": 152,
@@ -4181,7 +4181,7 @@
       ]
     ],
     "taskboard_order": 0,
-    "total_comments": 3,
+    "total_comments": 4,
     "total_voters": 0,
     "total_watchers": 1,
     "us_order": 1796307632695,
@@ -4204,7 +4204,7 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 9,
+    "version": 10,
     "watchers": [
       29
     ]
@@ -4933,10 +4933,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 5,
     "milestone_slug": "sprint-2-train-and-test",
-    "modified_date": "2026-12-03T14:21:11.551Z",
+    "modified_date": "2026-12-29T21:29:28.511Z",
     "neighbors": {
       "next": {
         "id": 160,
@@ -4985,9 +4985,9 @@
       ]
     ],
     "taskboard_order": 1796307671504,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307671504,
     "user_story": 138,
     "user_story_extra_info": {
@@ -5008,8 +5008,10 @@
       "ref": 66,
       "subject": "As a student, I evaluate the classifier on photos it has never seen so that I can report accuracy per category and the main confusions"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -8896,10 +8898,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 6,
     "milestone_slug": "sprint-3-put-it-on-the-dog",
-    "modified_date": "2026-12-03T14:21:35.413Z",
+    "modified_date": "2026-12-29T21:29:29.169Z",
     "neighbors": {
       "next": {
         "id": 199,
@@ -8948,9 +8950,9 @@
       ]
     ],
     "taskboard_order": 1796307695367,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307695367,
     "user_story": 149,
     "user_story_extra_info": {
@@ -8971,8 +8973,10 @@
       "ref": 115,
       "subject": "As a student, I deploy to ~/projects/lanfr144 on the Pi and run it in my own time slot"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -11950,7 +11954,7 @@
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-29T16:37:32.232Z",
+    "modified_date": "2026-12-29T21:29:29.871Z",
     "neighbors": {
       "next": {
         "id": 231,
@@ -12003,7 +12007,7 @@
       ]
     ],
     "taskboard_order": 0,
-    "total_comments": 3,
+    "total_comments": 4,
     "total_voters": 0,
     "total_watchers": 1,
     "us_order": 1796309191347,
@@ -12026,7 +12030,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 6,
+    "version": 7,
     "watchers": [
       29
     ]
