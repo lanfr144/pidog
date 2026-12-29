@@ -1,6 +1,6 @@
 # Specification - PiDog Recycling Helper
 
-Status: v2.8 2026-12-10. v2.8: one leg servo of the dog is burnt (owner, 2026-12-10): the legs never move, the dog is put in place by hand, head and tail only (sections 3, 5, 14, AC-04, AC-07). Before: v2.7 2026-12-10. v2.6 was accepted by the teacher on 2026-12-10 (mail: the five points of his first review are fixed, the printed bins blue, yellow and white are taken, grading 3.5/4); v2.7 adds the demo-day rule for the LLM (setting `DEMO`, AC-21) (TG-42). Taiga: story #37 and the stories it points to.
+Status: v2.16 2026-12-29. v2.16: the owner reports the burnt leg servo repaired (not verified; check on 2027-01-04, TG-60); the legs still never move; the dog moves only with the owner standing next to it (not through ssh or VPN alone); at the end of every turn the owner checks by eye that the dog is lying down (Student Guide, "Run it on the dog" step 5) (sections 5.12, 11, AC-23). Before: v2.8 2026-12-10. v2.8: one leg servo of the dog is burnt (owner, 2026-12-10): the legs never move, the dog is put in place by hand, head and tail only (sections 3, 5, 14, AC-04, AC-07). Before: v2.7 2026-12-10. v2.6 was accepted by the teacher on 2026-12-10 (mail: the five points of his first review are fixed, the printed bins blue, yellow and white are taken, grading 3.5/4); v2.7 adds the demo-day rule for the LLM (setting `DEMO`, AC-21) (TG-42). Taiga: story #37 and the stories it points to.
 Words: MUST = required, SHOULD = wanted, MAY = optional. Examples use the 3 default bins of the project (`paper_cardboard`, `glass`, `pmc`). Changes since v1 are listed in section 16.
 
 ## 1. Purpose
@@ -126,7 +126,7 @@ Given the application works on the PC and the dog is reachable (`PIDOG_STATUS=av
 When `./todo_wsl.sh app-copy` is run,
 Then `app.py`, `labels.json`, `src/pidog_recycling/`, `scripts/dog_parts.py`, `models/`, `voice/` and the flag file are copied to the dog, and a file `dog.conf` made by `scripts/make_dog_env.py` from a list of allowed names only (bins, yaws, limits, centring, tilt, speed and head limits, voice format, port; never a key, a token, an address, a path of the PC). `.env` is never copied. `dog.conf` always has `CAMERA=dog` and `GESTURE=sim` unless the owner asks for `dog`.
 When `./todo_wsl.sh app-once` is run, one round runs on the dog with its camera and `GESTURE=sim` (a photo is taken, nothing moves).
-When `./todo_wsl.sh app-run` is run, the owner must type `go` (dog on the floor, Buddy stopped, owner present) before the application starts with `GESTURE=dog`.
+When `./todo_wsl.sh app-run` is run, the owner must type `go` (dog on the floor, Buddy stopped, owner standing next to the dog: ssh or VPN alone is not enough) before the application starts with `GESTURE=dog`.
 
 ## 6. Configuration (`.env`)
 
@@ -212,7 +212,7 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 | Speed | never above 60 (`clamp_speed`) |
 | Head yaw / pitch | -35..35 / -20..20 |
 | Tilt for "not sure" | roll of the head servo through `scripts/dog_parts.py` (angle to calibrate); the library action `tilting_head_left` is not used |
-| Start / end | placed by hand; the legs never move; the program ends with head and tail centred |
+| Start / end | placed by hand (lying down); the legs never move; the program ends with head and tail centred. End of a turn (Student Guide): `Ctrl+C`, then the owner checks by eye that the dog is lying down (the legs never move, so the dog stays as he placed it; if it is not, he lays it down by hand, motors still) and writes in the README what he tested |
 | Gestures | head turn (also for centring, section 5.4), tilt, tail wag only; no walking |
 | Voice | files made once on the laptop with the school model `school-tts` (voice such as `male-french`), one per active label; the school TTS answered WAV and refused MP3 in the teacher's test, so the format is `VOICE_AUDIO_FORMAT=wav` or `mp3`, decided by the Monday test (`scripts/check_tts.py` on the PC; `aplay` and `mpg123` on the Pi, `command -v`); played with `aplay -q` (WAV) or `mpg123 -q` (MP3), no key and no `sudo` on the Pi; the library `speak()` needs `sudo` and is not used |
 | Stop | `reset_position()` always wins over a running gesture; Ctrl+C closes the dog cleanly; `Pidog()`, `close()` and `stop_and_lie()` command the legs (and lie down at speed 85, above our limit of 60): they are not used on the real dog; head and tail are driven with `robot_hat.Robot` (`scripts/dog_parts.py`) and the real `Pidog()` is refused by `create_pidog()` unless `PIDOG_LEGS_OK=1` (servo replaced, owner agrees) |
@@ -221,7 +221,8 @@ Expected answer: HTTP 200 when the order is accepted; any other code or a timeou
 | Software on the dog (measured 2026-12-07) | Raspberry Pi 5, 15 GB RAM, Debian 13, Python 3.13.5, `pidog` 1.3.13, `robot_hat`, `vilib`, `picamera2`, `onnxruntime` 1.24.4, OpenCV 4.10, numpy, Flask and Pillow already installed; no Docker; internet reachable; no other program holds camera, motors or sound; port 8101 is free |
 | Sound | `aplay` and `mpg123` present; capture card `googlevoicehat` (microphone present); finger snaps are detected from the microphone (`arecord`, 16 kHz, blocks of 100 ms): measured noise floor 27, snaps 5000 to 16000, so a threshold of about 10 times the floor finds two bursts; the `SoundDirection` sensor (`isdetected()`, `read()` = angle 0-359) also hears the snaps (two detections 0.8 s apart, angles 295 and 310) but gave one detection with no snap, so it is a second source, optional; the barks of the dog itself MUST NOT count (no listening while the dog speaks) |
 | Collision | the code refuses to start if Buddy (`main.py`) or another app is running |
-| Use | only with `PIDOG_STATUS=available` (the dog can be reached; the two students agree by talking, there is no common lock); any movement needs the owner's explicit "go" |
+| Use | only with `PIDOG_STATUS=available` (the dog can be reached; the two students agree by talking, there is no common lock); any movement needs the owner's explicit "go" **and the owner standing next to the dog**: the dog is never moved while the owner works alone by ssh or VPN, even if the flag says `available`. Reading (`check`, `readonly`, `app-once` with `GESTURE=sim`) is allowed from a distance |
+| Leg servo | reported repaired by the owner on 2026-12-29 (date not remembered, not verified): the legs still never move; the check is TG-60 on 2027-01-04 and a lifted rule would need a spec change first |
 
 ## 12. Classifier and evaluation
 
@@ -270,6 +271,7 @@ A story is accepted when its criteria below are met on the PC and, for the dog c
 | AC-20 | `scripts/fetch_datasets.py` fills `$DATA_DIR/external/` with the 4752 RealWaste and 2527 TrashNet photos (prefixes `rw-`, `tn-`), writes `manifest.csv` and the licence files, can be run again without downloading twice, and `--remap` follows a change of `LABELS` | 12 | unit tests with small fake zips; counts printed | not applicable |
 | AC-21 | Demo day uses only the school LLM server: with `DEMO=1` the application and `check_prereqs.py` refuse to run unless `LLM_PROVIDER=school` and `EXTERNAL_LLM_API_KEY` is empty; `DEMO` other than 0 or 1 gives `ConfigError` | 6, 15 | unit tests `test_config` (demo day) and `test_check_prereqs_demo` | `check_prereqs.py` shows `DEMO=1 school LLM only` OK before the demo |
 | AC-22 | `scripts/make_dog_env.py` writes `dog.conf` with allowed names only, quoted for the shell; a value that looks like an address or a URL stops it; `GESTURE` is `sim` or `dog`; `todo_wsl.sh` never copies `.env` and asks for `go` before `GESTURE=dog` | 5.12 | `tests/test_make_dog_env.py` | `app-once` (nothing moves), then `app-run` with the owner |
+| AC-23 | End of a turn on the dog: after `Ctrl+C` head and tail are centred, no leg command was sent, and the owner, standing next to the dog, sees that it is lying down; `todo_wsl.sh app-run` and `hello-go` print this reminder; the README line says what was tested | 11 | text of the reminders (`tests/test_make_dog_env.py`) | owner's look, README line |
 
 Rules: a criterion that cannot be checked is rewritten until it can; a changed behaviour changes its criterion in the same commit; the weekly review lists which criteria passed, failed or were not checked.
 
@@ -312,3 +314,4 @@ Walking, recognising people, several objects at once, learning on the dog, sorti
 | 2026-12-28 | v2.13 deployment of the application to the dog: `scripts/make_dog_env.py` (`dog.conf`, allowed names only), `todo_wsl.sh app-copy`, `app-once`, `app-run` (`go` typed by the owner), AC-22 (5.12, 13) |
 | 2026-12-29 | v2.14 own photos taken with a phone: `scripts/import_phone_photos.py` (folders `<class>/<object>/`, upright, no metadata, at most 800 px, prefix `ph-`), section 12 |
 | 2026-12-29 | v2.15 data under the CRAB use agreement: not in Git, no model trained on it in Git or on the dog, no image shown, acknowledgement sentence, copy of the final work, deletion at the end of the term (section 12) |
+| 2026-12-29 | v2.16 leg servo reported repaired (not verified, TG-60 on 2027-01-04), legs still never move; the dog moves only with the owner next to it; end-of-turn check "the dog is lying down" from the Student Guide (AC-23; sections 5.12, 11) |
