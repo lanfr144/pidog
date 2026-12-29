@@ -80,9 +80,12 @@ The text is the **draft of 2026-12-17** (`CRAB_DataUseAgreement_FrancoisLange.pd
 > Part of the image data used in this work was provided by CRAB Traceability Systems S.à r.l., Luxembourg.
 
 What this changes in the repository: the zips, the crops and **the model trained with them (`models/all/`) are not in Git** and not on the dog; the
-README, the report and the slides carry the sentence and show no CRAB image; the demo uses `models/recycling.onnx`, trained without them. Open questions
-for CRAB (e-mail): whether the weights `models/all/` that were pushed on 2026-12-27 (commit `5fe0f44`) may stay in the history of the public repository, and
-whether the names of the 21 classes in `src/pidog_recycling/crab.py` and this file may stay public.
+README, the report and the slides carry the sentence and show no CRAB image; the demo uses `models/recycling.onnx`, trained without them.
+
+Incident of 2026-12-27: the weights `models/all/` were pushed once to the public repository by mistake (no CRAB image was ever pushed). They were removed from the
+tree on 2026-12-29 and then **erased from the whole history** (`git filter-repo --path models/all --invert-paths`, forced push); the history was rewritten, so
+every commit hash of before that date changed. The weights stay on the owner's PC only. CRAB is informed. Still open, to ask CRAB by e-mail: whether the
+names of the 21 classes in `src/pidog_recycling/crab.py` and this file may stay public.
 
 Where the data may be (check each one at the end of the term and before any computer leaves your hands): the zips in `data/crab/` and the crops in `$DATA_DIR/crab_crops/`
 (the WSL of the new PC), nothing else. Not in Downloads, not in OneDrive, not in a backup or a copy of an old PC, not on the dog, not in a chat.

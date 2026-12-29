@@ -6,10 +6,11 @@
     python3 scripts/taiga_update.py docs/taiga_updates/2026-12-27.json --go       # really changes Taiga
     ... --insecure       # the Taiga certificate is not checked (it expired on 2026-12-26); use it only on the school network
 
-Plan file (JSON):  {"id": "2026-12-27", "close": {"112": "comment", ...}, "comment": {"95": "comment", ...},
+Plan file (JSON):  {"id": "2026-12-27", "close": {"112": "comment", ...}, "comment": {"95": "comment", ...}, "unblock": {"60": "comment", ...},
                     "create": [{"story": 61, "subject": "...", "description": "...", "close": false}]}
 - `close`: the task gets the first closed status of the project, with the comment in its history. A task that is already closed is left alone.
 - `comment`: only a comment, the status does not change.
+- `unblock`: removes the "blocked" flag and its note, with the comment in the history; the status does not change. A task that is not blocked is left alone.
 - `create`: a new task in the user story with that ref (`close: true` = created closed).
 Settings from the environment: TAIGA_URL, TAIGA_PROJECT, TAIGA_TOKEN (the token is asked at the terminal if empty). Nothing secret is printed.
 Each step is recorded in a state file (default $DATA_DIR/taiga_update_state.json), so running the same plan twice does not repeat a comment or
@@ -46,10 +47,11 @@ class Plan:
             raise ValueError("the plan needs an id")
         self.close = {str(k): str(v) for k, v in (data.get("close") or {}).items()}
         self.comment = {str(k): str(v) for k, v in (data.get("comment") or {}).items()}
+        self.unblock = {str(k): str(v) for k, v in (data.get("unblock") or {}).items()}
         self.create = list(data.get("create") or [])
-        both = set(self.close) & set(self.comment)
+        both = (set(self.close) & set(self.comment)) | (set(self.unblock) & (set(self.close) | set(self.comment)))
         if both:
-            raise ValueError(f"tasks in close and comment at once: {sorted(both)}")
+            raise ValueError(f"tasks in close, comment and unblock at once: {sorted(both)}")
         for c in self.create:
             if not c.get("story") or not c.get("subject"):
                 raise ValueError("each created task needs a story ref and a subject")
@@ -102,6 +104,7 @@ def run(plan, base, project, token, go, state_path, call=request, out=print):
         return call(base, f"/tasks/by_ref?ref={ref}&project={project}", token)
 
     steps = [("close", r, t) for r, t in sorted(plan.close.items(), key=lambda x: int(x[0]))]
+    steps += [("unblock", r, t) for r, t in sorted(plan.unblock.items(), key=lambda x: int(x[0]))]
     steps += [("comment", r, t) for r, t in sorted(plan.comment.items(), key=lambda x: int(x[0]))]
     steps += [("create", str(i), c) for i, c in enumerate(plan.create)]
     for kind, ref, payload in steps:
@@ -131,9 +134,16 @@ def run(plan, base, project, token, go, state_path, call=request, out=print):
                 skipped += 1
                 remember(key)
                 continue
+            if kind == "unblock" and not t.get("is_blocked"):
+                out(f"skip   unblock {label}: not blocked in Taiga")
+                skipped += 1
+                remember(key)
+                continue
             body = {"version": t["version"], "comment": payload}
             if kind == "close":
                 body["status"] = get_closed_status()
+            if kind == "unblock":
+                body.update({"is_blocked": False, "blocked_note": ""})
             out(f"{kind if go else 'WOULD ' + kind:8} {label} [{t.get('subject', '')[:60]}]")
             if go:
                 call(base, f"/tasks/{t['id']}", token, "PATCH", body)
