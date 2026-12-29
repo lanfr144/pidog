@@ -105,15 +105,21 @@ step_app_once() {  # [uses the camera, NOTHING MOVES] one round on the dog: its 
   pi_ssh -t "cd '$R' && set -a && . ./dog.conf && set +a && python3 app.py --check && python3 app.py --once"
 }
 
+end_of_turn() {  # Student Guide, "Run it on the dog" step 5 (spec 11, AC-23)
+  echo "END OF TURN: Ctrl+C done. Look at the dog: is it lying down, head and tail centred? If not, lay it down by hand (motors still)."
+  echo "Then write in the README what you tested today."
+}
+
 step_app_run() {  # [MOVES the head and the tail, never the legs] the application with GESTURE=dog, after the owner has typed go
   need_available
-  echo "The head and the tail will move. Owner present, dog on the floor placed by hand, Buddy stopped, nothing in the way of the head?"
+  echo "The head and the tail will move. Are YOU standing next to the dog (ssh or VPN alone is not enough), dog on the floor placed by hand, Buddy stopped, nothing in the way of the head?"
   read -r -p "Type go to continue: " answer
   [ "$answer" = "go" ] || { echo "cancelled: nothing was sent"; return 1; }
   remote procs
   step_app_copy dog || return 1
   echo "Page: $PIDOG_BASE_URL (port 8101 or 8102 as in PORT). Esc in this window or the page button = back to the start position. Ctrl+C stops."
   pi_ssh -t "cd '$R' && set -a && . ./dog.conf && set +a && python3 app.py"
+  end_of_turn
 }
 
 step_deploy() { step_app_copy sim; }   # old name

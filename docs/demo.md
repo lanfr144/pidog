@@ -28,6 +28,9 @@ the dog put in place by hand (the legs do not move), objects on a plain backgrou
 - Show no CRAB image (no crop, no contact sheet) unless CRAB agreed by e-mail; the numbers of the comparison may be shown.
 - The dog runs `models/recycling.onnx` (without CRAB data); `models/all/` is not on the dog and not on GitHub.
 
+## After the demo
+- `Ctrl+C`; look at the dog: it is lying down, head and tail centred (lay it down by hand if not); the owner is next to it the whole time.
+
 ## Honest limits (also in the README)
 - The legs never move: the dog is put in place by hand; only head, tail and voice work.
 - One object at a time on a plain background, about 35 cm; no object, nothing happens.

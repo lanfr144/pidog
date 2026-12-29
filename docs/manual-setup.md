@@ -60,7 +60,7 @@ The limits per class go to `.env` (`CONF_THRESHOLDS`) after you have looked at t
 ## 5. The dog
 
 The dog is shared with another student: `scripts/pidog_status.sh get` says whether it is free, and you tell each other. Nothing moves without the owner's
-explicit "go". Speed at most 60, head yaw -35..35, pitch -20..20, **never** `Pidog()` (it sends angles to the legs).
+explicit "go" and without the owner standing next to the dog (ssh or VPN alone is not enough). Speed at most 60, head yaw -35..35, pitch -20..20, **never** `Pidog()` (it sends angles to the legs).
 
 1. **ssh key**: the private key is in `~/.ssh` and its passphrase is typed by the owner, once per terminal: `eval "$(ssh-agent -s)" && ssh-add ~/.ssh/pidog_ed25519`.
 2. **`.env` on the PC** holds the names `PIDOG_HOST`, `PIDOG_SSH_USER`, `PIDOG_REMOTE_DIR`, `PIDOG_SSH_KEY` (values stay in `.env`, never in a chat or in Git).
@@ -91,5 +91,6 @@ explicit "go". Speed at most 60, head yaw -35..35, pitch -20..20, **never** `Pid
 
 - [ ] tests pass, `check_prereqs.py` has no missing item, `check_secrets.py` finds nothing
 - [ ] `models/recycling.onnx` exists (the demo model, trained without CRAB photos), `BIN_YAWS` and limits written down
-- [ ] the owner is in the room, the dog is on the floor, Buddy is stopped, the flag says `available`
+- [ ] the owner is next to the dog, the dog is on the floor, Buddy is stopped, the flag says `available`
 - [ ] the owner has said "go" for the step he is about to run
+- [ ] at the end: `Ctrl+C`, the dog is lying down (look at it), one line in the README of what was tested

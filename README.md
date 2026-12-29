@@ -140,4 +140,4 @@ head and tail through `scripts/dog_parts.py`: **the legs never move**. Settings:
 - Commits: `TG-<ref> short text` (ref = Taiga number). Version tags `X.Y.Z` (1.0.0 environment, 1.1.0 spec, 1.2.0 model, 1.3.0 on the dog, 2.0.0 demo).
 - All text files use LF, no CR (`.gitattributes`). Develop in WSL, in the Linux file system (not `/mnt/c`).
 - No secret in Git. Everything configurable is in `.env`.
-- The dog: ask the owner first; `scripts/pidog_status.sh get`; no movement without an explicit "go". Speed <= 60, yaw -35..35, pitch -20..20; the legs never move (one leg servo is burnt): head and tail only, through `scripts/dog_parts.py`, never `Pidog()`.
+- The dog: ask the owner first; it moves only with the owner standing next to it (never by ssh or VPN alone); at the end of a turn `Ctrl+C` and the owner checks that the dog is lying down; `scripts/pidog_status.sh get`; no movement without an explicit "go". Speed <= 60, yaw -35..35, pitch -20..20; the legs never move (one leg servo is burnt): head and tail only, through `scripts/dog_parts.py`, never `Pidog()`.

@@ -3,12 +3,12 @@
 Everything that needs the dog, in the order to do it. The owner is at the dog for steps D to G; steps A to C only read or copy.
 Each command is run from the repo with the guard of `CLAUDE.md` (`pwd | grep ... || echo "Pas dans pidog"`), key loaded once per terminal
 (`eval "$(ssh-agent -s)" && ssh-add ~/.ssh/pidog_ed25519`, passphrase typed by the owner), `echo available > PIDOG_STATUS` only when the
-owner uses the dog. **The legs never move. Speed at most 60. Buddy stopped. One program at a time on camera and motors.**
+owner uses the dog. **The owner stands next to the dog whenever it can move: never by ssh or VPN alone, even if the flag says `available`.** **The legs never move. Speed at most 60. Buddy stopped. One program at a time on camera and motors.**
 Stop at once: `Ctrl+C` in the terminal (head and tail go back to the centre), then tell the assistant what happened. Never continue after a buzzing servo.
 
 | Step | What | Command | Moves? | Result to write down |
 |---|---|---|---|---|
-| A0 | **TG-60: check the repaired servo** (owner at the dog, dog on the floor, Buddy stopped). A SunFounder example moves the legs, which the project forbids (spec v2.8): the owner decides on the day whether he lifts that rule for this one check and tells the assistant; then the spec is changed first (a commit before any code). Until then, no leg movement: only the head and tail steps below | owner decision | legs only if the rule is lifted | which servo, what happened; TG-60 comment |
+| A0 | **TG-60: check the repaired servo** (the servo is reported repaired by the owner on 2026-12-29, not verified; owner next to the dog, dog on the floor, Buddy stopped). A SunFounder example moves the legs, which the project forbids (spec v2.8): the owner decides on the day whether he lifts that rule for this one check and tells the assistant; then the spec is changed first (a commit before any code). Until then, no leg movement: only the head and tail steps below | owner decision | legs only if the rule is lifted | which servo, what happened; TG-60 comment |
 | A | ssh, who holds camera and motors, versions, speed of the model | `./todo_wsl.sh check`, `./todo_wsl.sh remote procs`, `./todo_wsl.sh remote versions`, `./todo_wsl.sh bench` | no | Buddy asleep? `aplay` present? Flask and onnxruntime present? ms per photo |
 | B | copy the application (no `.env`), one round with the dog camera, gesture simulated | `./todo_wsl.sh copy`, then `./todo_wsl.sh app-once` | no | Does `DogCamera` give a picture? decision and percentage printed? **If the camera fails here, stop and send the error: the fallback is the proven `rpicam-still` of `dog_parts.take_photo`.** |
 | C | the five voice files on the speaker | on the dog: `python3 dog_say.py --go --volume 100` | no | which sentences are heard |
@@ -19,7 +19,7 @@ Stop at once: `Ctrl+C` in the terminal (head and tail go back to the centre), th
 | F | on the PC: evaluate, calibrate on the dog photos, choose the limits | `scripts/evaluate.py --folder test_photos`, `scripts/calibrate.py --on own ...` | no | accuracy per class, confusions, `CONF_THRESHOLDS` into `.env`, targets into `plan.md` (AC-13) |
 | G | the application, owner's "go" typed | `./todo_wsl.sh app-run`, page on the dog's address, port 8101 | head, tail | 8 objects never seen: head to the right bin, voice, tail; "not sure"; correction in the page; `Esc` = reset |
 | H | rehearsal of `docs/demo.md` (twice), with `DEMO=1` and `scripts/check_prereqs.py` | on the PC and the dog | head, tail | time, what went wrong, fixes |
-
+| I | **end of every turn** (Student Guide, step 5) | `Ctrl+C`; look at the dog: lying down, head and tail centred; if not, lay it down by hand, motors still; one line in the README of what was tested | no | lying down? what was tested |
 ## Order of the days
 - **Mon 01-04**: A, B, C, D1 to D3, E (photos), then F in the evening on the PC.
 - **Tue 01-05**: G with the new limits and yaws; correct what fails; second round of photos if the model is weak.

@@ -50,6 +50,8 @@ Found in the home folder of the dog user: `pidog-open-day/main.py` (Buddy), `pid
 
 ## Hardware fault (owner, 2026-12-10)
 
+**Update 2026-12-29 (owner):** the servo is repaired (date not remembered, not verified). The rule does not change until the check of 2027-01-04 (TG-60) and a spec change: the legs still never move. The dog moves (head, tail) **only with the owner standing next to it**, never when he works alone by ssh or VPN. End of every turn: `Ctrl+C`, he checks by eye that the dog is lying down (Student Guide, "Run it on the dog" step 5), then writes in the README what he tested.
+
 One servo motor of the dog is burnt: **the legs must not move** (no walking, no lying down by script). Only the head, the tail, the
 voice (`mpg123`) and the camera are used. The burnt servo is on the **rear-left leg, the lower servo, the one closest to the foot**; it is **unplugged** (owner, 2026-12-10). Answers:
 - `Pidog()` DOES send angles to the leg servos when it starts (`pidog.py` read on 2026-12-10: `Robot(pin_list=leg_pins, ... init_angles=lie pose)`), and `close()` calls `stop_and_lie()`: it is never used (fix31). `scripts/dog_parts.py` drives head (pins 4, 6, 5) and tail (pin 9) with `robot_hat.Robot`; `create_pidog()` refuses the real `Pidog()` unless `PIDOG_LEGS_OK=1`;

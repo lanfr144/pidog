@@ -208,7 +208,7 @@ step_hello_dry() {  # [READ-ONLY] simulation only
 
 step_hello_go() {  # [MOVES]
   hr "hello-go: REAL movement of head and tail (tail x6, 3 barks); the legs are not commanded"
-  echo "Owner present? Dog on the floor, free space, hand ready? Type 'go' to continue:"
+  echo "Are you standing next to the dog (ssh or VPN alone is not enough)? Dog on the floor, free space, hand ready? Type 'go' to continue:"
   read -r a; [ "$a" = "go" ] || { echo "cancelled"; return 1; }
   f=./dog_hello.py; [ -f "$f" ] || f=scripts/dog_hello.py
   # No sudo: the bark is played with mpg123, and the script never creates Pidog() (legs). If the servos say

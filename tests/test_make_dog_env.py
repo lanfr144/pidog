@@ -76,6 +76,12 @@ class Script(unittest.TestCase):
     def test_syntax(self):
         self.assertEqual(subprocess.run(["bash", "-n", str(ROOT / "todo_wsl.sh")]).returncode, 0)
 
+    def test_owner_next_to_the_dog_and_end_of_turn(self):  # spec 11, AC-23
+        self.assertIn("standing next to the dog", self.text)
+        self.assertIn("lying down", self.text)
+        self.assertIn("end_of_turn", self.text)
+        self.assertIn("standing next to the dog", (ROOT / "todo_pidog.sh").read_text())
+
     def test_env_is_never_copied(self):
         for line in self.text.splitlines():
             if "pi_scp" in line or "scp " in line:

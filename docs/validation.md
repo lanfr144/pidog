@@ -28,6 +28,7 @@ Taiga: TG-122, TG-123.
 | AC-19 `PIDOG_STATUS` and `LLM_STATUS` | OK | `tests/test_config.py`, `tests/test_check_llm.py` | not applicable |
 | AC-20 public datasets | OK | `tests/test_fetch_datasets.py`; real download done | not applicable |
 | AC-21 demo day, school LLM only | OK | `tests/test_check_prereqs_demo.py` | `DEMO=1` check on the Pi before the demo: to do |
+| AC-23 end of turn: dog lying down, owner next to it | OK for the reminders | `tests/test_make_dog_env.py` (text of the reminders in `todo_wsl.sh` and `todo_pidog.sh`) | the look of the owner at the end of a turn: **not done yet** (dog at school) |
 | AC-22 dog.conf and deployment | OK | `tests/test_make_dog_env.py` (allowed names, no secret, `.env` never copied, `go` before the real gesture) | `app-once` (nothing moves) then `app-run`: **not run yet**, `DogCamera` untested on the Pi |
 
 ## What is not proved yet

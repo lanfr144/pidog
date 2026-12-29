@@ -43,7 +43,7 @@ Cardboard goes in the paper bin when there is no cardboard bin; a class that is 
 
 ## 4. With the dog
 
-Only with the owner in the room, the dog on the floor, Buddy stopped, the flag `PIDOG_STATUS=available`, and the owner's explicit "go". Order of the first day:
+Only with the owner **standing next to the dog** (never by ssh or VPN alone), the dog on the floor, Buddy stopped, the flag `PIDOG_STATUS=available`, and the owner's explicit "go". Order of the first day:
 `docs/day-one.md`. Short version:
 
 ```bash
@@ -53,6 +53,8 @@ Only with the owner in the room, the dog on the floor, Buddy stopped, the flag `
 ```
 
 Stop at once with `Ctrl+C` or `Esc`. Never continue after a buzzing servo. One program at a time on the camera and the motors.
+
+**End of every turn** (Student Guide): press `Ctrl+C`, then **look at the dog**: it must be lying down, head and tail centred. The legs never move, so it stays as you placed it; if it is not lying down, lay it down by hand with the motors still. Then write in the README what you tested. The servo that was burnt is reported repaired (2026-12-29, not verified); it is checked on 2027-01-04 (TG-60) and the legs still do not move.
 The bins are three printed bins (blue, white, yellow). The head angle of each bin is measured where the bins stand (day one, step D2) and written to `BIN_YAWS`.
 If the bins are in the picture they may disturb the locator; if that is too much, take the bins out of view and keep only the object (to decide on day one).
 
