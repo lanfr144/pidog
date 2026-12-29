@@ -1,7 +1,7 @@
 # Validation matrix (spec section 13)
 
-Status 2026-12-28. One line per acceptance criterion: what proves it on the PC, and what is still open on the dog.
-"PC OK" = the named test passes (`PYTHONPATH=src python3 -m unittest discover -s tests -t .`, 257 tests). "Dog" stays **not tested**
+Status 2026-12-29. One line per acceptance criterion: what proves it on the PC, and what is still open on the dog.
+"PC OK" = the named test passes (`PYTHONPATH=src python3 -m unittest discover -s tests -t .`, 268 tests). "Dog" stays **not tested**
 until the dog is back at the school (2027-01-04) and the owner gives the "go": nothing in this file is claimed for the dog before that.
 Taiga: TG-122, TG-123.
 

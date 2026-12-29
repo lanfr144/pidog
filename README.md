@@ -85,6 +85,39 @@ python3 scripts/export_dataset.py                                       # photos
 `models/classes.json` records the training settings, the number of photos per class and the library versions (TG-65). Network:
 MobileNetV3-Small pretrained on ImageNet, all layers fine-tuned, seed 42.
 
+## Test report (status 2026-12-29)
+
+What was tested, how, and what is still open. Figures come from `docs/reports/model_comparison.md` and `docs/reports/calibration.md`; the acceptance
+criteria are in `docs/validation.md`. **Nothing here was measured on the dog moving: the dog is at the school until 2027-01-04.**
+
+**Code (PC).** 268 unit tests (`PYTHONPATH=src python3 -m unittest discover -s tests -t .`) cover the decision rule, the limits per class, the whole chain in
+simulation (`[SIM]` lines), the log and the corrections, the export, the Taiga tools, the checks for secrets and for people in photos, and the rule that the
+legs never move (`tests/test_no_legs.py`). They run without the dog.
+
+**Classifier.** MobileNetV3-Small, five classes plus `inconnu`, exported to ONNX (6 ms per photo on the Pi, measured). Training data: RealWaste and TrashNet
+(public) and own photos; the test set is split **by object** (all photos of one object are on the same side) and the model never sees it.
+
+| Test | Photos | Accuracy | Not sure | Accuracy of the sure answers |
+|---|---|---|---|---|
+| Public validation (provisional, clean photos, limit 0.80) | 1456 | 0.840 | 0.392 | 0.980 |
+| Own photos with the dog camera (limit 0.80) | 46 | 0.217 | 0.674 | 0.667 |
+
+**What this says, honestly.**
+- The model is good on clean public photos and **weak on the dog camera**: the public photos (landfill, white background) do not look like the camera of the dog.
+  With 46 photos of few objects, the second figure is a warning, not a precise measure.
+- With the limit at 0.80 the dog says "not sure" for two photos out of three. Lowering the limit answers more often but puts more objects in the wrong bin
+  (measured on the 46 photos with the first model: about 17 % wrong bins at limit 0.40). Calibration (temperature T = 0.78, expected calibration error 0.040 to
+  0.008) was fitted on public and own photos together, so its suggested limits (about 0.40) are **not adopted**: the dog photos need a higher limit.
+- A second model trained with CRAB photos (use agreement, `docs/datasets.md`) does better on plastic and metal crops from the company, not on the dog camera
+  (0.239 on the 46 photos), and is **not** the model of the demo: the demo runs `models/recycling.onnx`, trained without those photos.
+
+**Not tested yet (dog).** Head angles per bin (`BIN_YAWS` are not calibrated and the sign of the yaw is not confirmed by eye), the whole gesture (turn, say, wag, tilt),
+`DogCamera` with picamera2, the finger snaps, the 5-minute rehearsal (planned 2027-01-06). Each is a line "not tested" in `docs/validation.md`.
+
+**Next.** Photos taken with a phone at the height of the dog (`docs/photo-protocol.md`), a second model trained with them, calibration on own photos only
+(`scripts/calibrate.py --on own`), the limits per class chosen with the owner (AC-13), then this report is updated with the new figures. Day one with the dog:
+`docs/day-one.md`.
+
 ## Run the application
 
 ```bash
