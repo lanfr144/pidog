@@ -3652,10 +3652,10 @@
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
-    "is_watcher": false,
+    "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-03T14:20:30.551Z",
+    "modified_date": "2026-12-29T16:37:30.872Z",
     "neighbors": {
       "next": {
         "id": 147,
@@ -3700,9 +3700,9 @@
       ]
     ],
     "taskboard_order": 1796307630526,
-    "total_comments": 0,
+    "total_comments": 1,
     "total_voters": 0,
-    "total_watchers": 0,
+    "total_watchers": 1,
     "us_order": 1796307630526,
     "user_story": 135,
     "user_story_extra_info": {
@@ -3723,8 +3723,10 @@
       "ref": 52,
       "subject": "As a student, I collect and split my own photos so that I have training data and a test set the model never saw"
     },
-    "version": 1,
-    "watchers": []
+    "version": 2,
+    "watchers": [
+      29
+    ]
   },
   {
     "assigned_to": null,
@@ -4114,8 +4116,8 @@
     "assigned_to": null,
     "assigned_to_extra_info": null,
     "attachments": [],
-    "blocked_note": "Servo motor down.",
-    "blocked_note_html": "<p>Servo motor down.</p>",
+    "blocked_note": "",
+    "blocked_note_html": "",
     "comment": "",
     "created_date": "2026-12-03T14:20:32.737Z",
     "description": "Requires explicit go.",
@@ -4127,14 +4129,14 @@
     "finished_date": null,
     "generated_user_stories": null,
     "id": 151,
-    "is_blocked": true,
+    "is_blocked": false,
     "is_closed": false,
     "is_iocaine": false,
     "is_voter": false,
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-15T08:38:56.327Z",
+    "modified_date": "2026-12-29T16:37:31.561Z",
     "neighbors": {
       "next": {
         "id": 152,
@@ -4179,7 +4181,7 @@
       ]
     ],
     "taskboard_order": 0,
-    "total_comments": 1,
+    "total_comments": 3,
     "total_voters": 0,
     "total_watchers": 1,
     "us_order": 1796307632695,
@@ -4202,7 +4204,7 @@
       "ref": 160,
       "subject": "As a student, I can run the project in Docker on my PC so that all prerequisites are verified and the PC setup is reproducible"
     },
-    "version": 6,
+    "version": 9,
     "watchers": [
       29
     ]
@@ -11948,7 +11950,7 @@
     "is_watcher": true,
     "milestone": 4,
     "milestone_slug": "sprint-1-set-up-and-collect",
-    "modified_date": "2026-12-15T08:38:48.099Z",
+    "modified_date": "2026-12-29T16:37:32.232Z",
     "neighbors": {
       "next": {
         "id": 231,
@@ -12001,7 +12003,7 @@
       ]
     ],
     "taskboard_order": 0,
-    "total_comments": 2,
+    "total_comments": 3,
     "total_voters": 0,
     "total_watchers": 1,
     "us_order": 1796309191347,
@@ -12024,7 +12026,7 @@
       "ref": 15,
       "subject": "As a student, I can prepare my workspace on the PiDog (~/projects/lanfr144) so that my project can run there"
     },
-    "version": 5,
+    "version": 6,
     "watchers": [
       29
     ]
