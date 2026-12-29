@@ -131,12 +131,12 @@ class Unblock(unittest.TestCase):
         with self.assertRaises(ValueError):
             taiga_update.Plan({"id": "x", "unblock": {"1": "a"}, "comment": {"1": "b"}})
 
-    def test_plan_of_2026_12_29_unblocks_60_and_closes_nothing(self):
+    def test_plan_of_2026_12_29_only_comments_and_closes_nothing(self):
         text = (ROOT / "docs" / "taiga_updates" / "2026-12-29.json").read_text(encoding="utf-8")
         plan = taiga_update.Plan(json.loads(text))
-        self.assertEqual(set(plan.unblock), {"60"})
         self.assertEqual(plan.close, {})
-        self.assertIn("159", plan.comment)
+        self.assertEqual(plan.unblock, {})                            # TG-60 was unblocked by the owner in Taiga himself
+        self.assertEqual(set(plan.comment), {"54", "60", "159"})
         self.assertNotIn("http", text.lower())
 
 

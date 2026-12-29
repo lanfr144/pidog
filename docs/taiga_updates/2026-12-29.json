@@ -2,9 +2,7 @@
   "id": "2026-12-29",
   "comment": {
     "159": "Expected: on the Pi, in a normal ssh session, dog on the floor, Buddy stopped: `python3 dog_hello.py` (dry run, prints only) then `python3 dog_hello.py --go` (tail wag + 3 barks + a small nod; head and tail only, the legs never move; speed at most 60). The owner confirms what the dog did. Status 2026-12-29: the owner reports the repaired servo, but he is connected by VPN and not in the room, so nothing is moved. Only the dry run can be done remotely. The real run is step C-D of docs/day-one.md (about 2027-01-04). Stays Needs Info until the owner has seen the dog.",
-    "54": "Tool for the phone photos ready (scripts/import_phone_photos.py: folders class/object, upright, no metadata, 800 px, prefix ph-; spec 12 v2.14, 6 tests). The photos themselves are still to take (10 objects per class, 5 angles)."
-  },
-  "unblock": {
-    "60": "The owner reports on 2026-12-29 that the servo has been replaced, so the block 'Servo motor down' is removed at his request. Not verified by the Student on the dog (the dog is at the school and nothing is moved remotely; the real check is step C-D of docs/day-one.md, about 2027-01-04). Not closed: a SunFounder example (for example 1_wake_up.py) moves the legs, which the project forbids until the owner lifts that rule, and it is not asked by the Student Guide. Also: this task sits under TG-160 (Docker) by mistake, it belongs to TG-57 (week-1 story); to be moved only when the owner agrees."
+    "54": "Tool for the phone photos ready (scripts/import_phone_photos.py: folders class/object, upright, no metadata, 800 px, prefix ph-; spec 12 v2.14, 6 tests). The photos themselves are still to take (10 objects per class, 5 angles).",
+    "60": "The owner reports on 2026-12-29 that the servo has been replaced; the 'Servo motor down' block is already removed in Taiga (by the owner). Not verified by the Student on the dog (the dog is at the school and nothing is moved remotely; the real check is step C-D of docs/day-one.md, about 2027-01-04). Not closed: a SunFounder example (for example 1_wake_up.py) moves the legs, which the project forbids until the owner lifts that rule, and it is not asked by the Student Guide. Also: this task sits under TG-160 (Docker) by mistake, it belongs to TG-57 (week-1 story); to be moved only when the owner agrees."
   }
 }
