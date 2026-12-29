@@ -33,6 +33,25 @@ Between two photos, turn the object (another side, another position); press Ente
 saved as `data/raw/<label>/<label>_<object>_<nnn>.jpg` (numbering continues if the object already has photos). Look at each photo,
 then follow "After the session".
 
+## Photos taken with a phone (fast way)
+Put the pictures in folders named by class and object (the file names do not matter), on a plain background, the object whole and alone:
+
+```
+phone_photos/glass/jar-pickles/IMG_0012.jpg ...      (about 5 photos per object, other side or rotation each time)
+phone_photos/metal/can-cola/IMG_0101.jpg ...
+```
+
+```bash
+python3 scripts/import_phone_photos.py phone_photos          # dry run: the list, nothing written
+python3 scripts/import_phone_photos.py phone_photos --go     # copies to data/raw/<class>/<class>_ph-<object>_<nnn>.jpg
+/usr/bin/python3 scripts/check_no_people.py data/raw         # objects only, never people
+python3 scripts/split_dataset.py                             # split by object (train / test_photos)
+```
+
+The script turns each picture upright, removes its metadata (location, camera, date), reduces it to 800 pixels on the long side and never
+overwrites. `phone_photos/` stays outside Git (add it to `.gitignore` if it is inside the repo: `data/` already is ignored).
+Phone photos train the model; the test that counts is the one with the dog camera (`scripts/dog_photos.sh`).
+
 ## After the session
 1. `/usr/bin/python3 scripts/check_no_people.py data/raw` (the system Python has OpenCV; the miniforge one does not), then look at every flagged photo and at a contact sheet of the others (TG-56).
 2. `python3 scripts/split_dataset.py` -> `data/train/<label>/`, `test_photos/<label>/` (the test set, about a fifth, never trained on) and `data/split.json` with the count per label (TG-55). It is repeatable (`--seed`).
