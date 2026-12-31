@@ -217,6 +217,63 @@ step_hello_go() {  # [MOVES]
   echo "Questions: did you HEAR the barks? Did the tail wag? Did head and tail go back to the centre? (write the answers in the report)"
 }
 
+ask_yaw() {  # ask_yaw <name> <default> : prints the chosen number on stdout, "skip" when the owner skips; the question goes to the terminal (stderr)
+  local name="$1" y="$2" r
+  while :; do
+    $PY dog_gesture.py --yaw "$y" --voice "voice/$name.wav" --no-wag --go >&2 || { echo "skip"; return 0; }
+    read -r -p "  $name bin, yaw $y: does the head point at the bin? Enter = yes, a number (-35..35) = try that yaw, s = skip: " r >&2
+    case "$r" in
+      "") echo "$y"; return 0 ;;
+      s|S) echo "skip"; return 0 ;;
+      *) if [[ "$r" =~ ^-?[0-9]+$ ]] && [ "$r" -ge -35 ] && [ "$r" -le 35 ]; then y="$r"; else echo "  not a number between -35 and 35" >&2; fi ;;
+    esac
+  done
+}
+
+step_day1_move() {  # [MOVES head and tail, never the legs] the whole movement session of day one in ONE ssh session, ONE typed go
+  hr "day1-move: voice, head sweep, yaw of each bin, tilt of 'not sure', one full gesture per bin (head and tail only, the legs are not commanded)"
+  cat <<'TXT'
+You are asked ONE time to type go, ONE time for the sudo password (your own, typed by hand), then only the questions that need your eyes:
+  - put one object alone on a plain background (head sweep)
+  - does the head point at the bin? (for each bin; Enter = yes, or type another yaw)
+  - does the head tilt look like "not sure"? (Enter = yes, or type another roll)
+Stop at once with Ctrl+C (head and tail go back to the centre). Never continue after a buzzing servo.
+TXT
+  echo "Are you standing next to the dog (ssh or VPN alone is not enough)? Dog on the floor placed by hand, free space, Buddy stopped? Type 'go' to continue:"
+  read -r a; [ "$a" = "go" ] || { echo "cancelled: nothing moved"; return 1; }
+  step_procs
+  if sudo -n true 2>/dev/null; then echo "sudo: already allowed"; else echo "sudo: type your own password now (robot_hat uses it in the background):"; sudo -v || { echo "sudo refused: stop"; return 1; }; fi
+  ( while :; do for _ in $(seq 40); do kill -0 $$ 2>/dev/null || exit 0; sleep 1; done; sudo -n true 2>/dev/null; done ) >/dev/null 2>&1 & local keep=$!
+  trap 'kill "$keep" 2>/dev/null; echo; echo "interrupted: head and tail are centred by the scripts"; exit 130' INT
+  local out="calibration_day1_$(date +%F_%H%M).txt"; : > "$out"
+  hr "1/5 voice: the five files on the speaker (nothing moves)"
+  $PY dog_say.py --go --volume 100 | tee -a "$out"
+  hr "2/5 head sweep: camera field of view and sign of the yaw"
+  read -r -p "Put ONE object alone on a plain background in front of the dog (never a person). Enter when ready, s = skip: " r
+  if [ "$r" != "s" ] && [ "$r" != "S" ]; then $PY dog_sweep.py --go | tee -a "$out"; else echo "sweep skipped"; fi
+  hr "3/5 yaw of each bin: change the number until the head points at the bin where it really stands"
+  local blue white yellow
+  blue=$(ask_yaw blue -20); white=$(ask_yaw white 0); yellow=$(ask_yaw yellow 20)
+  hr "4/5 tilt of 'not sure' (roll of the head)"
+  local roll=16
+  while :; do
+    $PY dog_gesture.py --roll "$roll" --voice voice/unsure.wav --no-wag --go || break
+    read -r -p "  roll $roll: does it look like 'not sure'? Enter = yes, a number (-20..20) = try that roll, s = skip: " r
+    case "$r" in "") break ;; s|S) roll=skip; break ;; *) if [[ "$r" =~ ^-?[0-9]+$ ]] && [ "$r" -ge -20 ] && [ "$r" -le 20 ]; then roll="$r"; else echo "  not a number between -20 and 20"; fi ;; esac
+  done
+  hr "5/5 one full gesture per bin (head, voice, tail) with the values found"
+  for pair in "blue:$blue" "white:$white" "yellow:$yellow"; do
+    n="${pair%%:*}"; y="${pair##*:}"
+    [ "$y" = "skip" ] && { echo "$n: skipped"; continue; }
+    $PY dog_gesture.py --yaw "$y" --voice "voice/$n.wav" --go
+  done
+  kill "$keep" 2>/dev/null; trap - INT
+  hr "RESULT (also written in $out on the dog)"
+  { echo "BIN_YAWS=blue=$blue,white=$white,yellow=$yellow"; echo "TILT_ROLL=$roll"
+    echo "Photos of the sweep: ./todo_wsl.sh fetch (on the PC). CENTRE_PX_PER_DEG: from the sweep photos."; } | tee -a "$out"
+  echo "Put these two lines in .env on the PC (never copy .env to the dog). Then: end of turn, look that the dog is lying down."
+}
+
 step_all_readonly() { step_info; step_procs; step_packages; step_versions; step_audio; step_api; step_camera; step_prereqs; }
 
 step_later() {
@@ -235,14 +292,14 @@ usage() {
   cat <<'TXT'
 usage: bash todo_pidog.sh <step>
  [READ-ONLY] info procs packages versions audio audio-record sound-direction api camera camera-photo prereqs bench hello-dry all-readonly later
- [MOVES]     hello-go
+ [MOVES]     hello-go day1-move
 TXT
 }
 
 case "${1:-help}" in
   info) step_info ;; procs) step_procs ;; packages) step_packages ;; versions) step_versions ;; audio) step_audio ;;
   audio-record) step_audio_record ;; sound-direction) step_sound_direction ;; api) step_api ;; camera) step_camera ;; camera-photo) step_camera_photo ;;
-  prereqs) step_prereqs ;; bench) step_bench ;; hello-dry) step_hello_dry ;; hello-go) step_hello_go ;;
+  prereqs) step_prereqs ;; bench) step_bench ;; hello-dry) step_hello_dry ;; hello-go) step_hello_go ;; day1-move) step_day1_move ;;
   all-readonly) step_all_readonly ;; later) step_later ;;
   *) usage ;;
 esac

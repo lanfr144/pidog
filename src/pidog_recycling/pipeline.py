@@ -19,7 +19,7 @@ MAX_MOVES = 5
 
 @dataclass
 class Round:
-    state: str                 # "aucun" | "decision" | "inconnu" | "no_image"
+    state: str                 # "start" | "aucun" | "decision" | "inconnu" | "no_image"
     decision: object = None    # decision.Decision
     entry: dict = None         # log entry
     moves: list = field(default_factory=list)   # yaw of each centring move
@@ -31,7 +31,7 @@ class Pipeline:
         self.settings, self.camera, self.classifier, self.actuator, self.store = settings, camera, classifier, actuator, store
         self.locate, self.px_per_deg, self.tolerance = locate_fn, float(px_per_deg), float(tolerance_px)
         self.lock = threading.Lock()
-        self.last_image, self.last = None, Round("aucun")
+        self.last_image, self.last = None, Round("start")      # the page shows "-" until the first round (spec 9)
 
     def _offset(self, loc, head):
         """Pixels between the object and the centre. A real camera already looks where the head is (`loc` is from the current

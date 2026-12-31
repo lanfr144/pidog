@@ -395,7 +395,7 @@ class Web(unittest.TestCase):
         self.assertIn("Back to start position", page)
         self.assertIn("Escape", page)
         st = self.client.get("/api/state").get_json()
-        self.assertEqual(st["last"]["state"], "aucun")
+        self.assertEqual(st["last"]["state"], "start")     # nothing looked at yet: the page shows "-" (spec 9)
         self.assertEqual([b["colour"] for b in st["bins"]], ["blue", "white", "yellow"])
 
     def test_run_shows_decision_and_percentage_then_log_and_photo(self):

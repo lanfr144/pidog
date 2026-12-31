@@ -5,6 +5,12 @@
 #   ./scripts/monday.sh dog     tests on the PiDog (needs PIDOG_STATUS=available): ssh, who uses it, versions, aplay / mpg123,
 #                               microphone, sound-direction API, one camera photo and its size. NO movement.
 #   ./scripts/monday.sh all     pc, then dog
+#   ./scripts/monday.sh day1    day one WITHOUT interruption and WITHOUT movement: pc, dog (no Enter asked), speed of the model on the dog,
+#                               copy of the application and ONE round with the dog camera (gesture simulated). Then, for the movement:
+#                               ./todo_wsl.sh move-session   (one go, one sudo password, voice + head sweep + yaw of each bin + tilt + gestures)
+#   ./scripts/monday.sh llm     school LLM reachable? then school-fast and school-general on the same photos as the local model (can be
+#                               run from home on the school VPN, no dog needed); a second pass asks only the photos without answer
+#   ./scripts/monday.sh algos   MobileNetV3-Small against the classic features + SVM (and the frozen CNN + SVM when torch is installed)
 #   ./scripts/monday.sh list    the list of tests and what each one decides
 #
 # The dog part sends read-only commands to the PiDog (ssh with the key, ps, ls, one camera photo, 5 s of microphone):
@@ -51,6 +57,8 @@ Dog (needs PIDOG_STATUS=available, read-only, owner present)
   D6  sound-direction / battery / ultrasonic API                  todo_wsl.sh remote api
   D7  camera detected, one photo, size 640x480 or 640x640?        todo_wsl.sh camera
   D8  does the dog reach the internet? (information only)         in D4
+Day one in two commands:  ./scripts/monday.sh day1   (nothing moves)   then   ./todo_wsl.sh move-session   (head and tail only, ONE go)
+Anywhere on the school network or VPN:  ./scripts/monday.sh llm   and   ./scripts/monday.sh algos
 Not here (needs its own "go"): sound test with aplay / mpg123 (a sound is played), movement (todo_wsl.sh hello-go)
 TXT
 }
@@ -111,6 +119,46 @@ TXT
   run "D7b photo size"             photo_size
 }
 
+day1() {
+  YES=1
+  pc
+  dog
+  if [ "$(scripts/pidog_status.sh get)" = "available" ]; then
+    run "D8 speed of the model on the dog (no movement)" bash ./todo_wsl.sh bench
+    run "D8b school AI server seen from the dog (HTTP code only)" bash ./todo_wsl.sh school-net
+    run "D9 copy the application (no .env), one round with the dog camera, gesture simulated" bash ./todo_wsl.sh app-once
+    note "next: ./todo_wsl.sh move-session (owner next to the dog)"
+  fi
+}
+
+llm() {  # no dog needed; the school server answers only on the school network or the school VPN
+  run "L1 school LLM reachable" $PY scripts/check_llm.py --provider school
+  if [ "$(scripts/llm_status.sh get)" != "available" ]; then
+    echo "The school LLM is not reachable from here (LLM_STATUS is not available): connect to the school VPN and run again."
+    RESULTS+=("SKIP  LLM series (school LLM not reachable)"); return
+  fi
+  local m out
+  for m in school-fast school-general; do
+    case "$m" in school-fast) out=docs/reports/llm_experiment.md ;; *) out=docs/reports/llm_experiment_general.md ;; esac
+    for pass in 1 2; do   # pass 2 asks only the photos that have no answer yet (the server drops some calls)
+      run "L2 $m, public validation photos (10 per class), pass $pass" $PY scripts/llm_classify.py --csv models/validation.csv --limit 10 --model "$m" --provider school --out "$out"
+    done
+    if [ -d test_photos ] && [ -n "$(ls -A test_photos 2>/dev/null)" ]; then
+      for pass in 1 2; do
+        run "L3 $m, own test photos of the dog camera, pass $pass" $PY scripts/llm_classify.py --folder test_photos --limit 0 --model "$m" --provider school --out "docs/reports/llm_dog_${m#school-}.md"
+      done
+    else
+      note "no test_photos yet: the LLM series on the dog photos is for later"
+    fi
+  done
+}
+
+algos() {  # no dog needed
+  local t=()
+  [ -d test_photos ] && [ -n "$(ls -A test_photos 2>/dev/null)" ] && t=(--test-folder test_photos)
+  run "A1 classifiers compared on the same photos" $PY scripts/compare_algos.py "${t[@]}"
+}
+
 summary() {
   hr "SUMMARY"
   printf '%s\n' "${RESULTS[@]}"
@@ -125,7 +173,10 @@ main() {
     pc) pc; summary ;;
     dog) dog; summary ;;
     all) pc; dog; summary ;;
-    *) echo "usage: $0 pc | dog | all | list [--yes]"; exit 2 ;;
+    day1) day1; summary ;;
+    llm) llm; summary ;;
+    algos) algos; summary ;;
+    *) echo "usage: $0 pc | dog | all | day1 | llm | algos | list [--yes]"; exit 2 ;;
   esac
 }
 # everything printed (screen and log) goes through the filter: the values of .env (addresses, accounts, keys) become ${NAME}

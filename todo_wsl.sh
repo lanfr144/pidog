@@ -4,7 +4,7 @@
 # and lists every question to answer while the dog is available.
 #
 # usage:  ./todo_wsl.sh help | questions | check | copy | readonly | audio [--record] | camera | hello-dry | hello-go
-#                       | bench | fetch | app-copy | app-once | app-run | remote <step> | shell
+#                       | bench | fetch | app-copy | app-once | app-run | move-session | remote <step> | shell
 #
 # Rules: PIDOG_STATUS must be 'available' (echo available > PIDOG_STATUS; it only says the dog can be reached: there is no lock,
 # the two students tell each other when they use the dog). Everything uses the variables of .env
@@ -73,6 +73,12 @@ step_camera() {
 step_bench()     { step_copy >/dev/null; remote bench; }
 step_hello_dry() { step_copy; remote hello-dry; }
 step_hello_go()  { need_available; step_copy; remote hello-go; }
+step_move_session() {  # [MOVES head and tail, never the legs] day one: ONE ssh session, ONE typed go, ONE sudo password (spec 11, AC-24)
+  need_available
+  step_copy >/dev/null
+  remote day1-move
+  end_of_turn
+}
 
 step_fetch() {
   hr "fetch: logs and photos from the dog -> ./logs/dog and ./test_photos/dog_cam"
@@ -103,6 +109,13 @@ step_app_once() {  # [uses the camera, NOTHING MOVES] one round on the dog: its 
   step_app_copy sim || return 1
   hr "app-once: check, then one round with the dog camera and GESTURE=sim (nothing moves)"
   pi_ssh -t "cd '$R' && set -a && . ./dog.conf && set +a && python3 app.py --check && python3 app.py --once"
+}
+
+step_school_net() {  # [READ-ONLY] can the dog reach the school AI server? (Student Guide: check from the laptop AND from the Pi). Prints only an HTTP code, no key is sent
+  need_available
+  hr "school-net: HTTP code of the school server seen from the dog (401 = reachable, no key sent; 000 = not reachable: tell the teacher)"
+  [ -n "${SCHOOL_BASE_URL:-}" ] || { echo "SCHOOL_BASE_URL is empty in .env: nothing to test"; return 1; }
+  pi_ssh "curl -s -o /dev/null -w 'HTTP %{http_code}\n' --max-time 8 '${SCHOOL_BASE_URL%/}/models' || echo 'HTTP 000'"
 }
 
 end_of_turn() {  # Student Guide, "Run it on the dog" step 5 (spec 11, AC-23)
@@ -164,7 +177,7 @@ main() {
        case "$1" in
          check) step_check ;; copy) step_copy ;; readonly) step_readonly ;;
          audio) step_audio "${2:-}" ;; sound) step_copy >/dev/null; remote sound-direction ;; camera) step_camera ;; hello-dry) step_hello_dry ;;
-         bench) step_bench ;; hello-go) step_hello_go ;; fetch) step_fetch ;; deploy) step_deploy ;;
+         bench) step_bench ;; hello-go) step_hello_go ;; move-session) step_move_session ;; school-net) step_school_net ;; fetch) step_fetch ;; deploy) step_deploy ;;
          app-copy) step_app_copy "${2:-sim}" ;; app-once) step_app_once ;; app-run) step_app_run ;;
          remote) shift; remote "$@" ;;
          shell) pi_ssh -t "cd '$R' && exec bash -l" ;;
@@ -173,9 +186,9 @@ main() {
   esac
 }
 # Everything printed (screen and log) goes through scripts/infra_guard.py --filter: values of .env become ${NAME}.
-# Not for "shell" and "hello-go" (they need an interactive prompt, e.g. the sudo password).
+# Not for "shell", "hello-go" and "move-session" (they need an interactive prompt, e.g. the sudo password).
 case "${1:-help}" in
-  shell|hello-go) main "$@" 2>&1 | tee -a "$LOG" ;;
+  shell|hello-go|move-session) main "$@" 2>&1 | tee -a "$LOG" ;;
   *) main "$@" 2>&1 | python3 "$(dirname "$0")/scripts/infra_guard.py" --filter | tee -a "$LOG" ;;
 esac
 exit "${PIPESTATUS[0]}"
