@@ -64,6 +64,8 @@ folders, a `crab-*` crop, a `.zip`, a `.cache` or a file of `models/all/` is eve
 
 ### The Data Use Agreement (CRAB Traceability Systems S.à r.l., Luxembourg, represented by Dr. Jeff Mangers)
 
+**Update 2026-12-31 (owner):** the agreement is signed, the model may be trained with the CRAB photos, and they must not leak. The assistant has not read the signed text; the rules of this table stay those of the draft until the owner confirms that the signed text is the same. About 2000 more photos will come from **another company**: not covered by this agreement, handled like the CRAB data until its own terms are written down.
+
 The text is the **draft of 2026-12-17** (`CRAB_DataUseAgreement_FrancoisLange.pdf`, kept by the owner, not in Git). In the copy seen on 2026-12-29 the fields
 [BTS programme], [address], [Project title] and [30.09.2027] are still in brackets and **neither party has signed**: it must be completed and signed
 (student: "read and approved") before the data are used again. What it asks, in short (the text of the agreement is the reference):
