@@ -64,9 +64,9 @@ folders, a `crab-*` crop, a `.zip`, a `.cache` or a file of `models/all/` is eve
 
 ### The Data Use Agreement (CRAB Traceability Systems S.à r.l., Luxembourg, represented by Dr. Jeff Mangers)
 
-**Update 2026-12-31 (owner):** the agreement is signed, the model may be trained with the CRAB photos, and they must not leak. The assistant has not read the signed text; the rules of this table stay those of the draft until the owner confirms that the signed text is the same. About 2000 more photos will come from **another company**: not covered by this agreement, handled like the CRAB data until its own terms are written down.
+**Update 2026-12-31:** the **signed copy was read** (`C:\temp\CRAB_DataUseAgreement_FrancoisLange.pdf`, one page): CRAB signed on 19.12.2026; the student wrote "read and approved" and signed, with the date **18/12/2027**, which looks like a slip for 2026 (a 2027 date would be after the end of the Term, 30.09.2027): ask CRAB by e-mail to confirm 2026 or to note the correction. The fields are filled in (programme, project title "PiDog Recycling Helper", term until 30.09.2027); the clauses are the same as in the draft below. The model may be trained with the CRAB photos and they must not leak. About 2000 more photos will come from **another company**: not covered by this agreement, handled like the CRAB data until its own terms are written down.
 
-The text is the **draft of 2026-12-17** (`CRAB_DataUseAgreement_FrancoisLange.pdf`, kept by the owner, not in Git). In the copy seen on 2026-12-29 the fields
+The clauses below are those of the **draft of 2026-12-17**, unchanged in the signed copy (`CRAB_DataUseAgreement_FrancoisLange.pdf`, kept by the owner, not in Git; the signed copy holds the owner's home address: it is never copied into the repository). In the draft seen on 2026-12-29 the fields
 [BTS programme], [address], [Project title] and [30.09.2027] are still in brackets and **neither party has signed**: it must be completed and signed
 (student: "read and approved") before the data are used again. What it asks, in short (the text of the agreement is the reference):
 
@@ -87,7 +87,7 @@ and in the demo but never leaves the school (spec 12). It is put in `models/dog/
 `app-copy` copy it from there when both files are present. `models/recycling.onnx` is tracked and stays trained without them. The photos and crops are never on the dog.
 The weights are deleted with the data at the end of the term.
 
-**The file seen on 2026-12-31** (`C:\temp\CRAB_DataUseAgreement_FrancoisLange.pdf`) is the unsigned draft (no signature, brackets still there): please give the signed copy.
+
 
 Incident of 2026-12-27: the weights `models/all/` were pushed once to the public repository by mistake (no CRAB image was ever pushed). They were removed from the
 tree on 2026-12-29 and then **erased from the whole history** (`git filter-repo --path models/all --invert-paths`, forced push); the history was rewritten, so
