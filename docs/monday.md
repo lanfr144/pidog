@@ -7,7 +7,14 @@ Nothing is installed and nothing moves. The commands are in scripts; the output 
 ./scripts/monday.sh list     # the list below, with the command of each test
 ./scripts/monday.sh pc       # tests that need no dog
 ./scripts/monday.sh dog      # tests on the PiDog (shows a warning, waits for Enter; needs PIDOG_STATUS=available)
+./scripts/monday.sh day1     # day one, read-only part: PC + dog checks, model speed, school server seen from the dog, one round with the dog camera (gesture simulated). Nothing moves
+./scripts/monday.sh llm      # on the school network or VPN: checks the school AI server, then the school-fast and school-general series (public photos and, if present, test_photos/)
+./scripts/monday.sh algos    # compares the model with classic features + SVM (and frozen CNN + SVM if torch is installed); writes docs/reports/algo_comparison.md
 ```
+
+Day one in two commands (owner next to the dog, spec AC-24): `./scripts/monday.sh day1`, then `./todo_wsl.sh move-session`. The second one asks for ONE typed `go`
+and one sudo password, then runs the voice, the head sweep, the yaw of each bin, the tilt of "not sure" and one gesture per bin (head and tail only, the legs never move),
+and prints `BIN_YAWS=...` and `TILT_ROLL=...` to put in `.env`. At the end: Ctrl+C, look that the dog is lying down, write in the README what was tested.
 
 ## 1. PC (no dog)
 

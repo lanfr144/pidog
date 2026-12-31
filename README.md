@@ -118,6 +118,12 @@ legs never move (`tests/test_no_legs.py`). They run without the dog.
 (`scripts/calibrate.py --on own`), the limits per class chosen with the owner (AC-13), then this report is updated with the new figures. Day one with the dog:
 `docs/day-one.md`.
 
+## Other algorithms, the school LLM and the presentation
+
+- `python3 scripts/compare_algos.py` compares the project's model with classic features + SVM (and frozen CNN + SVM when torch is installed) on the same held-out photos; the report `docs/reports/algo_comparison.md` holds numbers only. First signal (public TrashNet photos only, 515 photos): model 0.924, classic features + SVM 0.682; the run on all photos and on the dog photos is still to do (`./scripts/monday.sh algos`).
+- `./scripts/monday.sh llm` asks the school server to sort the same photos (school-fast, school-general); the series of `school-general` is still to redo.
+- `docs/presentation/` holds the markdown files for the 5-minute demo slides; `docs/guide_checklist.md` compares the repository with the Student Guide.
+
 ## Run the application
 
 ```bash
