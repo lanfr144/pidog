@@ -81,8 +81,13 @@ The text is the **draft of 2026-12-17** (`CRAB_DataUseAgreement_FrancoisLange.pd
 
 > Part of the image data used in this work was provided by CRAB Traceability Systems S.à r.l., Luxembourg.
 
-What this changes in the repository: the zips, the crops and **the model trained with them (`models/all/`) are not in Git** and not on the dog; the
-README, the report and the slides carry the sentence and show no CRAB image; the demo uses `models/recycling.onnx`, trained without them.
+What this changes in the repository: the zips, the crops and **the model trained with them (`models/all/`, `models/dog/`) are not in Git**; the
+README, the report and the slides carry the sentence and show no CRAB image. **Decision of the owner, 2026-12-31:** a model trained with the CRAB photos may run on the dog
+and in the demo but never leaves the school (spec 12). It is put in `models/dog/` (`recycling.onnx`, `classes.json`, ignored by Git); `todo_wsl.sh copy` and
+`app-copy` copy it from there when both files are present. `models/recycling.onnx` is tracked and stays trained without them. The photos and crops are never on the dog.
+The weights are deleted with the data at the end of the term.
+
+**The file seen on 2026-12-31** (`C:\temp\CRAB_DataUseAgreement_FrancoisLange.pdf`) is the unsigned draft (no signature, brackets still there): please give the signed copy.
 
 Incident of 2026-12-27: the weights `models/all/` were pushed once to the public repository by mistake (no CRAB image was ever pushed). They were removed from the
 tree on 2026-12-29 and then **erased from the whole history** (`git filter-repo --path models/all --invert-paths`, forced push); the history was rewritten, so
