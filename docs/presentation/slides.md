@@ -39,7 +39,8 @@ Notes: say what the page shows before each item ("paper, 96 %"), and say it out 
 
 ## 4. Training (3:10-3:40)
 On the slide:
-- Data: public photos (RealWaste, TrashNet) + my own photos + photos of a sorting company (numbers only)
+- Data: public photos (RealWaste, TrashNet) + my own photos + photos of a sorting company (numbers only; never shown)
+- Model in the demo: **[TO FILL: with or without the company's photos]**
 - Model: MobileNetV3-Small (ImageNet), fine-tuned, exported to ONNX: 6 ms per photo on the Pi
 - Test: photos the model never saw, split **by object**, not by photo
 - 5 classes + "not sure" (`inconnu`), limit 0.80

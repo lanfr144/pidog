@@ -26,7 +26,7 @@ the dog put in place by hand (the legs do not move), objects on a plain backgrou
 ## CRAB (use agreement, `docs/datasets.md`)
 - Say it once at the start of the training minute: "Part of the image data used in this work was provided by CRAB Traceability Systems S.à r.l., Luxembourg."
 - Show no CRAB image (no crop, no contact sheet) unless CRAB agreed by e-mail; the numbers of the comparison may be shown.
-- The dog runs `models/recycling.onnx` (without CRAB data); `models/all/` is not on the dog and not on GitHub.
+- The dog may run a model trained with the CRAB photos (decision 2026-12-31, spec 12): it comes from `models/dog/`, never from Git, and never leaves the school. `models/recycling.onnx` (in Git) is trained without them. Say which one runs when the teacher asks.
 
 ## After the demo
 - `Ctrl+C`; look at the dog: it is lying down, head and tail centred (lay it down by hand if not); the owner is next to it the whole time.

@@ -21,7 +21,8 @@ Sources are files of the repository. Nothing here was measured on the dog moving
 | Public sets | RealWaste (4752 photos, CC BY 4.0), TrashNet (2527 photos, MIT) | fixed |
 | Own photos | dog camera: 46 photos so far; phone photos at the dog's height: **TO UPDATE** (target 50 per class) | **TO UPDATE** |
 | Test split | by object, about one fifth kept aside, never trained on | fixed |
-| Sorting company (CRAB) | photos used for training under a signed agreement; **never shown**; the model trained with them is not the demo model (decision of the owner, to confirm) | to confirm |
+| Sorting company (CRAB) | photos used for training under an agreement (reported signed, signed copy not yet seen); **never shown**; a model trained with them may run on the dog and in the demo but never leaves the school (owner, 2026-12-31) | **TO UPDATE**: which model runs in the demo (with or without CRAB) |
+| Second company (about 2000 photos) | not received; terms awaited; same handling as CRAB until written down | **TO UPDATE** |
 
 ## 3. Other algorithms (source: `docs/reports/algo_comparison.md`)
 First signal on public TrashNet photos only (515 held-out photos; the classic methods had fewer training photos than the real model, which is a handicap for them):

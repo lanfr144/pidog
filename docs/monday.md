@@ -12,6 +12,8 @@ Nothing is installed and nothing moves. The commands are in scripts; the output 
 ./scripts/monday.sh algos    # compares the model with classic features + SVM (and frozen CNN + SVM if torch is installed); writes docs/reports/algo_comparison.md
 ```
 
+`school-general` and `school-fast` are not files: they are model names on the school AI server (`AI_MODEL_GENERAL` and `AI_MODEL_FAST` in `.env`). `monday.sh llm` reaches them only with the school VPN connected: without it step L1 says `FAIL no answer (timeout)` and the series is skipped (2026-12-31: that is what happened, the VPN was off). Connect the VPN, run `./scripts/monday.sh llm` again.
+
 Day one in two commands (owner next to the dog, spec AC-24): `./scripts/monday.sh day1`, then `./todo_wsl.sh move-session`. The second one asks for ONE typed `go`
 and one sudo password, then runs the voice, the head sweep, the yaw of each bin, the tilt of "not sure" and one gesture per bin (head and tail only, the legs never move),
 and prints `BIN_YAWS=...` and `TILT_ROLL=...` to put in `.env`. At the end: Ctrl+C, look that the dog is lying down, write in the README what was tested.
