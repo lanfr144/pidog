@@ -74,3 +74,16 @@ class Wiring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ModelFolder(unittest.TestCase):
+    """spec 12: the model trained with CRAB photos goes to models/dog/ (ignored by Git); todo_wsl.sh copies it from there."""
+
+    def test_models_dog_is_ignored_by_git_and_used_by_the_copy(self):
+        ignore = (ROOT / ".gitignore").read_text(encoding="utf-8").split()
+        self.assertIn("models/dog/", ignore)
+        self.assertIn("models/all/", ignore)
+        sh = (ROOT / "todo_wsl.sh").read_text(encoding="utf-8")
+        self.assertIn("models/dog/recycling.onnx", sh)
+        self.assertEqual(sh.count("MD=$(model_dir)"), 2)       # copy and app-copy
+        self.assertNotIn("for f in models/recycling.onnx models/classes.json", sh)

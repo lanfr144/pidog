@@ -37,6 +37,10 @@ step_check() {
   if command -v curl >/dev/null; then echo "web page $PIDOG_BASE_URL -> HTTP $(curl -s -o /dev/null -m 5 -w '%{http_code}' "$PIDOG_BASE_URL" || echo no-answer)"; fi
 }
 
+model_dir() {  # spec 12: models/dog/ (may be trained with CRAB photos, ignored by Git) wins over models/ when it holds both files
+  if [ -f models/dog/recycling.onnx ] && [ -f models/dog/classes.json ]; then echo models/dog; else echo models; fi
+}
+
 step_copy() {
   hr "copy: project files to the dog ($R)"
   pi_ssh "mkdir -p '$R/scripts' '$R/dog_photos' '$R/src/pidog_recycling' '$R/models' '$R/voice'"
@@ -47,7 +51,8 @@ step_copy() {
   [ -f scripts/check_prereqs.py ] && pi_scp scripts/check_prereqs.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_prereqs.py"
   [ -f scripts/check_onnx.py ] && pi_scp scripts/check_onnx.py "$TARGET:$R/scripts/" || echo "skip: scripts/check_onnx.py"
   for f in __init__ imageprep metrics; do pi_scp "src/pidog_recycling/$f.py" "$TARGET:$R/src/pidog_recycling/"; done   # what check_onnx.py imports: no torch, no .env
-  for f in models/recycling.onnx models/classes.json; do if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/models/"; else echo "skip (not trained yet): $f"; fi; done
+  MD=$(model_dir); echo "model copied from $MD/"
+  for f in $MD/recycling.onnx $MD/classes.json; do if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/models/"; else echo "skip (not trained yet): $f"; fi; done
   if ls voice/* >/dev/null 2>&1; then pi_scp voice/* "$TARGET:$R/voice/"; else echo "skip: voice/ is empty (python3 scripts/make_voice.py)"; fi
   pi_ssh "ls -l '$R' '$R/scripts'"
   echo "(Never copy .env to the dog: it contains the school key and the ssh settings.)"
@@ -96,7 +101,8 @@ step_app_copy() {  # [copies files] the application (never .env) + dog.conf from
   pi_ssh "mkdir -p '$R/src/pidog_recycling' '$R/models' '$R/voice' '$R/logs'" || return 1
   pi_scp app.py labels.json dog.conf scripts/dog_parts.py "$TARGET:$R/" || return 1
   pi_scp src/pidog_recycling/*.py "$TARGET:$R/src/pidog_recycling/" || return 1
-  for f in models/recycling.onnx models/classes.json; do if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/models/"; else echo "MISSING: $f"; return 1; fi; done
+  MD=$(model_dir); echo "model copied from $MD/"
+  for f in $MD/recycling.onnx $MD/classes.json; do if [ -f "$f" ]; then pi_scp "$f" "$TARGET:$R/models/"; else echo "MISSING: $f"; return 1; fi; done
   if ls voice/* >/dev/null 2>&1; then pi_scp voice/* "$TARGET:$R/voice/"; else echo "MISSING: voice/ (python3 scripts/make_voice.py)"; return 1; fi
   [ -f PIDOG_STATUS ] && pi_scp PIDOG_STATUS "$TARGET:$R/"
   echo "(.env was not copied. dog.conf holds only the allowed names, see scripts/make_dog_env.py.)"

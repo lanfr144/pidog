@@ -20,6 +20,11 @@ try:
     HAVE_SK = True
 except ImportError:
     HAVE_SK = False
+try:
+    import cv2  # noqa: F401
+    HAVE_CV2 = True
+except ImportError:
+    HAVE_CV2 = False
 
 
 def load():
@@ -52,6 +57,7 @@ def make_tree(root, per_class=12):
 
 
 class Features(unittest.TestCase):
+    @unittest.skipUnless(HAVE_CV2, "OpenCV (cv2) not installed in this Python")
     def test_classic_features_have_a_fixed_size_and_no_nan(self):
         m = load()
         a = m.classic_features(Image.fromarray(np.full((60, 90, 3), 120, dtype=np.uint8)))
@@ -108,7 +114,7 @@ class Run(unittest.TestCase):
         code, out = self.run_main(["--data-dir", d, "--model", str(models / "recycling.onnx"), "--algos", "magic"])
         self.assertEqual(code, 2)
 
-    @unittest.skipUnless(HAVE_SK, "scikit-learn not installed")
+    @unittest.skipUnless(HAVE_SK and HAVE_CV2, "scikit-learn or OpenCV not installed in this Python")
     def test_classic_svm_runs_and_the_report_has_numbers_only(self):
         d = tempfile.mkdtemp()
         models = make_tree(d)

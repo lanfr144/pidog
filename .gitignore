@@ -49,6 +49,8 @@ data/crab/
 crab_crops/
 # a model trained with the CRAB photos stays on the owner's PC (use agreement, spec 12)
 models/all/
+# the model that runs on the dog when it was trained with the CRAB photos (spec 12): never tracked
+models/dog/
 # Editor / OS
 # The trained model IS tracked (models/*.onnx, small) so the demo is reproducible.
 wsl_doctor_report.txt
