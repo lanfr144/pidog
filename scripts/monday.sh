@@ -58,7 +58,7 @@ Dog (needs PIDOG_STATUS=available, read-only, owner present)
   D7  camera detected, one photo, size 640x480 or 640x640?        todo_wsl.sh camera
   D8  does the dog reach the internet? (information only)         in D4
 Day one in two commands:  ./scripts/monday.sh day1   (nothing moves)   then   ./todo_wsl.sh move-session   (head and tail only, ONE go)
-Anywhere on the school network or VPN:  ./scripts/monday.sh llm   and   ./scripts/monday.sh algos
+On the school network or VPN only:  ./scripts/monday.sh llm      (no VPN needed for  ./scripts/monday.sh algos)
 Not here (needs its own "go"): sound test with aplay / mpg123 (a sound is played), movement (todo_wsl.sh hello-go)
 TXT
 }
@@ -156,7 +156,11 @@ llm() {  # no dog needed; the school server answers only on the school network o
 algos() {  # no dog needed
   local t=()
   [ -d test_photos ] && [ -n "$(ls -A test_photos 2>/dev/null)" ] && t=(--test-folder test_photos)
-  run "A1 classifiers compared on the same photos" $PY scripts/compare_algos.py "${t[@]}"
+  # the frozen CNN needs torch + torchvision, and the SVMs need scikit-learn: use the project's virtual environment when it has them
+  local apy=$PY
+  if [ -x .venv313/bin/python ] && .venv313/bin/python -c "import torch, torchvision, sklearn, cv2" >/dev/null 2>&1; then apy=.venv313/bin/python; fi
+  echo "python for the comparison: $apy  (needs torch, torchvision, scikit-learn, cv2 for the three candidates)"
+  run "A1 classifiers compared on the same photos" $apy scripts/compare_algos.py "${t[@]}"
 }
 
 summary() {

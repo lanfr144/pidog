@@ -9,7 +9,7 @@ Nothing is installed and nothing moves. The commands are in scripts; the output 
 ./scripts/monday.sh dog      # tests on the PiDog (shows a warning, waits for Enter; needs PIDOG_STATUS=available)
 ./scripts/monday.sh day1     # day one, read-only part: PC + dog checks, model speed, school server seen from the dog, one round with the dog camera (gesture simulated). Nothing moves
 ./scripts/monday.sh llm      # on the school network or VPN: checks the school AI server, then the school-fast and school-general series (public photos and, if present, test_photos/)
-./scripts/monday.sh algos    # compares the model with classic features + SVM (and frozen CNN + SVM if torch is installed); writes docs/reports/algo_comparison.md
+./scripts/monday.sh algos    # no VPN needed; uses .venv313 when it has torch, torchvision, scikit-learn, cv2 (else /usr/bin/python3 and cnn-svm is skipped); compares the model with classic features + SVM (and frozen CNN + SVM if torch is installed); writes docs/reports/algo_comparison.md
 ```
 
 `school-general` and `school-fast` are not files: they are model names on the school AI server (`AI_MODEL_GENERAL` and `AI_MODEL_FAST` in `.env`). `monday.sh llm` reaches them only with the school VPN connected: without it step L1 says `FAIL no answer (timeout)` and the series is skipped (2026-12-31: that is what happened, the VPN was off). Connect the VPN, run `./scripts/monday.sh llm` again.
