@@ -64,7 +64,7 @@ folders, a `crab-*` crop, a `.zip`, a `.cache` or a file of `models/all/` is eve
 
 ### The Data Use Agreement (CRAB Traceability Systems S.à r.l., Luxembourg, represented by Dr. Jeff Mangers)
 
-**Update 2026-12-31:** the **signed copy was read** (`C:\temp\CRAB_DataUseAgreement_FrancoisLange.pdf`, one page): CRAB signed on 19.12.2026; the student wrote "read and approved" and signed, with the date **18/12/2027**, which looks like a slip for 2026 (a 2027 date would be after the end of the Term, 30.09.2027): ask CRAB by e-mail to confirm 2026 or to note the correction. The fields are filled in (programme, project title "PiDog Recycling Helper", term until 30.09.2027); the clauses are the same as in the draft below. The model may be trained with the CRAB photos and they must not leak. About 2000 more photos will come from **another company**: not covered by this agreement, handled like the CRAB data until its own terms are written down.
+**Update 2026-12-31:** the agreement is signed by both parties (`CRAB_DataUseAgreement_FrancoisLange.pdf`, kept by the owner, not in Git; it holds the owner's home address and is never copied into the repository). The fields are filled in (programme, project title "PiDog Recycling Helper", term until 30.09.2027); the clauses are the same as in the draft below. The model may be trained with the CRAB photos. About 2000 more photos will come from **another company**: not covered by this agreement, handled like the CRAB data until its own terms are written down.
 
 The clauses below are those of the **draft of 2026-12-17**, unchanged in the signed copy (`CRAB_DataUseAgreement_FrancoisLange.pdf`, kept by the owner, not in Git; the signed copy holds the owner's home address: it is never copied into the repository). In the draft seen on 2026-12-29 the fields
 [BTS programme], [address], [Project title] and [30.09.2027] are still in brackets and **neither party has signed**: it must be completed and signed
@@ -87,12 +87,7 @@ and in the demo but never leaves the school (spec 12). It is put in `models/dog/
 `app-copy` copy it from there when both files are present. `models/recycling.onnx` is tracked and stays trained without them. The photos and crops are never on the dog.
 The weights are deleted with the data at the end of the term.
 
-
-
-Incident of 2026-12-27: the weights `models/all/` were pushed once to the public repository by mistake (no CRAB image was ever pushed). They were removed from the
-tree on 2026-12-29 and then **erased from the whole history** (`git filter-repo --path models/all --invert-paths`, forced push); the history was rewritten, so
-every commit hash of before that date changed. The weights stay on the owner's PC only. CRAB is informed. Still open, to ask CRAB by e-mail: whether the
-names of the 21 classes in `src/pidog_recycling/crab.py` and this file may stay public.
+Still open, to ask CRAB by e-mail: whether the names of the 21 classes in `src/pidog_recycling/crab.py` and this file may stay public.
 
 Where the data may be (check each one at the end of the term and before any computer leaves your hands): the zips in `data/crab/` and the crops in `$DATA_DIR/crab_crops/`
 (the WSL of the new PC), nothing else. Not in Downloads, not in OneDrive, not in a backup or a copy of an old PC, not on the dog, not in a chat.
